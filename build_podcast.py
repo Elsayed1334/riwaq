@@ -1,8 +1,82 @@
 #!/usr/bin/env python3
 # Build podcast episode data from books that have full texts on the site.
-import json, os, re
+import json, os, re, sys
+from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
 
 SITE = '/downloads/riwaq-site'
+
+BASE = 'https://elsayed1334.github.io/riwaq/'
+OWNER_NAME = 'Elsayed Ibrahim'
+OWNER_EMAIL = 'elsayedi870@icloud.com'
+PUB_START = datetime(2026, 11, 1, 6, 0, tzinfo=timezone.utc)
+
+
+def xesc(s):
+    return (str(s or '').replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;'))
+
+
+def hhmmss(secs):
+    secs = int(secs or 0)
+    h, rem = divmod(secs, 3600)
+    m, sec = divmod(rem, 60)
+    return f'{h}:{m:02d}:{sec:02d}'
+
+
+def write_rss(episodes):
+    """Write podcast.xml. Single source of truth for the feed: run with --rss-only."""
+    eps = [e for e in episodes if e.get('audio')]
+    items = []
+    for i, e in enumerate(eps):
+        pub = PUB_START + timedelta(days=i)
+        items.append(f"""    <item>
+      <title>{xesc(e['title_ar'])}</title>
+      <description>{xesc(e['desc_ar'])}</description>
+      <link>{BASE}#/podcast</link>
+      <guid isPermaLink="false">riwaq-{xesc(e['id'])}</guid>
+      <pubDate>{format_datetime(pub)}</pubDate>
+      <enclosure url="{BASE}{xesc(e['audio'])}" length="{int(e.get('bytes', 0))}" type="audio/mpeg"/>
+      <itunes:duration>{hhmmss(e.get('secs', 0))}</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>{i + 1}</itunes:episode>
+      <itunes:image href="{BASE}podcast-cover.jpg"/>
+    </item>""")
+    last = format_datetime(PUB_START + timedelta(days=len(eps)))
+    xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>بودكاست رواق</title>
+    <link>{BASE}#/podcast</link>
+    <atom:link href="{BASE}podcast.xml" rel="self" type="application/rss+xml"/>
+    <description>حلقات عن الكتب والروايات والقصص: تعريف بالعمل ثم قراءة من نصه. كل النصوص من الملكية العامة أو بترخيص حر.</description>
+    <language>ar</language>
+    <copyright>رواق — نصوص من الملكية العامة</copyright>
+    <lastBuildDate>{last}</lastBuildDate>
+    <generator>riwaq build_podcast.py</generator>
+    <itunes:author>رواق</itunes:author>
+    <itunes:summary>حلقات عن الكتب والروايات والقصص: تعريف بالعمل ثم قراءة من نصه.</itunes:summary>
+    <itunes:owner>
+      <itunes:name>{xesc(OWNER_NAME)}</itunes:name>
+      <itunes:email>{xesc(OWNER_EMAIL)}</itunes:email>
+    </itunes:owner>
+    <itunes:image href="{BASE}podcast-cover.jpg"/>
+    <itunes:category text="Society &amp; Culture">
+      <itunes:category text="History"/>
+    </itunes:category>
+    <itunes:category text="Education"/>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:type>episodic</itunes:type>
+{chr(10).join(items)}
+  </channel>
+</rss>
+"""
+    open(f'{SITE}/podcast.xml', 'w', encoding='utf-8').write(xml)
+    print('rss episodes', len(eps), 'bytes', os.path.getsize(f'{SITE}/podcast.xml'))
+if '--rss-only' in sys.argv:
+    _eps = json.load(open(f'{SITE}/data/podcast.json', encoding='utf-8'))
+    write_rss(_eps)
+    sys.exit(0)
+
 books = json.load(open(f'{SITE}/data/books.json', encoding='utf-8'))
 i18n = json.load(open(f'{SITE}/data/i18n.json', encoding='utf-8'))
 
@@ -122,6 +196,24 @@ for want in ['pride-and-prejudice', 'pg-1342', 'pg-11', 'pg-1661', 'pg-2701', 'p
         'words': len(intro_ar.split()), 'secs': int(len(intro_ar.split()) / 2.6),
     })
 
-json.dump(episodes, open(f'{SITE}/data/podcast.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+# keep audio already recorded for the same episode id
+prev_path = f'{SITE}/data/podcast.json'
+if os.path.exists(prev_path):
+    try:
+        prev = {e['id']: e for e in json.load(open(prev_path, encoding='utf-8'))}
+    except Exception:
+        prev = {}
+    for e in episodes:
+        old = prev.get(e['id'])
+        if old and old.get('audio') and os.path.exists(f"{SITE}/{old['audio']}"):
+            e['audio'] = old['audio']
+            e['bytes'] = os.path.getsize(f"{SITE}/{old['audio']}")
+            e['secs'] = old.get('secs', e.get('secs', 0))
+
+
+
+
+json.dump(episodes, open(prev_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+write_rss(episodes)
 print('episodes', len(episodes), 'total words', sum(e['words'] for e in episodes),
       'total secs', sum(e['secs'] for e in episodes))
