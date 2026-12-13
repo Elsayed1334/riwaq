@@ -268,3 +268,6 @@ body.night .podrow-play{background:#9a7b3f}
 .audiobar-label{font-size:12px;color:#9a7b3f;margin:0 0 8px}
 .audiobar audio{width:100%}
 body.night .audiobar{background:#1b2230;border-color:#2c3546}
+
+.audiobar[hidden]{display:none}
+.btn[disabled]{opacity:.55;cursor:not-allowed;filter:grayscale(.4)}

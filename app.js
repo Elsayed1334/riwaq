@@ -8,6 +8,8 @@ const SECTIONS = [
 ];
 
 const audioIdx = {};
+/* مسار الصوت: يقرأ أولًا حقل audio في بيانات الكتاب (data/books.json) ثم data/audio_index.json */
+function bookAudio(b){ if(!b) return null; if(b.audio && b.audio.src) return b.audio; return audioIdx[b.id] || null; }
 const state = { books: [], byId: {}, dl: {}, i18n: {}, q: '', topic: '', limit: 24, text: null, page: 0, lang: 'ar' };
 
 const store = {
@@ -218,13 +220,14 @@ function viewBook(id) {
     <div class="actions">
         ${text && file ? `<a class="btn" href="dl/${encodeURIComponent(file)}" download="${esc(bTitle(b))}.pdf">${t('حمّل الكتاب (PDF)', 'Download (PDF)')}</a>` : ''}
         <button type="button" class="btn btn-ghost" id="share">${t('شارك الكتاب', 'Share this book')}</button>
+        ${(() => { const a = bookAudio(b); return `<button type="button" class="btn${a ? '' : ' btn-ghost'}" id="listen" ${a ? '' : 'disabled aria-disabled="true"'}>${a ? '🎧 ' + t('اسمع', 'Listen') : '🎧 ' + t('اسمع', 'Listen') + ' · ' + t('قريبًا', 'Soon')}</button>`; })()}
     </div>
     <p id="sharemsg" class="sharemsg"></p>
-    ${audioIdx[b.id] ? `<div class="audiobar">
-        <p class="audiobar-label">${t('اسمع الكتاب', 'Listen to the book')} · ${esc(t(audioIdx[b.id].label_ar || '', audioIdx[b.id].label_en || ''))}</p>
-        <audio controls preload="metadata" src="${esc(audioIdx[b.id].src)}"></audio>
+    ${(() => { const a = bookAudio(b); return a ? `<div class="audiobar" id="audiobar" hidden>
+        <p class="audiobar-label">${t('اسمع الكتاب', 'Listen to the book')} · ${esc(t(a.label_ar || '', a.label_en || ''))}</p>
+        <audio id="bookaudio" controls preload="metadata" src="${esc(a.src)}"></audio>
         <p class="dlnote">${t('التسجيل بصوت عربي ومتاح للتحميل.', 'Recorded in Arabic and downloadable.')}</p>
-    </div>` : ''}
+    </div>` : ''; })()}
     ${text ? `<p class="dlnote">${t(
         'التحميل مجاني وللاستخدام الشخصي. ملف PDF يفتح على الموبايل بدون إنترنت، وفي آخره المصدر والترخيص فاذكرهما إن أعدت النشر.',
         'The download is free for personal use. The PDF opens offline on a phone; the source and licence are printed at the end, so keep them if you republish.',
@@ -284,10 +287,10 @@ function viewReader(b) {
                     .join('')}
             </div>
         </div>
-        ${audioIdx[b.id] ? `<div class="audiobar">
-            <p class="audiobar-label">${t('تسجيل صوتي', 'Recorded audio')} · ${esc(t(audioIdx[b.id].label_ar || '', audioIdx[b.id].label_en || ''))}</p>
-            <audio controls preload="metadata" src="${esc(audioIdx[b.id].src)}"></audio>
-        </div>` : ''}
+        ${(() => { const a = bookAudio(b); return a ? `<div class="audiobar">
+            <p class="audiobar-label">${t('تسجيل صوتي', 'Recorded audio')} · ${esc(t(a.label_ar || '', a.label_en || ''))}</p>
+            <audio controls preload="metadata" src="${esc(a.src)}"></audio>
+        </div>` : ''; })()}
         <p class="reader-meta">${esc(page.title)} · ${t('صفحة', 'page')} ${nf(i + 1)} ${t('من', 'of')} ${nf(total)} · ${pct}% · ${t('حجم الخط', 'size')} ${nf(font)} · ${t('وضع', 'mode')} ${t(THEME_LABEL[rtheme][0], THEME_LABEL[rtheme][1])}${isEn() ? ' · text in Arabic' : ''}</p>
         <article class="reader-text" dir="rtl" style="font-size:${font}px">${page.paras.map(para).join('')}</article>
         <div class="reader-nav">
@@ -730,6 +733,16 @@ function wire(parts, readerBook) {
                 .then((d) => { toc.innerHTML = d.chapters.map((c, i) => `<li><a href="#/read/${encodeURIComponent(b.id)}/${i}">${esc(c.t)}</a></li>`).join(''); })
                 .catch(() => { toc.innerHTML = `<li class="toc-loading">${t('الفهرس غير متاح.', 'Contents unavailable.')}</li>`; });
         }
+        const listen = document.getElementById('listen');
+        if (listen && b && !listen.disabled) listen.addEventListener('click', () => {
+            const bar = document.getElementById('audiobar');
+            const au = document.getElementById('bookaudio');
+            if (!bar || !au) return;
+            bar.hidden = false;
+            bar.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            const pr = au.play();
+            if (pr && pr.catch) pr.catch(() => {});
+        });
         const share = document.getElementById('share');
         if (share && b) share.addEventListener('click', async () => {
             const url = location.origin + location.pathname + '#/book/' + encodeURIComponent(b.id);
