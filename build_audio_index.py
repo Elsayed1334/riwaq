@@ -1,6 +1,15 @@
 #!/usr/bin/env python3
 """Build data/audio_index.json (per-book clips) and mirror a compact audio field onto books.json."""
-import json, os, re
+import json, os, re, subprocess
+
+
+def dur(path):
+    try:
+        out = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+                              '-of', 'csv=p=0', path], capture_output=True, text=True).stdout.strip()
+        return int(round(float(out)))
+    except Exception:
+        return int(os.path.getsize(path) * 8 / 40000)
 
 SITE = '/downloads/riwaq-site'
 books = json.load(open(f'{SITE}/data/books.json', encoding='utf-8'))
@@ -46,7 +55,7 @@ if os.path.isdir(adir):
         bid = f[:-4]
         if bid not in byid:
             continue
-        secs = int(os.path.getsize(f'{adir}/{f}') * 8 / 40000)
+        secs = dur(f'{adir}/{f}')
         index.setdefault(bid, []).append({'t': 'الفصل الأول (تسجيل كامل)', 'src': 'dl/audio/' + f, 'secs': secs, 'kind': 'chapter'})
 
 for e in eps:
