@@ -83,6 +83,23 @@ async def main():
             continue
         jobs.append(('book', b, ch, text, out))
 
+    # 1b) book audio for the biggest remaining full texts (up to 10 more)
+    extra_books = 0
+    for b in sorted([x for x in books if x.get('chapters')], key=lambda x: -x['words']):
+        if extra_books >= 10:
+            break
+        if b['id'] in idx:
+            continue
+        out = f"{BOOK_OUT}/{b['id']}.mp3"
+        if os.path.exists(out) and os.path.getsize(out) > 5000:
+            continue
+        try:
+            ch, text = chapter_text(f"{SITE}/data/texts/{b['id']}.json", 430)
+        except Exception:
+            continue
+        extra_books += 1
+        jobs.append(('book', b, ch, text, out))
+
     # 2) more podcast episodes from remaining famous works
     extra = 0
     pool = [b for b in books if b.get('chapters') and b['id'] not in used and b['words'] > 8000]
