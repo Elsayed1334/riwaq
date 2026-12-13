@@ -7,7 +7,7 @@
     <description>حلقات عن الكتب والروايات والقصص: تعريف بالعمل ثم قراءة من نصه. كل النصوص من الملكية العامة أو بترخيص حر.</description>
     <language>ar</language>
     <copyright>رواق — نصوص من الملكية العامة</copyright>
-    <lastBuildDate>Mon, 04 Jan 2027 09:00:00 +0300</lastBuildDate>
+    <lastBuildDate>Thu, 14 Jan 2027 09:00:00 +0300</lastBuildDate>
     <generator>riwaq build_podcast.py</generator>
     <itunes:author>رواق</itunes:author>
     <itunes:summary>حلقات عن الكتب والروايات والقصص: تعريف بالعمل ثم قراءة من نصه.</itunes:summary>
@@ -929,6 +929,188 @@
       <itunes:duration>0:03:27</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>64</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>تلبيس إبليس: كيف يُخدع الإنسان باسم الدين؟</title>
+      <description>من أخطر ما يفعله الإنسان بنفسه أن يظن أنه يفعل الصواب وهو يفعل ما يهواه. وهذا موضوع كتاب كامل لابن الجوزي: «تلبيس إبليس».
+
+فكرة الكتاب أن الشيطان لا يأتي الإنسان بالمعصية مباشرة، بل يزيّن له الطريق على مراحل: يبدأ بالشبهة، ثم بالتأويل، ثم بالفعل، ثم بالدفاع عنه. ولذلك تجد الكتاب مليئًا بأمثلة عن أناس كانوا يتقربون بما يبعدهم، ويظنون أنهم على هدى.
+
+والكتاب في أصله ردّ على فرق وطرق في زمنه، لكن قيمته اليوم أوسع: إنه تحليل نفسي للتبرير. من يقرأه يتعلم أن يسأل نفسه: هل أنا أفعل هذا لأنني أريده، أم لأنني أريد وجه الله؟ والسؤال الثاني هو الذي يفضح الأول.
+
+قيمته العملية في ثلاثة أمور: أن التبرير أخطر</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-65</guid>
+      <pubDate>Mon, 04 Jan 2027 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-65.mp3" length="2747290" type="audio/mpeg"/>
+      <itunes:duration>0:03:49</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>65</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>كتاب الزهرة: أول كتاب في الحب</title>
+      <description>قبل ألف سنة كتب رجل عربي كتابًا عن الحب، ليس عن الزواج ولا عن الأخلاق، بل عن العشق نفسه: ما هو، وكيف يبدأ، وكيف ينتهي. اسمه «كتاب الزهرة»، وصاحبه محمد بن داود الظاهري، المتوفى سنة ٢٩٧ للهجرة.
+
+الكتاب مقسّم على أبواب: من أحبّ في المنام، من أحبّ بالسماع، من أحبّ من صورة، العفة في الحب، الخيانة، الفراق، الموت من الحب. وفي كل باب شعر وحكايات وأخبار عن عشاق من العرب.
+
+قيمته أنه يوثّق ثقافة كاملة: كيف كان الناس يفكرون في العاطفة، وكيف كانوا يعبرون عنها في زمن لا يوجد فيه رسائل ولا تطبيقات. وستجد فيه نصوصًا تُقرأ كأنها كُتبت أمس: الشك، والغيرة، والانتظار.
+
+وهو أيضًا كتاب لغة: ألفاظ الحب في العربية ثر</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-66</guid>
+      <pubDate>Tue, 05 Jan 2027 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-66.mp3" length="2602467" type="audio/mpeg"/>
+      <itunes:duration>0:03:37</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>66</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>مدارج السالكين: خريطة الطريق</title>
+      <description>إذا كانت الكتب أحيانًا خرائط، فهذا الكتاب خريطة طريق طويل: «مدارج السالكين» لابن القيم، شرح لمنازل السائرين.
+
+الكتاب يشرح منازل السلوك واحدة واحدة: اليقظة، ثم التوبة، ثم المحاسبة، ثم الخوف والرجاء، ثم الصبر، ثم الشكر، ثم الرضا. ولكل منزلة تعريف، وشرح، وأدلة، وأخطاء يقع فيها من يدّعيها.
+
+قيمته أنه يحوّل الكلام الأخلاقي إلى مراحل قابلة للقياس: أنت الآن في أي منزلة؟ وما الذي ينقصك للانتقال؟ وهذا أسلوب عملي لا وعظي، ولهذا ينتفع به من لا يحب الكتب الوعظية الطويلة.
+
+ومن أعمق ما فيه حديثه عن المحاسبة: أن يقف الإنسان مع نفسه في آخر اليوم، فيسأل عن وقته وكلامه وأثره، لا عن نجاحه فقط. وهذه عادة صغيرة تُ</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-67</guid>
+      <pubDate>Wed, 06 Jan 2027 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-67.mp3" length="2677700" type="audio/mpeg"/>
+      <itunes:duration>0:03:43</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>67</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>إغاثة اللهفان: العلاج بالمعنى</title>
+      <description>هناك كتاب يقرأه من يمر بضيق، لا لأنه يعد بالفرج، بل لأنه يشرح الحالة. «إغاثة اللهفان» لابن القيم من هذا النوع: كتاب في أمراض القلب وعلاجها.
+
+يبدأ من فكرة أن للإنسان مرضين: مرض بدن يُعالج بالطب، ومرض قلب يُعالج بالمعنى. ثم يتكلم عن الحسد، والكبر، والرياء، والغفلة، ويضع لكل مرض دواءه: الحسد بالدعاء للمحسود، والكبر بالنظر إلى من هو أعلى، والغفلة بالذكر.
+
+قيمته اليوم أنه يعطي أسماء لما نشعر به: كثيرون يعانون ولا يجدون الكلمة التي تصف ما بهم. ومن وجد الاسم، وجد بداية الطريق.
+
+وهو أيضًا كتاب عن الأمل بلا تهويل: لا يقول لك إن كل شيء سيكون بخير، بل يقول إن الطريق طويل ومحتاج صبرًا.
+
+اقرأه في جلسات قصي</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-68</guid>
+      <pubDate>Thu, 07 Jan 2027 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-68.mp3" length="2679581" type="audio/mpeg"/>
+      <itunes:duration>0:03:43</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>68</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>الصحيفة السجادية: أدب الدعاء</title>
+      <description>هناك نصوص دينية تُقرأ للفقه، ونصوص تُقرأ للأدب، وقليل يجمع بينهما. «الصحيفة السجادية» من هذا القليل: مجموعة أدعية تُعدّ من أرفع النثر العربي.
+
+نسبتها إلى علي بن الحسين زين العابدين، المتوفى سنة ٩٥ للهجرة. وفيها أدعية منظمة: دعاء الصباح، دعاء المساكين، دعاء المرضى، دعاء الجيران، دعاء لقاء الأعداء. كل حالة إنسانية لها دعاء.
+
+قيمتها الأدبية في لغتها: جملة قصيرة، معنى واسع، وصورة دقيقة. ومن يقرأها يجد نفسه أمام مدرسة في الكتابة: كيف تقول طلبًا بلا إلحاح، وكيف تصف عيبك بلا تشهير بنفسك.
+
+وقيمتها الإنسانية في تنوع حالاتها: ليست نصوصًا لساعات معينة، بل لمواقف الحياة كلها، من الفقر إلى الشفاء إلى العتا</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-69</guid>
+      <pubDate>Fri, 08 Jan 2027 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-69.mp3" length="2539460" type="audio/mpeg"/>
+      <itunes:duration>0:03:32</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>69</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>كشف الشبهات: الجدل بلغة واضحة</title>
+      <description>كتاب صغير في حجمه، كبير في أثره التاريخي: «كشف الشبهات» لمحمد بن عبد الوهاب، المتوفى سنة ١٢٠٦ للهجرة.
+
+الكتاب في أصله رسالة في التوحيد، ويأتي على شبهات معينة ثم يرد عليها بالآية والحديث. وأهميته ليست في النتيجة فقط، بل في الشكل: كيف يقدّم مؤلفه اعتراضًا، ثم يرد عليه بجملة قصيرة، ثم ينتقل.
+
+هذا الشكل يجعل الكتاب قابلًا للقراءة في جلسة واحدة، ويجعله نموذجًا لكتابة الجدل المختصر: أن تذكر قول خصمك كما هو، ثم تضع جوابك، ثم تدل على مرجعك.
+
+والقارئ اليوم يستفيد من الكتاب في ثلاثة أمور: أن يعرف أن الاختلاف في العقيدة له تاريخ طويل؛ وأن اللغة الواضحة أقوى من اللغة الغامضة في النقاش؛ وأن الاستدلال يحتاج</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-70</guid>
+      <pubDate>Sat, 09 Jan 2027 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-70.mp3" length="2545729" type="audio/mpeg"/>
+      <itunes:duration>0:03:32</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>70</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>كيمياء السعادة: كتاب صغير عن الطمأنينة</title>
+      <description>عنوان الكتاب قديم ويبدو غريبًا، لكن سؤاله حديث جدًا: كيف أسعد؟ «كيمياء السعادة» للغزالي، وهو من أواخر ما كتب، وأقربها إلى القارئ العادي.
+
+فكرته أن الإنسان مركّب من جسد وقلب، وأن السعادة ليست في المال ولا في الجاه، بل في معرفة النفس وتهذيبها. ويستخدم الغزالي استعارات عملية: القلب كالمرآة، والذنب كالصدأ، والتوبة كالجَلاء.
+
+وهو أقصر من «إحياء علوم الدين» بكثير، ولذلك يصلح مدخلًا إليه: من قرأ كيمياء السعادة ثم أراد التوسع، انتقل إلى الإحياء، ومن اكتفى بها فقد أخذ الخلاصة.
+
+قيمته أنه يخاطب القارئ بلغة الحياة اليومية: النوم، والطعام، والكلام، والصحبة. لا يطلب منك أن تعتزل العالم، بل أن تعرف كيف تعيش</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-71</guid>
+      <pubDate>Sun, 10 Jan 2027 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-71.mp3" length="2491499" type="audio/mpeg"/>
+      <itunes:duration>0:03:28</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>71</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>سياوش: براءة في زمن الخيانة</title>
+      <description>من أعظم قصص الشاهنامة، وأكثرها إيلامًا: قصة سياوش، الأمير الشاب الذي يُتّهم ظلمًا ثم يُقتل، فتصير قصته أصلًا من أصول الحزن في الأدب الفارسي.
+
+الحكاية تبدأ بتهمة زائفة من زوجة أبيه، ثم يختار سياوش النار ليُثبت براءته، فيمرّ من اللهب سالمًا. لكن البراءة لا تكفي، فيُقتل في الغربة بيد ملك ظالم، فيقوم أبوه كيكاوس بحرب ثأرية لا تنتهي.
+
+قيمتها الأدبية في بنائها: تهمة، فمحاكمة، فبراءة، فنفي، فخيانة، فقتل، فثأر. وهذا الخط نفسه ستجده في كثير من الأعمال الحديثة، من المسرح إلى السينما.
+
+وقيمتها الإنسانية أن الظلم لا يُقاس بالنتيجة فقط: سياوش انتصر في الاختبار ولم ينتصر في الحياة. وهذه حقيقة يرفض الأدب أن </description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-72</guid>
+      <pubDate>Mon, 11 Jan 2027 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-72.mp3" length="2691806" type="audio/mpeg"/>
+      <itunes:duration>0:03:44</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>72</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>الشعر العربي: كيف يُقرأ بيت واحد؟</title>
+      <description>في مكتبة رواق قسم كامل للشعر، وفيه دواوين ومختارات، من الشريف الرضي إلى ابن الرومي وأبي تمام. والسؤال الذي يشغل القارئ: كيف أقرأ بيتًا شعريًا قديمًا وأفهمه؟
+
+الطريقة تبدأ من الصورة: كل بيت فيه مشهد. ثم من المفارقة: ما الذي يقوله الشاعر وما الذي يعنيه؟ ثم من الإيقاع: كيف تُوزن الكلمات على البحر.
+
+خذ بيتًا من قصائد الشريف الرضي عن الشيب والزمن: الشاعر يشكو من تبدّل الأحباب، وليس هذا خبرًا بل حالة. والقارئ لا يحتاج معرفة كل المفردات ليشعر، بل يحتاج أن يتوقف عند الكلمة الغريبة ويسأل عنها.
+
+وفائدة قراءة الشعر اليوم أنها تُبطئك. في زمن التمرير السريع، بيت واحد يفرض عليك التوقف ثلاث دقائق، وهذا وحده </description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-73</guid>
+      <pubDate>Tue, 12 Jan 2027 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-73.mp3" length="2526608" type="audio/mpeg"/>
+      <itunes:duration>0:03:30</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>73</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>كيف تبني مكتبتك في سنة؟</title>
+      <description>هذه الحلقة مختلفة: ليست عن كتاب واحد، بل عن طريقة قراءة مكتبة كاملة.
+
+المشكلة أن الناس يبدأون بحماس ثم يتوقفون. والسبب غالبًا أنهم يختارون كتبًا أكبر من عادتهم. الحل أن تبدأ صغيرًا: كتاب قصير يُنهى في جلسة، ثم كتاب متوسط، ثم كبير. العادة قبل الكم.
+
+الخطة العملية: في الشهر الأول، كتاب واحد أسبوعيًا لا يزيد على خمسين صفحة. في الشهر الثاني، كتاب متوسط كل أسبوعين. من الشهر الرابع، كتاب كبير في الشهر. في نهاية السنة تكون قد قرأت ما بين خمسة عشر وعشرين كتابًا، وهذا أكثر مما يقرأه معظم الناس في خمس سنوات.
+
+والخطوة الثانية أن تُنوّع: كتاب في التاريخ، وآخر في الأدب، وثالث في العلوم أو اللغة. التنويع يم</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-74</guid>
+      <pubDate>Wed, 13 Jan 2027 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-74.mp3" length="2638516" type="audio/mpeg"/>
+      <itunes:duration>0:03:40</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>74</itunes:episode>
       <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
   </channel>
