@@ -7,7 +7,7 @@
     <description>حلقات عن الكتب والروايات والقصص: تعريف بالعمل ثم قراءة من نصه. كل النصوص من الملكية العامة أو بترخيص حر.</description>
     <language>ar</language>
     <copyright>رواق — نصوص من الملكية العامة</copyright>
-    <lastBuildDate>Fri, 25 Dec 2026 09:00:00 +0300</lastBuildDate>
+    <lastBuildDate>Mon, 04 Jan 2027 09:00:00 +0300</lastBuildDate>
     <generator>riwaq build_podcast.py</generator>
     <itunes:author>رواق</itunes:author>
     <itunes:summary>حلقات عن الكتب والروايات والقصص: تعريف بالعمل ثم قراءة من نصه.</itunes:summary>
@@ -757,6 +757,178 @@
       <itunes:duration>0:03:45</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>54</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>صيد الخاطر: كيف تُمسك بالفكرة قبل أن تفلت؟</title>
+      <description>كل من كتب في حياته يعرف هذه اللحظة: تأتي الفكرة، تلمع، ثم تذهب. ابن الجوزي وجد لها حلًّا قبل تسعة قرون: أن يكتبها في الحال، ويسمّي كتابه «صيد الخاطر».
+
+يقول في مقدمته: «ورأيت من نفسي أنني كلما فتحت بصر التفكر سنح له من عجائب الغيب ما لم يكن في حساب، فأنثال عليه من كثيب التفهيم ما لا يجوز التفريط فيه، فجعلت هذا الكتاب قيدًا لصيد الخاطر». أي أن الكتاب نفسه أداة، لا مؤلَّف نهائي: شبكة يُمسك بها ما يمر في الذهن.
+
+والكتاب مقالات قصيرة، كل واحدة في فكرة: عن الصبر، عن الحسد، عن الرياء، عن صحبة الناس، عن المال، عن الموت. لا مقدمة طويلة ولا تقسيم ممل، بل فكرة تُطرح في صفحة وتُختم بخلاصة. ولذلك يُقرأ كم</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-55</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-55.mp3" length="2773308" type="audio/mpeg"/>
+      <itunes:duration>0:03:51</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>55</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>تهافت الفلاسفة: جدل بلا سباب</title>
+      <description>كتاب صغير في حجمه، كبير في أثره: «تهافت الفلاسفة» للغزالي، وهو نقد منهجي لأقوال الفلاسفة، لا هجوم عليهم.
+
+يقول في مقدمته: «ونحن نكشف عن فنون ما انخدعوا به، من التخابيل والأباطيل، ونبين أن كل ذلك تهويل ماوراءه تحصيل». لاحظ التوازن: «تهويل» في اللفظ، لكنه يعترف بأن وراءه «تحصيلًا»، أي جهدًا حقيقيًا. هذا أدب الخلاف في أرقى صوره.
+
+والكتاب يعرض عشرين مسألة، فينقل قول الفيلسوف أولًا بدقته، ثم يردّ عليه بالبرهان. وفي مسائل ثلاث يكفّرهم، وهو موقف قاسٍ، لكنه لا يخفيه ولا يلطّفه. والقارئ اليوم يستفيد من الجدل نفسه أكثر من النتيجة.
+
+قيمته ثلاثة: أنه يعرّفك بمشكلات الفلسفة (قدم العالم، النفس، البعث) بلغة </description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-56</guid>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-56.mp3" length="2693060" type="audio/mpeg"/>
+      <itunes:duration>0:03:44</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>56</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>وفيات الأعيان: الناس كما رآهم ابن خلكان</title>
+      <description>إذا أردت أن تعرف كيف كان العلماء يتحدثون عن بعضهم في المجالس، فاقرأ وفيات الأعيان. ابن خلكان، قاضٍ ومؤرخ مات سنة ٦٨١ للهجرة، جمع تراجم الأعيان وربط كل ترجمة بحكاية تُروى.
+
+وهو لا يكتفي بالتاريخ، بل ينقل الأقوال الطريفة. يقول في ترجمة أبي عبيدة: «وكان أبو نواس يتعلم من أبي عبيدة ويصفه ويشنأ الأصمعي ويهجره، فقيل له: ما تقول في الأصمعي؟ فقال: بلبل في قفص. قيل: فما تقول في خلف الأحمر؟ فقال: جمع علوم الناس وفهمها. قيل: فما تقول في أبي عبيدة؟ فقال: ذاك أديم طوي على علم». ثلاث جمل، وفيها نقد ثلاثة علماء بلا كلمة سباب.
+
+قيمة الكتاب أنه يجعل التاريخ بشريًا: أسماء، ومدن، ومجالس، وخلافات، ومزاح. وترى فيه</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-57</guid>
+      <pubDate>Sun, 27 Dec 2026 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-57.mp3" length="2768920" type="audio/mpeg"/>
+      <itunes:duration>0:03:51</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>57</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>الأدب الصغير: نصيحة أب لابنه</title>
+      <description>لو أراد أحد أن يكتب رسالة إلى ابنه في ثلاث صفحات، فيقول له كل ما يحتاج في الحياة، لكانت هذه الرسالة شبيهة بـ«الأدب الصغير» لابن المقفع.
+
+يبدأ ابن المقفع بجملة تُدرس إلى اليوم: «أما بعد، فإن لكل مخلوق حاجة، ولكل حاجة غاية، ولكل غاية سبيلًا». أي أن في الحياة نظامًا: تريد شيئًا، فاعرف غايته، ثم اسلك سبيله. ثم يمضي في الأخلاق واللسان والصديق والمال والسلطان.
+
+والكتاب صغير لكنه كثيف: كل فقرة حكمة عملية. يقول في الصديق ما معناه: لا تتخذ صديقًا إلا من تغفر له زلته، وتثق بنصيحته، ويشتد عضده عند حاجتك. وهذه مواصفة يمكن أن تُقاس عليها الصداقات اليوم.
+
+قيمته أنه يخاطب القارئ كإنسان مسؤول، لا كطفل. لا وعظ</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-58</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-58.mp3" length="2747917" type="audio/mpeg"/>
+      <itunes:duration>0:03:49</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>58</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>الشاهنامة: ملحمة الفرس في العربية</title>
+      <description>ملحمة من ستين ألف بيت، كتبها شاعر في القرن الرابع الهجري، فصارت ذاكرة أمة كاملة. الشاهنامة للفردوسي، وهي هنا في ترجمة عربية قديمة، في قسم «ترجمات قديمة» بمكتبة رواق.
+
+الفردوسي جمع تاريخ ملوك فارس وأساطيرهم في بحر متقارب، من الملك الأول إلى سقوط الدولة الساسانية. وفيها أبطال كرستم، وحكايات الحب، وخيانات العرش، ومآسٍ لا تُنسى.
+
+اقرأ منها مقطعًا: «قال فوردت البشائر على أمه مانك بأن ذاك الهلال صار بدار كاملًا، وتلك المخايل فيه صرن شمائلًا، وأن ابنها طاول الأفلاك، وقطّر على أرض المهانة الضحاك». لاحظ اللغة: صور متتابعة، واستعارة في كل جملة، ونثر عربي قديم يمتلك موسيقى خاصة.
+
+قيمتها الأدبية في اللغة:</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-59</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-59.mp3" length="2647920" type="audio/mpeg"/>
+      <itunes:duration>0:03:41</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>59</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>البداية والنهاية: التاريخ بلا تجميل</title>
+      <description>من كتب التاريخ التي يُرجع إليها في كل بحث: «البداية والنهاية» لابن كثير، المتوفى سنة ٧٧٤ للهجرة. يبدأ من خلق الكون وينتهي بأحداث زمنه، ثم يعرض أشراط الساعة وأخبار الآخرة.
+
+منهجه ظاهر في كل صفحة: يذكر الآية، ثم الحديث بإسناده، ثم كلام العلماء، ثم يرجّح. وإذا لم يجد دليلًا قال «والله أعلم». وهذه العبارة القصيرة هي أعظم أمانة في كتاب التاريخ، لأنها تعترف بالحدود.
+
+والكتاب ليس تاريخًا سياسيًا فقط: فيه أخبار الأمم السابقة، والأنبياء، والأحداث الطبيعية، والفتن. وترتيبه الزمني يجعله مرجعًا سهلًا: تبحث عن سنة فتجد أحداثها في موضعها، وتجد معها ما روي من أحاديث وأقوال.
+
+قيمته لك اليوم أنه يعلمك الفرق بي</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-60</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-60.mp3" length="2615947" type="audio/mpeg"/>
+      <itunes:duration>0:03:38</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>60</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>اليمامتان: الرافعي والحكاية الوجدانية</title>
+      <description>في أدبنا الحديث كاتب يُتهم بأنه يكتب بلغة قديمة، ثم يكتشف القارئ أن لغته هي سرّ تأثيره. هو مصطفى صادق الرافعي، الذي مات سنة ١٩٣٩، وله في مكتبتنا نص «اليمامتان».
+
+الرافعي يكتب القصة القصيرة كما تُكتب اللوحة: مشهد، وحوار قليل، ثم انفجار عاطفي هادئ. وفي «اليمامتان» يشتغل على ثنائية: الطائران، والإنسانان، والحب الذي لا يكتمل. والنص يبدأ برواية عن الواقدي: «هذا ما أثبتَه الواقدي في روايته، ولم يكن معنيا إلا بأخبار المغزى والفتوح... أما ما أغفله فهو ما نَقُصُه نحن».
+
+لاحظ الفكرة: أن المؤرخ يكتب ما يخدم غرضه، وأن الأديب يكمل ما أغفله المؤرخ. وهذه واحدة من أعمق لفتات الرافعي: التاريخ يترك فراغًا، والأ</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-61</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-61.mp3" length="2584286" type="audio/mpeg"/>
+      <itunes:duration>0:03:35</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>61</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>الأربعون النووية: أربعون حديثًا تُغيّر حياتك</title>
+      <description>أربعون حديثًا فقط، ومع ذلك صارت من أشهر كتب المسلمين. جمعها النووي، المتوفى سنة ٦٧٦ للهجرة، واختارها لتكون أصولًا في الدين: النية، والإسلام والإيمان، والحلال والحرام، والنصيحة.
+
+وميزتها أنها مع شروحها: كل حديث يُتبع بشرح وفوائد. تقرأ في شرح حديث النية: «دل الحديث على أن النية معيار لتصحيح الأعمال، فحيث صلحت النية صلح العمل، وحيث فسدت فسد العمل». وهذه قاعدة تنفعك في العمل والدراسة والصدقة، لا في العبادة وحدها.
+
+قيمة الكتاب في منهجه: أربعون حديثًا، لا أكثر. أي أن المؤلف اختار أن يقدّم القليل النافع على الكثير الممل. وهذه فكرة إدارية أيضًا: من يريد أن يؤثر في فريقه، فليختر أربعين قاعدة ويثبت عليه</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-62</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-62.mp3" length="2536325" type="audio/mpeg"/>
+      <itunes:duration>0:03:31</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>62</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>الاقتصاد في الاعتقاد: الإيجاز كمنهج</title>
+      <description>عنوان الكتاب هو فكرته: الاقتصاد، أي القصد بلا إسراف ولا تقصير. الغزالي يكتب هنا في العقيدة، لكنه يكتب بمنطق المهندس: مقدمة، ثم أدلة، ثم ردود، ثم خلاصة.
+
+والكتاب صغير مقارنة بغيره، وهذا مقصود: أراد أن يقدّم للقارئ ما يكفيه، لا كل ما يعرف. وفي زمن كثرت فيه الكتب الكبيرة، يبقى الكتاب الصغير الذي يُحسن الاختيار أنفع من مجلدات تُترك.
+
+منهجه في الاستدلال: يبدأ بالمتفق عليه، ثم ينتقل إلى المختلف فيه، ويقدّم الأدلة بالترتيب: العقلي، ثم النقلي. ولا يخاف أن يقول «هذا ضعيف» أو «هذا محتمل»، لأن غايته الفهم لا الانتصار.
+
+قيمته لك اليوم أنه نموذج للكتابة المختصرة المفيدة: كيف تقول ما تريد في صفحات، بلا حشو </description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-63</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-63.mp3" length="2357648" type="audio/mpeg"/>
+      <itunes:duration>0:03:16</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>63</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>الحجاب: كتاب من 1909 يُقرأ اليوم</title>
+      <description>كتاب صدر في مطلع القرن العشرين، كتبته امرأة، وأثار ضجة، وما زال يُقرأ. «الحجاب» لنظيرة زين الدين، وهي كاتبة لبنانية عاشت في زمن التحول الكبير.
+
+الكتاب ليس هجومًا ولا دفاعًا بسيطًا، بل محاولة سؤال: ما الذي تغيّر في حياة النساء، وما الذي لم يتغير؟ تقرأ فيه وصفًا لامرأة عادت من أوروبا: «ذهب فلان إلى أوروبا وما نُنْكِر من أمره شيئًا، فلبِثَ فيها بضع سنين، ثم عاد وما بقي مما كُنّا نعرفه منه شيء». الجملة ساخرة بلا صراخ.
+
+قيمته اليوم أنه وثيقة على نقاش قديم لم ينته: كيف نتعامل مع التغيير القادم من الخارج؟ هل نرفضه كله، أم نقبله كله، أم نفرز؟ والكاتبة تختار الطريق الثالث، وهو الأصعب.
+
+والكتاب يقرأ أيض</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-64</guid>
+      <pubDate>Sun, 03 Jan 2027 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-64.mp3" length="2488051" type="audio/mpeg"/>
+      <itunes:duration>0:03:27</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>64</itunes:episode>
       <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
   </channel>
