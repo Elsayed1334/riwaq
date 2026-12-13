@@ -66,9 +66,7 @@ function searchBooks(q) {
 }
 
 function libraryTotal() {
-    const base = cat.manifest ? cat.manifest.total : 0;
-    const own = state.books.filter((b) => !b.gid).length;
-    return base + own;
+    return state.books.length;
 }
 
 function langName(code) {
@@ -100,8 +98,8 @@ function viewHome() {
         </div>
         <h1 class="hero-title">${t('اقرأ من رواق', 'Read from Riwaq')}</h1>
         <p class="hero-text">${t(
-            'مكتبة عربية للنصوص الحرة: كتب تراثية وكلاسيكيات عالمية انتهت مدة حماية حقوقها، بنصوصها الكاملة وواجهة قراءة مريحة.',
-            'A library of free texts: Arabic heritage and world classics whose copyright has expired, in full, with a comfortable reader.',
+            'مكتبة عربية للنصوص الحرة: ' + nf(textBooks().length) + ' كتاب بنصه الكامل جوه الموقع. كل كتاب هنا بيفتح ويقرأ — مفيش عنوان بدون نص.',
+            'A library of free texts: ' + nf(textBooks().length) + ' books in full, every one of them readable here. No title without a text.',
         )}</p>
         <div class="search"><input id="q" type="search" placeholder="${t('ابحث باسم كتاب أو مؤلف', 'Search by title or author')}" aria-label="${t('بحث', 'Search')}" /></div>
         <div id="qres"></div>
@@ -111,17 +109,13 @@ function viewHome() {
             <div><b>${nf(words())}</b><span>${t('كلمة للقراءة', 'words to read')}</span></div>
         </div>
         <div class="quick">
-            <a class="quick-card" href="#/all"><b>${t('المكتبة الكاملة', 'Full library')}</b><span>${catTotalLabel()}</span></a>
             <a class="quick-card" href="#/podcast"><b>${t('بودكاست رواق', 'Riwaq podcast')}</b><span>${t('حلقات عن الكتب والروايات', 'Episodes on books and novels')}</span></a>
-            <a class="quick-card" href="#/all" data-subj="history"><b>${t('كتب تاريخية', 'History')}</b><span>${t('من فهرس المكتبة', 'From the catalogue')}</span></a>
-            <a class="quick-card" href="#/all" data-subj="religion"><b>${t('كتب دينية', 'Religion')}</b><span>${t('من فهرس المكتبة', 'From the catalogue')}</span></a>
-            <a class="quick-card" href="#/all" data-subj="science"><b>${t('كتب علمية', 'Science')}</b><span>${t('من فهرس المكتبة', 'From the catalogue')}</span></a>
         </div>
     </header>
     <section class="block">
         <h2 class="block-title">${t('الأقسام', 'Sections')}</h2>
         <div class="sections">
-            ${SECTIONS.map(
+            ${SECTIONS.filter((s) => inSection(s.id).some(hasText)).map(
                 (s) => `<a class="section-card" href="#/section/${s.id}">
                     <span class="section-name">${esc(t(s.ar, s.en))}</span>
                     <span class="section-count">${nf(inSection(s.id).length)} ${t('عنوان', 'titles')}</span>
@@ -434,61 +428,42 @@ async function catLoad(code) {
 
 let catOnProgress = null;
 
-function catFiltered() {
+function libList() {
     const term = cat.q.trim().toLowerCase();
-    let list = cat.items;
-    if (cat.subj) list = list.filter((r) => r[6] === cat.subj);
-    if (!term) return list;
-    return list.filter((r) => String(r[1]).toLowerCase().includes(term) || String(r[2]).toLowerCase().includes(term));
-}
-
-function subjChips() {
-    const counts = {};
-    for (const r of cat.items) counts[r[6] || ''] = (counts[r[6] || ''] || 0) + 1;
-    return SUBJ.map(([code, ar, en]) => {
-        const n = counts[code] || 0;
-        return `<button type="button" class="chip ${cat.subj === code ? 'is-on' : ''}" data-subj="${code}">${esc(t(ar, en))}${code ? ' · ' + nf(n) : ''}</button>`;
-    }).join('');
-}
-
-function catRow(r) {
-    const [gid, title, author, lang, year, died, chunk, idx] = r;
-    return `<a class="catrow" href="#/g/${encodeURIComponent(lang)}/${chunk}/${idx}">
-        <span class="catrow-title">${esc(title)}</span>
-        <span class="catrow-meta">${esc(author || t('مؤلف غير معروف', 'Unknown author'))}${year ? ' · ' + year : ''} · ${t('جوتنبرج', 'Gutenberg')} · ${gid}</span>
-    </a>`;
+    let list = textBooks();
+    if (cat.subj) list = list.filter((b) => b.section === cat.subj);
+    if (term)
+        list = list.filter((b) => {
+            const en = i18(b);
+            return b.title.includes(term) || b.author.includes(term) || String(b.topic || '').includes(term) ||
+                String(en.title_en || '').toLowerCase().includes(term) || String(en.author_en || '').toLowerCase().includes(term);
+        });
+    return list;
 }
 
 function catListHTML() {
-    if (cat.loading) return `<p class="loading">${esc(cat.progress || t('جارٍ التحميل…', 'Loading…'))}</p>`;
-    const list = catFiltered();
-    const chips = document.getElementById('subjchips');
-    if (chips) chips.innerHTML = subjChips();
-    if (!list.length) return `<p class="empty">${t('لا عناوين مطابقة.', 'No matching titles.')}</p>`;
+    const list = libList();
+    if (!list.length) return `<p class="empty">${t('لا كتب مطابقة.', 'No books match.')}</p>`;
     const shown = list.slice(0, cat.limit);
-    return `<p class="count">${nf(list.length)} ${t('عنوان', 'titles')}${cat.q ? ' · ' + t('بحث', 'search') : ''}</p>
-    <div class="list">${shown.map(catRow).join('')}</div>
+    return `<p class="count">${nf(list.length)} ${t('كتاب', 'books')}</p>
+    <div class="list">${shown.map(bookRow).join('')}</div>
     ${list.length > cat.limit ? `<button type="button" class="more" id="catmore">${t('اعرض المزيد', 'Show more')}</button>` : ''}`;
 }
 
 function viewAll() {
-    const m = cat.manifest;
-    const langs = m ? m.langs : [];
-    const chips = langs.slice(0, 14);
-    return `<nav class="crumbs"><a href="#/">${t('رواق', 'Riwaq')}</a><span>/</span><span>${t('المكتبة الكاملة', 'Full library')}</span></nav>
-    <h1 class="h1">${t('المكتبة الكاملة', 'The full library')}</h1>
-    <p class="lead">${m
-        ? t(
-              'فهرس مشروع جوتنبرج كامل: ' + nf(m.total) + ' عنوان في ' + nf(langs.length) + ' لغة، كلها في الملكية العامة، مع رابط القراءة الكاملة على جوتنبرج. اختر لغة ثم ابحث بالعربية أو بلغة الكتاب.',
-              'The complete Project Gutenberg catalogue: ' + nf(m.total) + ' titles in ' + nf(langs.length) + ' languages, all public domain, each linking to the full text at Gutenberg. Pick a language, then search by title or author.',
-          )
-        : t('جارٍ تحميل الفهرس…', 'Loading the catalogue…')}</p>
-    <div class="chips" id="langchips">${chips
-        .map((l) => `<button type="button" class="chip ${cat.lang === l.code ? 'is-on' : ''}" data-lang="${l.code}">${esc(t(l.ar, l.en))} · ${nf(l.count)}</button>`)
+    const all = textBooks();
+    const secs = SECTIONS.filter((x) => inSection(x.id).some(hasText));
+    return `<nav class="crumbs"><a href="#/">${t('رواق', 'Riwaq')}</a><span>/</span><span>${t('كل الكتب', 'All books')}</span></nav>
+    <h1 class="h1">${t('كل الكتب', 'All books')}</h1>
+    <p class="lead">${t(
+        'كل كتاب في رواق بنصه الكامل جوه الموقع: ' + nf(all.length) + ' كتاب، ' + nf(words()) + ' كلمة. مفيش عنوان بدون نص.',
+        'Every book in Riwaq is here in full: ' + nf(all.length) + ' books, ' + nf(words()) + ' words. No title without a text.',
+    )}</p>
+    <div class="chips" id="subjchips"><button type="button" class="chip ${cat.subj ? '' : 'is-on'}" data-subj="">${t('الكل', 'All')} · ${nf(all.length)}</button>${secs
+        .map((x) => `<button type="button" class="chip ${cat.subj === x.id ? 'is-on' : ''}" data-subj="${x.id}">${esc(t(x.arShort, x.enShort))} · ${nf(inSection(x.id).filter(hasText).length)}</button>`)
         .join('')}</div>
-    <div class="chips" id="subjchips">${subjChips()}</div>
     <div class="search"><input id="cq" type="search" value="${esc(cat.q)}" placeholder="${t('ابحث باسم كتاب أو مؤلف', 'Search by title or author')}" aria-label="${t('بحث', 'Search')}" /></div>
-    <div id="catbody">${cat.lang ? catListHTML() : `<p class="loading">${t('اختر لغة لتحميل فهرسها.', 'Pick a language to load its catalogue.')}</p>`}</div>`;
+    <div id="catbody">${catListHTML()}</div>`;
 }
 
 function viewCatBook(parts) {
@@ -683,7 +658,6 @@ async function route() {
     let html = '';
     if (parts.length === 0) html = viewHome();
     else if (parts[0] === 'all') html = viewAll();
-    else if (parts[0] === 'g') html = viewCatBook(parts);
     else if (parts[0] === 'podcast') html = viewPodcast();
     else if (parts[0] === 'about') html = viewAbout();
     else if (parts[0] === 'section') html = viewSection(parts[1] || '');
@@ -691,13 +665,6 @@ async function route() {
     else html = viewHome();
     app.innerHTML = html;
     wire(parts, null);
-    if (parts[0] === 'all') {
-        catManifest().then(() => {
-            if (!cat.lang) { catLoad('en').then(() => renderAll()); return; }
-            renderAll();
-        });
-    }
-    if (parts[0] === 'g') fillCatBook(parts);
     if (parts[0] === 'podcast') podEps().then(() => { if (!pod.eps.length) return; renderPodcast(); });
 }
 
@@ -875,7 +842,6 @@ async function boot() {
         fetch('data/books.json').then((r) => r.json()),
         fetch('data/dl_index.json').then((r) => r.json()),
         fetch('data/i18n.json').then((r) => r.json()),
-        catManifest().catch(() => null),
     ]);
     state.books = books;
     state.byId = Object.fromEntries(books.map((b) => [b.id, b]));
