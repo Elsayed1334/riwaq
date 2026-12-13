@@ -530,7 +530,7 @@ function podRow(e, i) {
 }
 
 function viewPodcast() {
-    const eps = pod.eps || [];
+    const eps = (pod.eps || []).filter((e) => e.audio);
     const totalSecs = eps.reduce((a, e) => a + (e.secs || 0), 0);
     const cur = eps[pod.i];
     return `<nav class="crumbs"><a href="#/">${t('رواق', 'Riwaq')}</a><span>/</span><span>${t('بودكاست رواق', 'Riwaq podcast')}</span></nav>
