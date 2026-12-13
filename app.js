@@ -10,6 +10,7 @@ const SECTIONS = [
 const audioIdx = {};
 /* مسار الصوت: يقرأ أولًا حقل audio في بيانات الكتاب (data/books.json) ثم data/audio_index.json */
 function bookAudio(b){ if(!b) return null; if(b.audio && b.audio.src) return b.audio; return audioIdx[b.id] || null; }
+function audioClips(b){ const a = bookAudio(b); if(!a) return []; if(a.clips && a.clips.length) return a.clips; return [{t: a.label_ar || '', src: a.src, secs: a.secs || 0}]; }
 const state = { books: [], byId: {}, dl: {}, i18n: {}, q: '', topic: '', limit: 24, text: null, page: 0, lang: 'ar' };
 
 const store = {
@@ -112,6 +113,7 @@ function viewHome() {
         </div>
         <div class="quick">
             <a class="quick-card" href="#/podcast"><b>${t('بودكاست رواق', 'Riwaq podcast')}</b><span>${t('حلقات عن الكتب والروايات', 'Episodes on books and novels')}</span></a>
+            <a class="quick-card" href="#/audio"><b>${t('الكتب الصوتية', 'Audiobooks')}</b><span>${t('اسمع الكتاب من صفحته', 'Listen from the book page')}</span></a>
         </div>
     </header>
     <section class="block">
@@ -223,11 +225,12 @@ function viewBook(id) {
         ${(() => { const a = bookAudio(b); return `<button type="button" class="btn${a ? '' : ' btn-ghost'}" id="listen" ${a ? '' : 'disabled aria-disabled="true"'}>${a ? '🎧 ' + t('اسمع', 'Listen') : '🎧 ' + t('اسمع', 'Listen') + ' · ' + t('قريبًا', 'Soon')}</button>`; })()}
     </div>
     <p id="sharemsg" class="sharemsg"></p>
-    ${(() => { const a = bookAudio(b); return a ? `<div class="audiobar" id="audiobar" hidden>
-        <p class="audiobar-label">${t('اسمع الكتاب', 'Listen to the book')} · ${esc(t(a.label_ar || '', a.label_en || ''))}</p>
-        <audio id="bookaudio" controls preload="metadata" src="${esc(a.src)}"></audio>
-        <p class="dlnote">${t('التسجيل بصوت عربي ومتاح للتحميل.', 'Recorded in Arabic and downloadable.')}</p>
-    </div>` : ''; })()}
+    ${(() => { const a = bookAudio(b); if (!a) return ''; const cl = audioClips(b); return `<div class="audiobar" id="audiobar" hidden>
+        <p class="audiobar-label">${t('اسمع الكتاب', 'Listen to the book')} · ${nf(cl.length)} ${t('تسجيل', 'recordings')} · ${nf(Math.round((a.secs || 0) / 60))} ${t('دقيقة', 'min')}</p>
+        <audio id="bookaudio" controls preload="metadata" src="${esc(cl[0].src)}"></audio>
+        ${cl.length > 1 ? cl.slice(1).map((c) => `<div class="clip"><p class="clip-title">${esc(c.t)}</p><audio controls preload="none" src="${esc(c.src)}"></audio></div>`).join('') : ''}
+        <p class="dlnote">${t('تسجيلات عربية مسجّلة، متاحة للاستماع والتحميل، وتعمل بدون إنترنت بعد حفظها.', 'Recorded Arabic audio you can play, download and keep offline.')}</p>
+    </div>`; })()}
     ${text ? `<p class="dlnote">${t(
         'التحميل مجاني وللاستخدام الشخصي. ملف PDF يفتح على الموبايل بدون إنترنت، وفي آخره المصدر والترخيص فاذكرهما إن أعدت النشر.',
         'The download is free for personal use. The PDF opens offline on a phone; the source and licence are printed at the end, so keep them if you republish.',
@@ -287,10 +290,10 @@ function viewReader(b) {
                     .join('')}
             </div>
         </div>
-        ${(() => { const a = bookAudio(b); return a ? `<div class="audiobar">
-            <p class="audiobar-label">${t('تسجيل صوتي', 'Recorded audio')} · ${esc(t(a.label_ar || '', a.label_en || ''))}</p>
-            <audio controls preload="metadata" src="${esc(a.src)}"></audio>
-        </div>` : ''; })()}
+        ${(() => { const a = bookAudio(b); if (!a) return ''; const cl = audioClips(b); return `<div class="audiobar">
+            <p class="audiobar-label">${t('تسجيل صوتي', 'Recorded audio')} · ${esc(cl[0].t || t(a.label_ar || '', a.label_en || ''))}</p>
+            <audio controls preload="none" src="${esc(cl[0].src)}"></audio>
+        </div>`; })()}
         <p class="reader-meta">${esc(page.title)} · ${t('صفحة', 'page')} ${nf(i + 1)} ${t('من', 'of')} ${nf(total)} · ${pct}% · ${t('حجم الخط', 'size')} ${nf(font)} · ${t('وضع', 'mode')} ${t(THEME_LABEL[rtheme][0], THEME_LABEL[rtheme][1])}${isEn() ? ' · text in Arabic' : ''}</p>
         <article class="reader-text" dir="rtl" style="font-size:${font}px">${page.paras.map(para).join('')}</article>
         <div class="reader-nav">
@@ -532,6 +535,35 @@ function podRow(e, i) {
     </button>`;
 }
 
+function audioBooks() {
+    return state.books.filter((b) => bookAudio(b)).sort((a, b) => (bookAudio(b).secs || 0) - (bookAudio(a).secs || 0));
+}
+
+function viewAudioBooks() {
+    const list = audioBooks();
+    const mins = Math.round(list.reduce((s, b) => s + (bookAudio(b).secs || 0), 0) / 60);
+    return `<nav class="crumbs"><a href="#/">${t('رواق', 'Riwaq')}</a><span>/</span><span>${t('الكتب الصوتية', 'Audiobooks')}</span></nav>
+    <h1 class="h1">${t('الكتب الصوتية', 'Audiobooks')}</h1>
+    <p class="lead">${t(
+        nf(list.length) + ' كتاب بصوت عربي مسجّل، ' + nf(mins) + ' دقيقة استماع. كل تسجيل مربوط بكتابه، وبعضه حلقات من بودكاست رواق.',
+        nf(list.length) + ' books with recorded Arabic audio, ' + nf(mins) + ' minutes of listening. Every recording is linked to its book, and some are Riwaq podcast episodes.',
+    )}</p>
+    <div class="list">${list
+        .map((b) => {
+            const a = bookAudio(b);
+            const n = (a.clips && a.clips.length) || a.n || 1;
+            return `<a class="row" href="#/book/${encodeURIComponent(b.id)}">
+                ${cover(b)}
+                <span class="row-body">
+                    <span class="row-title">${esc(bTitle(b))}</span>
+                    <span class="row-author">${esc(bAuthor(b))}</span>
+                    <span class="row-meta">${nf(n)} ${t('تسجيل', 'recordings')} · ${nf(Math.round((a.secs || 0) / 60))} ${t('دقيقة', 'min')}</span>
+                </span>
+            </a>`;
+        })
+        .join('')}</div>`;
+}
+
 function viewPodcast() {
     const eps = (pod.eps || []).filter((e) => e.audio);
     const totalSecs = eps.reduce((a, e) => a + (e.secs || 0), 0);
@@ -662,6 +694,7 @@ async function route() {
     if (parts.length === 0) html = viewHome();
     else if (parts[0] === 'all') html = viewAll();
     else if (parts[0] === 'podcast') html = viewPodcast();
+    else if (parts[0] === 'audio') html = viewAudioBooks();
     else if (parts[0] === 'about') html = viewAbout();
     else if (parts[0] === 'section') html = viewSection(parts[1] || '');
     else if (parts[0] === 'book') html = viewBook(parts[1] || '');

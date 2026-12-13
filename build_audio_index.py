@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Build data/audio_index.json (per-book clips) and mirror a compact audio field onto books.json."""
+import json, os, re
+
+SITE = '/downloads/riwaq-site'
+books = json.load(open(f'{SITE}/data/books.json', encoding='utf-8'))
+eps = json.load(open(f'{SITE}/data/podcast.json', encoding='utf-8'))
+byid = {b['id']: b for b in books}
+
+
+def norm(s):
+    return re.sub(r'[^\w\u0600-\u06FF]+', '', s or '')
+
+
+bytitle, byauthor = {}, {}
+for b in books:
+    bytitle.setdefault(norm(b['title']), b)
+    byauthor.setdefault(norm(b['author']), []).append(b)
+
+OVERRIDE = {'وصايا الملوك': 'وصايا-الملوك-وصية-عريب-بن-زهير-8852'}
+AUTHOR_HINT = {'ديوان ابن الرومي': 'ابن الرومي', 'ديوان أبي تمام': 'أبو تمام', 'ديوان الشريف الرضي': 'الشريف الرضي'}
+
+
+def find_book(e):
+    raw = e.get('book') or ''
+    if OVERRIDE.get(raw):
+        return byid.get(OVERRIDE[raw])
+    if raw in AUTHOR_HINT:
+        lst = byauthor.get(norm(AUTHOR_HINT[raw]))
+        if lst:
+            return lst[0]
+    b = byid.get(raw) or bytitle.get(norm(raw))
+    if b:
+        return b
+    head = (e.get('title_ar') or '').split('—')[0].split(':')[0]
+    return bytitle.get(norm(head))
+
+
+index, skipped = {}, []
+
+adir = f'{SITE}/dl/audio'
+if os.path.isdir(adir):
+    for f in sorted(os.listdir(adir)):
+        if not f.endswith('.mp3'):
+            continue
+        bid = f[:-4]
+        if bid not in byid:
+            continue
+        secs = int(os.path.getsize(f'{adir}/{f}') * 8 / 40000)
+        index.setdefault(bid, []).append({'t': 'الفصل الأول (تسجيل كامل)', 'src': 'dl/audio/' + f, 'secs': secs, 'kind': 'chapter'})
+
+for e in eps:
+    if not e.get('audio'):
+        continue
+    b = find_book(e)
+    if not b:
+        skipped.append(e['id'])
+        continue
+    index.setdefault(b['id'], []).append({'t': e['title_ar'], 'src': e['audio'], 'secs': e.get('secs', 0), 'kind': 'episode', 'ep': e['id']})
+
+out = {}
+for bid, clips in index.items():
+    clips.sort(key=lambda c: (c['kind'] != 'chapter', c.get('ep') or ''))
+    out[bid] = {
+        'src': clips[0]['src'],
+        'secs': sum(c['secs'] for c in clips),
+        'n': len(clips),
+        'label_ar': clips[0]['t'],
+        'label_en': clips[0]['t'],
+        'clips': [{'t': c['t'], 'src': c['src'], 'secs': c['secs']} for c in clips],
+    }
+
+json.dump(out, open(f'{SITE}/data/audio_index.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+for b in books:
+    a = out.get(b['id'])
+    if a:
+        b['audio'] = {'src': a['src'], 'secs': a['secs'], 'n': a['n'],
+                      'label_ar': a['label_ar'], 'label_en': a['label_en'], 'clips': a['clips']}
+    else:
+        b.pop('audio', None)
+json.dump(books, open(f'{SITE}/data/books.json', 'w', encoding='utf-8'), ensure_ascii=False)
+
+mins = sum(v['secs'] for v in out.values()) / 60
+print('books with audio', len(out), 'of', len(books), '| clips', sum(v['n'] for v in out.values()),
+      '| minutes', round(mins, 1), '| without audio', len(books) - len(out))
+print('unlinked episodes', len(skipped))

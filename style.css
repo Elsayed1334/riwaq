@@ -271,3 +271,8 @@ body.night .audiobar{background:#1b2230;border-color:#2c3546}
 
 .audiobar[hidden]{display:none}
 .btn[disabled]{opacity:.55;cursor:not-allowed;filter:grayscale(.4)}
+
+/* ---------- audiobooks: multiple clips ---------- */
+.clip{margin:10px 0 0}
+.clip-title{font-size:13px;margin:0 0 4px;color:inherit}
+.clip audio{width:100%}
