@@ -9,7 +9,7 @@ SITE = '/downloads/riwaq-site'
 BASE = 'https://elsayed1334.github.io/riwaq/'
 OWNER_NAME = 'رواق'
 OWNER_EMAIL = 'elsayedi870@icloud.com'
-PUB_START = datetime(2026, 11, 1, 6, 0, tzinfo=timezone.utc)
+PUB_START = datetime(2026, 11, 1, 9, 0, tzinfo=timezone(timedelta(hours=3)))
 
 
 def xesc(s):

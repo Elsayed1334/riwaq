@@ -7,7 +7,7 @@
     <description>حلقات عن الكتب والروايات والقصص: تعريف بالعمل ثم قراءة من نصه. كل النصوص من الملكية العامة أو بترخيص حر.</description>
     <language>ar</language>
     <copyright>رواق — نصوص من الملكية العامة</copyright>
-    <lastBuildDate>Sat, 05 Dec 2026 06:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 09:00:00 +0300</lastBuildDate>
     <generator>riwaq build_podcast.py</generator>
     <itunes:author>رواق</itunes:author>
     <itunes:summary>حلقات عن الكتب والروايات والقصص: تعريف بالعمل ثم قراءة من نصه.</itunes:summary>
@@ -26,7 +26,7 @@
       <description>حلقة عن كليلة ودمنة لـابن المقفع. كليلة ودمنة لـابن المقفع (ت. 760م)، من حكايات. النص الكامل 45,813 كلمة في 19 فصل، من ويكي مصدر. النص كامل على رواق، 45,813 كلمة. نقرأ منها فصل «باب مقدمة الكتاب».</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-1</guid>
-      <pubDate>Sun, 01 Nov 2026 06:00:00 +0000</pubDate>
+      <pubDate>Sun, 01 Nov 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-1.mp3" length="1844517" type="audio/mpeg"/>
       <itunes:duration>0:06:09</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -38,7 +38,7 @@
       <description>حلقة عن مقدمة ابن خلدون لـابن خلدون. مقدمة ابن خلدون لـابن خلدون (ت. 1406م)، من تاريخ. النص الكامل 73,252 كلمة في 36 فصل، من ويكي مصدر. النص كامل على رواق، 73,252 كلمة. نقرأ منها فصل «الباب الأول من الكتاب الأول في العمران البشري على الجملة».</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-2</guid>
-      <pubDate>Mon, 02 Nov 2026 06:00:00 +0000</pubDate>
+      <pubDate>Mon, 02 Nov 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-2.mp3" length="1520997" type="audio/mpeg"/>
       <itunes:duration>0:05:04</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -50,7 +50,7 @@
       <description>حلقة عن رسالة الغفران لـأبو العلاء المعري. رسالة الغفران لـأبو العلاء المعري (ت. 1057م)، من أدب. النص الكامل 44,298 كلمة في 3 فصل، من ويكي مصدر. النص كامل على رواق، 44,298 كلمة. نقرأ منها فصل «مقدمة».</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-3</guid>
-      <pubDate>Tue, 03 Nov 2026 06:00:00 +0000</pubDate>
+      <pubDate>Tue, 03 Nov 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-3.mp3" length="614997" type="audio/mpeg"/>
       <itunes:duration>0:02:03</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -62,7 +62,7 @@
       <description>حلقة عن حي بن يقظان لـابن طفيل. حي بن يقظان لـابن طفيل (ت. 1185م)، من فلسفة. النص الكامل 18,301 كلمة في 1 فصل، من ويكي مصدر. النص كامل على رواق، 18,301 كلمة. نقرأ منها فصل «النص».</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-4</guid>
-      <pubDate>Wed, 04 Nov 2026 06:00:00 +0000</pubDate>
+      <pubDate>Wed, 04 Nov 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-4.mp3" length="628557" type="audio/mpeg"/>
       <itunes:duration>0:02:06</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -74,7 +74,7 @@
       <description>حلقة عن البيان والتبيين لـالجاحظ. البيان والتبيين لـالجاحظ (ت. 869م)، من بلاغة. النص الكامل 157,594 كلمة في 1 فصل، من ويكي مصدر. النص كامل على رواق، 157,594 كلمة. نقرأ منها فصل «النص».</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-5</guid>
-      <pubDate>Thu, 05 Nov 2026 06:00:00 +0000</pubDate>
+      <pubDate>Thu, 05 Nov 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-5.mp3" length="1857357" type="audio/mpeg"/>
       <itunes:duration>0:06:11</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -86,7 +86,7 @@
       <description>حلقة عن ألف ليلة وليلة لـمؤلف مجهول. ألف ليلة وليلة لـمؤلف مجهول (ت. 1400م)، من حكايات. النص الكامل 163,973 كلمة في 2 فصل، من ويكي مصدر. النص كامل على رواق، 163,973 كلمة. نقرأ منها فصل «الجزء الأول».</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-6</guid>
-      <pubDate>Fri, 06 Nov 2026 06:00:00 +0000</pubDate>
+      <pubDate>Fri, 06 Nov 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-6.mp3" length="2209437" type="audio/mpeg"/>
       <itunes:duration>0:07:22</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -98,7 +98,7 @@
       <description>حلقة عن العقد الفريد لـابن عبد ربه. العقد الفريد لـابن عبد ربه (ت. 940م)، من أدب. النص الكامل 416,794 كلمة في 11 فصل، من ويكي مصدر. النص كامل على رواق، 416,794 كلمة. نقرأ منها فصل «1».</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-7</guid>
-      <pubDate>Sat, 07 Nov 2026 06:00:00 +0000</pubDate>
+      <pubDate>Sat, 07 Nov 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-7.mp3" length="671157" type="audio/mpeg"/>
       <itunes:duration>0:02:14</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -110,7 +110,7 @@
       <description>حلقة عن زاد المعاد لـابن القيم. زاد المعاد لـابن القيم (ت. 1350م)، من دين. النص الكامل 529,313 كلمة في 1 فصل، من ويكي مصدر. نقرأ منها فصل «المجلد الأول».</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-8</guid>
-      <pubDate>Sun, 08 Nov 2026 06:00:00 +0000</pubDate>
+      <pubDate>Sun, 08 Nov 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-8.mp3" length="663477" type="audio/mpeg"/>
       <itunes:duration>0:02:13</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -122,7 +122,7 @@
       <description>حلقة عن إحياء علوم الدين لـالغزالي. إحياء علوم الدين لـالغزالي (ت. 1111م)، من دين. النص الكامل 454,373 كلمة في 14 فصل، من ويكي مصدر. نقرأ منها فصل «كتاب آداب الأكل».</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-9</guid>
-      <pubDate>Mon, 09 Nov 2026 06:00:00 +0000</pubDate>
+      <pubDate>Mon, 09 Nov 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-9.mp3" length="692517" type="audio/mpeg"/>
       <itunes:duration>0:02:18</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -134,7 +134,7 @@
       <description>حلقة عن معجم البلدان لـياقوت الحموي. معجم البلدان لـياقوت الحموي (ت. 1229م)، من جغرافيا. النص الكامل 346,008 كلمة في 1 فصل، من ويكي مصدر. نقرأ منها فصل «الجزء الأول».</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-10</guid>
-      <pubDate>Tue, 10 Nov 2026 06:00:00 +0000</pubDate>
+      <pubDate>Tue, 10 Nov 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-10.mp3" length="1110237" type="audio/mpeg"/>
       <itunes:duration>0:03:42</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -146,7 +146,7 @@
       <description>حلقة عن مدارج السالكين لـابن القيم. مدارج السالكين لـابن القيم (ت. 1350م)، من دين. النص الكامل 170,791 كلمة في 1 فصل، من ويكي مصدر. نقرأ منها فصل «الجزء الأول».</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-11</guid>
-      <pubDate>Wed, 11 Nov 2026 06:00:00 +0000</pubDate>
+      <pubDate>Wed, 11 Nov 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-11.mp3" length="873597" type="audio/mpeg"/>
       <itunes:duration>0:02:55</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -158,7 +158,7 @@
       <description>حلقة عن إغاثة اللهفان لـابن القيم. إغاثة اللهفان لـابن القيم (ت. 1350م)، من دين. النص الكامل 155,196 كلمة في 11 فصل، من ويكي مصدر. نقرأ منها فصل «1».</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-12</guid>
-      <pubDate>Thu, 12 Nov 2026 06:00:00 +0000</pubDate>
+      <pubDate>Thu, 12 Nov 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-12.mp3" length="688797" type="audio/mpeg"/>
       <itunes:duration>0:02:18</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -170,7 +170,7 @@
       <description>حلقة عن تاريخ الطبري لـالطبري. تاريخ الطبري لـالطبري (ت. 923م)، من تاريخ. النص الكامل 151,910 كلمة في 2 فصل، من ويكي مصدر. نقرأ منها فصل «الجزء الأول».</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-13</guid>
-      <pubDate>Fri, 13 Nov 2026 06:00:00 +0000</pubDate>
+      <pubDate>Fri, 13 Nov 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-13.mp3" length="608877" type="audio/mpeg"/>
       <itunes:duration>0:02:02</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -182,7 +182,7 @@
       <description>حلقة عن تاريخ الخلفاء لـالسيوطي. تاريخ الخلفاء لـالسيوطي (ت. 1505م)، من تاريخ. النص الكامل 129,739 كلمة في 1 فصل، من ويكي مصدر. نقرأ منها فصل «النص».</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-14</guid>
-      <pubDate>Sat, 14 Nov 2026 06:00:00 +0000</pubDate>
+      <pubDate>Sat, 14 Nov 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-14.mp3" length="835197" type="audio/mpeg"/>
       <itunes:duration>0:02:47</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -194,7 +194,7 @@
       <description>حلقة عن كتاب الزهرة لـأبو بكر محمد بن داود الظاهري. كتاب الزهرة لـأبو بكر محمد بن داود الظاهري (تاريخ الوفاة غير مسجل في المصدر)، من تراث. النص الكامل 120,824 كلمة في 39 فصل، من ويكي مصدر. نقرأ منها فصل «الباب الأربعون من قصر نومه طال ليله».</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-15</guid>
-      <pubDate>Sun, 15 Nov 2026 06:00:00 +0000</pubDate>
+      <pubDate>Sun, 15 Nov 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-15.mp3" length="609837" type="audio/mpeg"/>
       <itunes:duration>0:02:02</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -206,7 +206,7 @@
       <description>حلقة عن الكامل في التاريخ لـابن الأثير. الكامل في التاريخ لـابن الأثير (ت. 1233م)، من تاريخ. النص الكامل 86,575 كلمة في 1 فصل، من ويكي مصدر. نقرأ منها فصل «المجلد الأول».</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-16</guid>
-      <pubDate>Mon, 16 Nov 2026 06:00:00 +0000</pubDate>
+      <pubDate>Mon, 16 Nov 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-16.mp3" length="958557" type="audio/mpeg"/>
       <itunes:duration>0:03:12</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -218,7 +218,7 @@
       <description>حلقة عن تلبيس إبليس لـابن الجوزي. تلبيس إبليس لـابن الجوزي (ت. 1201م)، من فكر. النص الكامل 50,109 كلمة في 37 فصل، من ويكي مصدر. نقرأ منها فصل «خطبة الكتاب».</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-17</guid>
-      <pubDate>Tue, 17 Nov 2026 06:00:00 +0000</pubDate>
+      <pubDate>Tue, 17 Nov 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-17.mp3" length="555717" type="audio/mpeg"/>
       <itunes:duration>0:01:51</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -230,7 +230,7 @@
       <description>حلقة عن الخصائص لـابن جني. الخصائص لـابن جني (ت. 1002م)، من لغة. النص الكامل 48,199 كلمة في 40 فصل، من ويكي مصدر. نقرأ منها فصل «المقدمة».</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-18</guid>
-      <pubDate>Wed, 18 Nov 2026 06:00:00 +0000</pubDate>
+      <pubDate>Wed, 18 Nov 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-18.mp3" length="766197" type="audio/mpeg"/>
       <itunes:duration>0:02:33</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -242,7 +242,7 @@
       <description>حلقة عن الاقتصاد في الاعتقاد لـالغزالي. الاقتصاد في الاعتقاد لـالغزالي (ت. 1111م)، من دين. النص الكامل 43,557 كلمة في 1 فصل، من ويكي مصدر. نقرأ منها فصل «النص».</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-19</guid>
-      <pubDate>Thu, 19 Nov 2026 06:00:00 +0000</pubDate>
+      <pubDate>Thu, 19 Nov 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-19.mp3" length="586677" type="audio/mpeg"/>
       <itunes:duration>0:01:57</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -254,7 +254,7 @@
       <description>حلقة عن النظرات لـمصطفى لطفي المنفلوطي. النظرات لـمصطفى لطفي المنفلوطي (ت. 1924م)، من مقالات. النص الكامل 43,206 كلمة في 40 فصل، من ويكي مصدر. نقرأ منها فصل «المقدمة».</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-20</guid>
-      <pubDate>Fri, 20 Nov 2026 06:00:00 +0000</pubDate>
+      <pubDate>Fri, 20 Nov 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-20.mp3" length="836637" type="audio/mpeg"/>
       <itunes:duration>0:02:47</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -266,7 +266,7 @@
       <description>حلقة عن سير أعلام النبلاء لـالذهبي. سير أعلام النبلاء لـالذهبي (ت. 1348م)، من تراجم. النص الكامل 41,711 كلمة في 99 فصل، من ويكي مصدر. نقرأ منها فصل «آدم بن أبي إياس».</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-21</guid>
-      <pubDate>Sat, 21 Nov 2026 06:00:00 +0000</pubDate>
+      <pubDate>Sat, 21 Nov 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-21.mp3" length="1463877" type="audio/mpeg"/>
       <itunes:duration>0:04:53</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -278,7 +278,7 @@
       <description>حلقة عن أخبار الحمقى والمغفلين لـابن الجوزي. أخبار الحمقى والمغفلين لـابن الجوزي (ت. 1201م)، من طرائف. النص الكامل 36,514 كلمة في 1 فصل، من ويكي مصدر. نقرأ منها فصل «النص».</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-22</guid>
-      <pubDate>Sun, 22 Nov 2026 06:00:00 +0000</pubDate>
+      <pubDate>Sun, 22 Nov 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-22.mp3" length="598557" type="audio/mpeg"/>
       <itunes:duration>0:02:00</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -290,7 +290,7 @@
       <description>حلقة عن الصحيفة السجادية لـعلي بن الحسين بن علي بن ا. الصحيفة السجادية لـعلي بن الحسين بن علي بن ا (تاريخ الوفاة غير مسجل في المصدر)، من تراث. النص الكامل 24,730 كلمة في 1 فصل، من ويكي مصدر. نقرأ منها فصل «النص».</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-23</guid>
-      <pubDate>Mon, 23 Nov 2026 06:00:00 +0000</pubDate>
+      <pubDate>Mon, 23 Nov 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-23.mp3" length="1855077" type="audio/mpeg"/>
       <itunes:duration>0:06:11</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -302,7 +302,7 @@
       <description>حلقة عن الأربعون النووية لـيحيى النووي. الأربعون النووية لـيحيى النووي (تاريخ الوفاة غير مسجل في المصدر)، من تراث. النص الكامل 16,520 كلمة في 84 فصل، من ويكي مصدر. نقرأ منها فصل «شرح وفوائد الحديث».</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-24</guid>
-      <pubDate>Tue, 24 Nov 2026 06:00:00 +0000</pubDate>
+      <pubDate>Tue, 24 Nov 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-24.mp3" length="691317" type="audio/mpeg"/>
       <itunes:duration>0:02:18</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -314,7 +314,7 @@
       <description>حلقة عن الأجنحة المتكسرة لـجبران خليل جبران. الأجنحة المتكسرة لـجبران خليل جبران (ت. 1931م)، من رواية. النص الكامل 16,056 كلمة في 11 فصل، من ويكي مصدر. نقرأ منها فصل «توطئة».</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-25</guid>
-      <pubDate>Wed, 25 Nov 2026 06:00:00 +0000</pubDate>
+      <pubDate>Wed, 25 Nov 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-25.mp3" length="841197" type="audio/mpeg"/>
       <itunes:duration>0:02:48</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -326,7 +326,7 @@
       <description>حلقة عن المنقذ من الضلال لـالغزالي. المنقذ من الضلال لـالغزالي (ت. 1111م)، من فكر. النص الكامل 12,994 كلمة في 1 فصل، من ويكي مصدر. نقرأ منها فصل «النص».</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-26</guid>
-      <pubDate>Thu, 26 Nov 2026 06:00:00 +0000</pubDate>
+      <pubDate>Thu, 26 Nov 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-26.mp3" length="508917" type="audio/mpeg"/>
       <itunes:duration>0:01:42</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -338,7 +338,7 @@
       <description>حلقة عن صيد الخاطر لـابن الجوزي. صيد الخاطر لـابن الجوزي (ت. 1201م)، من وعظ. النص الكامل 12,938 كلمة في 40 فصل، من ويكي مصدر. نقرأ منها فصل «فصل: تفاوت الناس في تقبل المواعظ».</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-27</guid>
-      <pubDate>Fri, 27 Nov 2026 06:00:00 +0000</pubDate>
+      <pubDate>Fri, 27 Nov 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-27.mp3" length="760917" type="audio/mpeg"/>
       <itunes:duration>0:02:32</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -350,7 +350,7 @@
       <description>حلقة عن تهافت الفلاسفة لـالغزالي. تهافت الفلاسفة لـالغزالي (ت. 1111م)، من فلسفة. النص الكامل 12,314 كلمة في 3 فصل، من ويكي مصدر. نقرأ منها فصل «مقدمة».</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-28</guid>
-      <pubDate>Sat, 28 Nov 2026 06:00:00 +0000</pubDate>
+      <pubDate>Sat, 28 Nov 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-28.mp3" length="765597" type="audio/mpeg"/>
       <itunes:duration>0:02:33</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -362,7 +362,7 @@
       <description>حلقة عن Pride and Prejudice لـجين أوستن. عمل أدبي كلاسيكي لـجين أوستن (ت. 1817م)، بنصه الأصلي باللغة الإنجليزية. الصفحة تعريف عربي، والنص الكامل على مشروع جوتنبرج. النص الأصلي الكامل مجاني على مشروع جوتنبرج، ولا ننشر ترجمة عربية حديثة.</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-pg-1342</guid>
-      <pubDate>Sun, 29 Nov 2026 06:00:00 +0000</pubDate>
+      <pubDate>Sun, 29 Nov 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-pg-1342.mp3" length="147237" type="audio/mpeg"/>
       <itunes:duration>0:00:29</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -374,7 +374,7 @@
       <description>حلقة عن Alice's Adventures in Wonderland لـلويس كارول. عمل أدبي كلاسيكي لـلويس كارول (ت. 1898م)، بنصه الأصلي باللغة الإنجليزية. الصفحة تعريف عربي، والنص الكامل على مشروع جوتنبرج. النص الأصلي الكامل مجاني على مشروع جوتنبرج، ولا ننشر ترجمة عربية حديثة.</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-pg-11</guid>
-      <pubDate>Mon, 30 Nov 2026 06:00:00 +0000</pubDate>
+      <pubDate>Mon, 30 Nov 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-pg-11.mp3" length="154197" type="audio/mpeg"/>
       <itunes:duration>0:00:31</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -386,7 +386,7 @@
       <description>حلقة عن The Adventures of Sherlock Holmes لـآرثر كونان دويل. عمل أدبي كلاسيكي لـآرثر كونان دويل (ت. 1930م)، بنصه الأصلي باللغة الإنجليزية. الصفحة تعريف عربي، والنص الكامل على مشروع جوتنبرج. النص الأصلي الكامل مجاني على مشروع جوتنبرج، ولا ننشر ترجمة عربية حديثة.</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-pg-1661</guid>
-      <pubDate>Tue, 01 Dec 2026 06:00:00 +0000</pubDate>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-pg-1661.mp3" length="155397" type="audio/mpeg"/>
       <itunes:duration>0:00:31</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -398,7 +398,7 @@
       <description>حلقة عن Moby Dick; Or, The Whale لـهرمان ملفيل. عمل أدبي كلاسيكي لـهرمان ملفيل (ت. 1891م)، بنصه الأصلي باللغة الإنجليزية. الصفحة تعريف عربي، والنص الكامل على مشروع جوتنبرج. النص الأصلي الكامل مجاني على مشروع جوتنبرج، ولا ننشر ترجمة عربية حديثة.</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-pg-2701</guid>
-      <pubDate>Wed, 02 Dec 2026 06:00:00 +0000</pubDate>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-pg-2701.mp3" length="155397" type="audio/mpeg"/>
       <itunes:duration>0:00:31</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -410,7 +410,7 @@
       <description>حلقة عن The Picture of Dorian Gray لـأوسكار وايلد. عمل أدبي كلاسيكي لـأوسكار وايلد (ت. 1900م)، بنصه الأصلي باللغة الإنجليزية. الصفحة تعريف عربي، والنص الكامل على مشروع جوتنبرج. النص الأصلي الكامل مجاني على مشروع جوتنبرج، ولا ننشر ترجمة عربية حديثة.</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-pg-174</guid>
-      <pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
+      <pubDate>Thu, 03 Dec 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-pg-174.mp3" length="143997" type="audio/mpeg"/>
       <itunes:duration>0:00:29</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -422,7 +422,7 @@
       <description>حلقة عن الشاهنامة لـالفردوسي. الشاهنامة لـالفردوسي (ت. 1020م)، من ترجمة عن الفارسية. النص الكامل 10,973 كلمة في 4 فصل، من ويكي مصدر. نقرأ منها فصل «أفريدون».</description>
       <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
       <guid isPermaLink="false">riwaq-ep-34</guid>
-      <pubDate>Fri, 04 Dec 2026 06:00:00 +0000</pubDate>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0300</pubDate>
       <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-34.mp3" length="1359597" type="audio/mpeg"/>
       <itunes:duration>0:04:32</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
