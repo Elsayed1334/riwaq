@@ -581,6 +581,12 @@ function podPlay(i, autoplay) {
         pod.on = false;
         return;
     }
+    if (!ttsPickVoice()) {
+        const n = document.getElementById('podnote');
+        if (n) n.textContent = t('مفيش صوت عربي مثبّت على الجهاز ده.', 'No Arabic voice is installed on this device.');
+        pod.on = false;
+        return;
+    }
     pod.on = true;
     const ok = ttsSpeak(epScript(e), () => { pod.on = false; renderPodcast(); });
     if (!ok) pod.on = false;
@@ -790,6 +796,11 @@ function wire(parts, readerBook) {
         }));
         const ttsBtn = document.getElementById('tts');
         if (ttsBtn) ttsBtn.addEventListener('click', () => {
+            if (!tts.on && !ttsPickVoice()) {
+                const n = document.getElementById('ttsnote');
+                if (n) n.textContent = t('مفيش صوت عربي مثبّت على الجهاز ده. ثبّت صوت عربي من إعدادات النظام، أو استخدم البودكاست المسجّل.', 'No Arabic voice is installed on this device. Add one in system settings, or use the recorded podcast.');
+                return;
+            }
             if (tts.on) { ttsStop(); document.getElementById('app').innerHTML = viewReader(readerBook); wire(parts, readerBook); return; }
             const pages = paginate(state.text.chapters);
             const page = pages[Math.min(Math.max(state.page, 0), pages.length - 1)];
