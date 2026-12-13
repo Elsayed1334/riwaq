@@ -16,7 +16,7 @@ PICKS = [
 def norm(s):
     return re.sub(r'[^\w\u0600-\u06FF]+', '', s or '')
 
-def first_paras(text, target=380):
+def first_paras(text, target=150):
     out, n = [], 0
     for ch in text['chapters']:
         for p in ch['p']:

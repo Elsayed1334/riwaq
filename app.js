@@ -64,6 +64,18 @@ function searchBooks(q) {
     });
 }
 
+function libraryTotal() {
+    const base = cat.manifest ? cat.manifest.total : 0;
+    const own = state.books.filter((b) => !b.gid).length;
+    return base + own;
+}
+
+function langName(code) {
+    const m = cat.manifest;
+    const l = m && m.langs.find((x) => x.code === code);
+    return l ? t(l.ar, l.en) : code;
+}
+
 function catTotalLabel() {
     const m = cat.manifest;
     if (!m) return t('فهرس جوتنبرج كامل', 'The whole Gutenberg catalogue');
@@ -93,7 +105,7 @@ function viewHome() {
         <div class="search"><input id="q" type="search" placeholder="${t('ابحث باسم كتاب أو مؤلف', 'Search by title or author')}" aria-label="${t('بحث', 'Search')}" /></div>
         <div id="qres"></div>
         <div class="stats">
-            <div><b>${nf(state.books.length)}</b><span>${t('عنوان في الفهرس', 'titles in the catalogue')}</span></div>
+            <div><b>${nf(libraryTotal())}</b><span>${t('عنوان في المكتبة', 'titles in the library')}</span></div>
             <div><b>${nf(textBooks().length)}</b><span>${t('كتاب بنص كامل', 'books in full')}</span></div>
             <div><b>${nf(words())}</b><span>${t('كلمة للقراءة', 'words to read')}</span></div>
         </div>
@@ -427,7 +439,7 @@ function catRow(r) {
     const [gid, title, author, lang, year, died, chunk, idx] = r;
     return `<a class="catrow" href="#/g/${encodeURIComponent(lang)}/${chunk}/${idx}">
         <span class="catrow-title">${esc(title)}</span>
-        <span class="catrow-meta">${esc(author || t('مؤلف غير معروف', 'Unknown author'))}${year ? ' · ' + year : ''} · ${t('جوتنبرج', 'Gutenberg')} #${gid}</span>
+        <span class="catrow-meta">${esc(author || t('مؤلف غير معروف', 'Unknown author'))}${year ? ' · ' + year : ''} · ${t('جوتنبرج', 'Gutenberg')} · ${gid}</span>
     </a>`;
 }
 
@@ -480,7 +492,7 @@ async function fillCatBook(parts) {
         box.innerHTML = `<h1 class="h1" dir="${/[\u0600-\u06FF]/.test(title) ? 'rtl' : 'ltr'}">${esc(title)}</h1>
         <p class="book-author">${esc(author || t('مؤلف غير معروف', 'Unknown author'))}</p>
         <dl class="facts">
-            <div><dt>${t('اللغة', 'Language')}</dt><dd>${esc(lang)}</dd></div>
+            <div><dt>${t('اللغة', 'Language')}</dt><dd>${esc(langName(lang))}</dd></div>
             ${year ? `<div><dt>${t('سنة إصدار نسخة المصدر', 'Source release year')}</dt><dd>${year}</dd></div>` : ''}
             ${died ? `<div><dt>${t('سنة وفاة المؤلف', 'Author died')}</dt><dd>${nf(died)}</dd></div>` : ''}
             <div><dt>${t('المصدر', 'Source')}</dt><dd>${t('مشروع جوتنبرج', 'Project Gutenberg')}</dd></div>
@@ -494,7 +506,7 @@ async function fillCatBook(parts) {
             'هذا العنوان من فهرس جوتنبرج: بيانات الكتاب هنا، والنص الكامل (الملكية العامة) على موقعهم. لا ننسخ النص إلى رواق.',
             'This title comes from the Gutenberg catalogue: the details are here and the public-domain full text lives on their site. We do not copy the text into Riwaq.',
         )}</p>
-        <p class="src"><a href="${gurl}" target="_blank" rel="noreferrer">${t('صفحة الكتاب على جوتنبرج', 'Book page at Gutenberg')} #${gid}</a></p>`;
+        <p class="src"><a href="${gurl}" target="_blank" rel="noreferrer">${t('صفحة الكتاب على جوتنبرج', 'Book page at Gutenberg')} · ${t('رقم', 'no.')} ${gid}</a></p>`;
     } catch (e) {
         box.innerHTML = `<p class="empty">${t('تعذر تحميل بيانات هذا الكتاب.', 'Could not load this book.')}</p>`;
     }
@@ -538,25 +550,38 @@ function viewPodcast() {
             <p class="player-label">${t('الآن', 'Now playing')}</p>
             <h2 class="player-title">${esc(epTitle(cur))}</h2>
             <p class="player-desc">${esc(epDesc(cur))}</p>
+            ${cur.audio ? `<audio id="podaudio" controls preload="metadata" src="${cur.audio}" style="width:100%;margin:0 0 10px"></audio>` : ''}
             <div class="player-controls">
-                <button type="button" class="btn" id="podplay">${pod.on ? t('إيقاف', 'Stop') : t('استمع', 'Play')}</button>
+                ${cur.audio ? '' : `<button type="button" class="btn" id="podplay">${pod.on ? t('إيقاف', 'Stop') : t('استمع', 'Play')}</button>`}
                 <button type="button" class="btn btn-ghost" id="podprev" ${pod.i === 0 ? 'disabled' : ''}>${t('السابق', 'Previous')}</button>
                 <button type="button" class="btn btn-ghost" id="podnext" ${pod.i >= eps.length - 1 ? 'disabled' : ''}>${t('التالي', 'Next')}</button>
             </div>
-            <p class="ttsnote" id="podnote">${esc(ttsStatusText())}</p>
+            <p class="ttsnote" id="podnote">${cur.audio ? esc(t('صوت الحلقة مسجّل ومتاح للتشغيل والتحميل.', 'This episode has recorded audio you can play or download.')) : esc(ttsStatusText())}</p>
             <details class="podscript"><summary>${t('نص الحلقة', 'Episode script')}</summary><p>${esc(epScript(cur)).replace(/\n/g, '<br>')}</p></details>
         </div>`
         : `<p class="loading">${t('جارٍ تحميل الحلقات…', 'Loading episodes…')}</p>`}
+    <p class="src"><a href="podcast.xml" target="_blank" rel="noreferrer">${t('اشترك في البودكاست (RSS)', 'Subscribe to the podcast (RSS)')}</a> · ${t('الحلقات مسجّلة بصوت عربي وبتشتغل من غير إنترنت بعد التحميل.', 'Episodes are recorded in Arabic and play offline once downloaded.')}</p>
     <section class="block"><h2 class="block-title">${t('كل الحلقات', 'All episodes')}</h2>
     <div class="podlist">${eps.map(podRow).join('')}</div></section>`;
 }
 
-function podPlay(i) {
+function podPlay(i, autoplay) {
     pod.i = i;
-    pod.on = true;
     const eps = pod.eps || [];
     const e = eps[i];
     if (!e) return;
+    if (e.audio) {
+        renderPodcast();
+        const el = document.getElementById('podaudio');
+        if (el) {
+            el.src = e.audio;
+            el.addEventListener('ended', () => { if (pod.i < eps.length - 1) podPlay(pod.i + 1, true); }, { once: true });
+            if (autoplay !== false) el.play().catch(() => {});
+        }
+        pod.on = false;
+        return;
+    }
+    pod.on = true;
     const ok = ttsSpeak(epScript(e), () => { pod.on = false; renderPodcast(); });
     if (!ok) pod.on = false;
     renderPodcast();
@@ -582,6 +607,11 @@ function wirePodcast() {
     if (prev) prev.addEventListener('click', () => { ttsStop(); podPlay(Math.max(0, pod.i - 1)); });
     const next = document.getElementById('podnext');
     if (next) next.addEventListener('click', () => { ttsStop(); podPlay(Math.min((pod.eps || []).length - 1, pod.i + 1)); });
+    const audio = document.getElementById('podaudio');
+    if (audio) audio.addEventListener('error', () => {
+        const n = document.getElementById('podnote');
+        if (n) n.textContent = t('الملف الصوتي مش متاح.', 'Audio file unavailable.');
+    });
     document.querySelectorAll('.podrow').forEach((row) => row.addEventListener('click', () => {
         const i = Number(row.getAttribute('data-ep'));
         ttsStop();
@@ -837,8 +867,8 @@ async function boot() {
         fetch('data/books.json').then((r) => r.json()),
         fetch('data/dl_index.json').then((r) => r.json()),
         fetch('data/i18n.json').then((r) => r.json()),
+        catManifest().catch(() => null),
     ]);
-    catManifest().catch(() => {});
     state.books = books;
     state.byId = Object.fromEntries(books.map((b) => [b.id, b]));
     state.dl = dl;

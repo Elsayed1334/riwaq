@@ -25,7 +25,7 @@ def clean_author(raw):
         return '', 0
     first = raw.split(';')[0].strip()
     died = 0
-    m = re.search(r',\s*(\d{4})\s*$', first)
+    m = re.search(r',?\s*(\d{3,4})(?:\s*-\s*\d{3,4})?\s*$', first)
     if m:
         died = int(m.group(1))
         first = first[:m.start()].strip()
