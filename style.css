@@ -211,3 +211,8 @@ body.night .cover { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
     .reader { padding: 22px 26px; }
     .cover.is-big { width: 168px; }
 }
+
+.sitebar-tools { display: flex; gap: 8px; }
+.desc { margin-top: 16px; font-size: 14px; color: var(--ink-2); line-height: 1.8; }
+html[dir="ltr"] .hero-text, html[dir="ltr"] .lead, html[dir="ltr"] .section-blurb { text-align: left; }
+html[dir="ltr"] .cover-title { text-align: left; }
