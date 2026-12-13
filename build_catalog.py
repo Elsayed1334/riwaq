@@ -54,7 +54,15 @@ with open(SRC, encoding='utf-8') as fh:
         author, died = clean_author(r['Authors'])
         lang = re.split(r'[^a-zA-Z]', (r['Language'] or 'en'))[0].lower() or 'en'
         year = (r['Issued'] or '')[:4]
-        rows.append([gid, title[:160], author[:70], lang, int(year) if year.isdigit() else 0, died])
+        shelf = (r['Bookshelves'] or '') + ' ' + (r['Subjects'] or '')
+        subj = ''
+        for code, keys in (('history', ('History', 'Historical', 'Chronolog')), ('religion', ('Religion', 'Theology', 'Bible', 'Islam', 'Christian', 'Jewish', 'Quran')),
+                           ('science', ('Science', 'Mathematics', 'Astronomy', 'Physics', 'Chemistry', 'Medicine', 'Natural history', 'Engineering')),
+                           ('philosophy', ('Philosophy', 'Ethics', 'Logic')), ('poetry', ('Poetry', 'Poems')), ('literature', ('Fiction', 'Literature', 'Drama', 'Short stories'))):
+            if any(k.lower() in shelf.lower() for k in keys):
+                subj = code
+                break
+        rows.append([gid, title[:160], author[:70], lang, int(year) if year.isdigit() else 0, died, subj])
 
 by_lang = {}
 for row in rows:

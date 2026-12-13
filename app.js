@@ -7,6 +7,7 @@ const SECTIONS = [
     { id: 'mutarjama', ar: 'ترجمات قديمة', en: 'Old translations', arShort: 'ترجمات', enShort: 'Translations', blurbAr: 'ترجمات عربية انتهت مدة حماية حقوقها.', blurbEn: 'Arabic translations whose copyright term has ended.' },
 ];
 
+const audioIdx = {};
 const state = { books: [], byId: {}, dl: {}, i18n: {}, q: '', topic: '', limit: 24, text: null, page: 0, lang: 'ar' };
 
 const store = {
@@ -112,6 +113,9 @@ function viewHome() {
         <div class="quick">
             <a class="quick-card" href="#/all"><b>${t('المكتبة الكاملة', 'Full library')}</b><span>${catTotalLabel()}</span></a>
             <a class="quick-card" href="#/podcast"><b>${t('بودكاست رواق', 'Riwaq podcast')}</b><span>${t('حلقات عن الكتب والروايات', 'Episodes on books and novels')}</span></a>
+            <a class="quick-card" href="#/all" data-subj="history"><b>${t('كتب تاريخية', 'History')}</b><span>${t('من فهرس المكتبة', 'From the catalogue')}</span></a>
+            <a class="quick-card" href="#/all" data-subj="religion"><b>${t('كتب دينية', 'Religion')}</b><span>${t('من فهرس المكتبة', 'From the catalogue')}</span></a>
+            <a class="quick-card" href="#/all" data-subj="science"><b>${t('كتب علمية', 'Science')}</b><span>${t('من فهرس المكتبة', 'From the catalogue')}</span></a>
         </div>
     </header>
     <section class="block">
@@ -222,6 +226,11 @@ function viewBook(id) {
         <button type="button" class="btn btn-ghost" id="share">${t('شارك الكتاب', 'Share this book')}</button>
     </div>
     <p id="sharemsg" class="sharemsg"></p>
+    ${audioIdx[b.id] ? `<div class="audiobar">
+        <p class="audiobar-label">${t('اسمع الكتاب', 'Listen to the book')} · ${esc(t(audioIdx[b.id].label_ar || '', audioIdx[b.id].label_en || ''))}</p>
+        <audio controls preload="metadata" src="${esc(audioIdx[b.id].src)}"></audio>
+        <p class="dlnote">${t('التسجيل بصوت عربي ومتاح للتحميل.', 'Recorded in Arabic and downloadable.')}</p>
+    </div>` : ''}
     ${text ? `<p class="dlnote">${t(
         'التحميل مجاني وللاستخدام الشخصي. ملف PDF يفتح على الموبايل بدون إنترنت، وفي آخره المصدر والترخيص فاذكرهما إن أعدت النشر.',
         'The download is free for personal use. The PDF opens offline on a phone; the source and licence are printed at the end, so keep them if you republish.',
@@ -280,16 +289,11 @@ function viewReader(b) {
                     .map((x) => `<button type="button" class="rtheme ${rtheme === x ? 'is-on' : ''}" data-rtheme="${x}">${t(THEME_LABEL[x][0], THEME_LABEL[x][1])}</button>`)
                     .join('')}
             </div>
-            <div class="tool-group" aria-label="${t('القراءة الصوتية', 'Listen')}">
-                <button type="button" id="tts" class="${tts.on ? 'is-on' : ''}">${tts.on ? t('إيقاف الصوت', 'Stop audio') : t('استمع للصفحة', 'Listen')}</button>
-                <select id="ttsspeed" aria-label="${t('سرعة القراءة', 'Speed')}">
-                    ${[0.8, 1, 1.25, 1.5]
-                        .map((r) => `<option value="${r}" ${String(tts.rate) === String(r) ? 'selected' : ''}>${r}×</option>`)
-                        .join('')}
-                </select>
-            </div>
         </div>
-        <p class="ttsnote" id="ttsnote">${esc(ttsStatusText())}</p>
+        ${audioIdx[b.id] ? `<div class="audiobar">
+            <p class="audiobar-label">${t('تسجيل صوتي', 'Recorded audio')} · ${esc(t(audioIdx[b.id].label_ar || '', audioIdx[b.id].label_en || ''))}</p>
+            <audio controls preload="metadata" src="${esc(audioIdx[b.id].src)}"></audio>
+        </div>` : ''}
         <p class="reader-meta">${esc(page.title)} · ${t('صفحة', 'page')} ${nf(i + 1)} ${t('من', 'of')} ${nf(total)} · ${pct}% · ${t('حجم الخط', 'size')} ${nf(font)} · ${t('وضع', 'mode')} ${t(THEME_LABEL[rtheme][0], THEME_LABEL[rtheme][1])}${isEn() ? ' · text in Arabic' : ''}</p>
         <article class="reader-text" dir="rtl" style="font-size:${font}px">${page.paras.map(para).join('')}</article>
         <div class="reader-nav">
@@ -401,7 +405,8 @@ function ttsStatusText() {
 }
 
 /* ================= full library: Project Gutenberg catalogue ================= */
-const cat = { manifest: null, lang: '', items: [], q: '', limit: 60, loading: false, progress: '' };
+const cat = { manifest: null, lang: '', items: [], q: '', subj: '', limit: 60, loading: false, progress: '' };
+const SUBJ = [['', 'الكل', 'All'], ['history', 'تاريخ', 'History'], ['religion', 'دين', 'Religion'], ['science', 'علوم', 'Science'], ['philosophy', 'فلسفة', 'Philosophy'], ['poetry', 'شعر', 'Poetry'], ['literature', 'أدب وروايات', 'Literature']];
 
 async function catManifest() {
     if (cat.manifest) return cat.manifest;
@@ -431,8 +436,19 @@ let catOnProgress = null;
 
 function catFiltered() {
     const term = cat.q.trim().toLowerCase();
-    if (!term) return cat.items;
-    return cat.items.filter((r) => String(r[1]).toLowerCase().includes(term) || String(r[2]).toLowerCase().includes(term));
+    let list = cat.items;
+    if (cat.subj) list = list.filter((r) => r[6] === cat.subj);
+    if (!term) return list;
+    return list.filter((r) => String(r[1]).toLowerCase().includes(term) || String(r[2]).toLowerCase().includes(term));
+}
+
+function subjChips() {
+    const counts = {};
+    for (const r of cat.items) counts[r[6] || ''] = (counts[r[6] || ''] || 0) + 1;
+    return SUBJ.map(([code, ar, en]) => {
+        const n = counts[code] || 0;
+        return `<button type="button" class="chip ${cat.subj === code ? 'is-on' : ''}" data-subj="${code}">${esc(t(ar, en))}${code ? ' · ' + nf(n) : ''}</button>`;
+    }).join('');
 }
 
 function catRow(r) {
@@ -446,6 +462,8 @@ function catRow(r) {
 function catListHTML() {
     if (cat.loading) return `<p class="loading">${esc(cat.progress || t('جارٍ التحميل…', 'Loading…'))}</p>`;
     const list = catFiltered();
+    const chips = document.getElementById('subjchips');
+    if (chips) chips.innerHTML = subjChips();
     if (!list.length) return `<p class="empty">${t('لا عناوين مطابقة.', 'No matching titles.')}</p>`;
     const shown = list.slice(0, cat.limit);
     return `<p class="count">${nf(list.length)} ${t('عنوان', 'titles')}${cat.q ? ' · ' + t('بحث', 'search') : ''}</p>
@@ -468,6 +486,7 @@ function viewAll() {
     <div class="chips" id="langchips">${chips
         .map((l) => `<button type="button" class="chip ${cat.lang === l.code ? 'is-on' : ''}" data-lang="${l.code}">${esc(t(l.ar, l.en))} · ${nf(l.count)}</button>`)
         .join('')}</div>
+    <div class="chips" id="subjchips">${subjChips()}</div>
     <div class="search"><input id="cq" type="search" value="${esc(cat.q)}" placeholder="${t('ابحث باسم كتاب أو مؤلف', 'Search by title or author')}" aria-label="${t('بحث', 'Search')}" /></div>
     <div id="catbody">${cat.lang ? catListHTML() : `<p class="loading">${t('اختر لغة لتحميل فهرسها.', 'Pick a language to load its catalogue.')}</p>`}</div>`;
 }
@@ -550,9 +569,8 @@ function viewPodcast() {
             <p class="player-label">${t('الآن', 'Now playing')}</p>
             <h2 class="player-title">${esc(epTitle(cur))}</h2>
             <p class="player-desc">${esc(epDesc(cur))}</p>
-            ${cur.audio ? `<audio id="podaudio" controls preload="metadata" src="${cur.audio}" style="width:100%;margin:0 0 10px"></audio>` : ''}
+            ${cur.audio ? `<audio id="podaudio" controls preload="metadata" src="${cur.audio}" style="width:100%;margin:0 0 10px"></audio>` : `<p class="ttsnote">${t('الحلقة دي لسه من غير تسجيل صوتي.', 'This episode has no recording yet.')}</p>`}
             <div class="player-controls">
-                ${cur.audio ? '' : `<button type="button" class="btn" id="podplay">${pod.on ? t('إيقاف', 'Stop') : t('استمع', 'Play')}</button>`}
                 <button type="button" class="btn btn-ghost" id="podprev" ${pod.i === 0 ? 'disabled' : ''}>${t('السابق', 'Previous')}</button>
                 <button type="button" class="btn btn-ghost" id="podnext" ${pod.i >= eps.length - 1 ? 'disabled' : ''}>${t('التالي', 'Next')}</button>
             </div>
@@ -581,17 +599,8 @@ function podPlay(i, autoplay) {
         pod.on = false;
         return;
     }
-    if (!ttsPickVoice()) {
-        const n = document.getElementById('podnote');
-        if (n) n.textContent = t('مفيش صوت عربي مثبّت على الجهاز ده.', 'No Arabic voice is installed on this device.');
-        pod.on = false;
-        return;
-    }
-    pod.on = true;
-    const ok = ttsSpeak(epScript(e), () => { pod.on = false; renderPodcast(); });
-    if (!ok) pod.on = false;
+    pod.on = false;
     renderPodcast();
-    if (ok && ttsAvailable()) window.speechSynthesis.resume();
 }
 
 function renderPodcast() {
@@ -604,11 +613,7 @@ function renderPodcast() {
 }
 
 function wirePodcast() {
-    const play = document.getElementById('podplay');
-    if (play) play.addEventListener('click', () => {
-        if (pod.on) { ttsStop(); pod.on = false; renderPodcast(); return; }
-        podPlay(pod.i);
-    });
+
     const prev = document.getElementById('podprev');
     if (prev) prev.addEventListener('click', () => { ttsStop(); podPlay(Math.max(0, pod.i - 1)); });
     const next = document.getElementById('podnext');
@@ -709,6 +714,11 @@ function wire(parts, readerBook) {
                 : '';
         });
     }
+    document.querySelectorAll('.quick-card[data-subj]').forEach((card) => card.addEventListener('click', () => {
+        cat.subj = card.getAttribute('data-subj') || '';
+        cat.q = '';
+        location.hash = '#/all';
+    }));
     const qall = document.getElementById('qall');
     if (qall) qall.addEventListener('click', () => {
         cat.q = (document.getElementById('q') || {}).value || '';
@@ -794,25 +804,7 @@ function wire(parts, readerBook) {
             document.getElementById('app').innerHTML = viewReader(readerBook);
             wire(parts, readerBook);
         }));
-        const ttsBtn = document.getElementById('tts');
-        if (ttsBtn) ttsBtn.addEventListener('click', () => {
-            if (!tts.on && !ttsPickVoice()) {
-                const n = document.getElementById('ttsnote');
-                if (n) n.textContent = t('مفيش صوت عربي مثبّت على الجهاز ده. ثبّت صوت عربي من إعدادات النظام، أو استخدم البودكاست المسجّل.', 'No Arabic voice is installed on this device. Add one in system settings, or use the recorded podcast.');
-                return;
-            }
-            if (tts.on) { ttsStop(); document.getElementById('app').innerHTML = viewReader(readerBook); wire(parts, readerBook); return; }
-            const pages = paginate(state.text.chapters);
-            const page = pages[Math.min(Math.max(state.page, 0), pages.length - 1)];
-            const text = page.paras.join('\n');
-            const started = ttsSpeak(text, () => {
-                const pp = paginate(state.text.chapters);
-                if (state.page < pp.length - 1) { go(1); const btn = document.getElementById('tts'); if (btn) btn.click(); }
-            });
-            if (started) { document.getElementById('app').innerHTML = viewReader(readerBook); wire(parts, readerBook); }
-        });
-        const sp = document.getElementById('ttsspeed');
-        if (sp) sp.addEventListener('change', () => { tts.rate = Number(sp.value) || 1; });
+
     }
     if (parts[0] === 'all') {
         const cq = document.getElementById('cq');
@@ -822,6 +814,11 @@ function wire(parts, readerBook) {
             renderAllBody();
         });
         catOnProgress = () => renderAllBody();
+        document.querySelectorAll('#subjchips .chip').forEach((chip) => chip.addEventListener('click', () => {
+            cat.subj = chip.getAttribute('data-subj') || '';
+            cat.limit = 60;
+            renderAll();
+        }));
         document.querySelectorAll('#langchips .chip').forEach((chip) => chip.addEventListener('click', () => {
             const code = chip.getAttribute('data-lang');
             cat.q = '';
@@ -883,6 +880,10 @@ async function boot() {
     state.books = books;
     state.byId = Object.fromEntries(books.map((b) => [b.id, b]));
     state.dl = dl;
+    try {
+        const idx = await fetch('data/audio_index.json').then((r) => r.json());
+        Object.assign(audioIdx, idx);
+    } catch (e) {}
     state.i18n = i18n;
     window.addEventListener('hashchange', () => { state.q = ''; state.topic = ''; state.limit = 24; route(); });
     route();
