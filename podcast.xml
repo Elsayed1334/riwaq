@@ -12,14 +12,13 @@
     <itunes:author>رواق</itunes:author>
     <itunes:summary>حلقات عن الكتب والروايات والقصص: تعريف بالعمل ثم قراءة من نصه.</itunes:summary>
     <itunes:owner>
-      <itunes:name>Elsayed Ibrahim</itunes:name>
+      <itunes:name>رواق</itunes:name>
       <itunes:email>elsayedi870@icloud.com</itunes:email>
     </itunes:owner>
-    <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
-    <itunes:category text="Society &amp; Culture">
-      <itunes:category text="History"/>
+    <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    <itunes:category text="Arts">
+      <itunes:category text="Books"/>
     </itunes:category>
-    <itunes:category text="Education"/>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
     <item>
@@ -32,7 +31,7 @@
       <itunes:duration>0:06:09</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>1</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>مقدمة ابن خلدون — الباب الأول من الكتاب الأول في العمران البشري على الجملة</title>
@@ -44,7 +43,7 @@
       <itunes:duration>0:05:04</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>2</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>رسالة الغفران — مقدمة</title>
@@ -56,7 +55,7 @@
       <itunes:duration>0:02:03</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>3</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>حي بن يقظان — النص</title>
@@ -68,7 +67,7 @@
       <itunes:duration>0:02:06</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>4</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>البيان والتبيين — النص</title>
@@ -80,7 +79,7 @@
       <itunes:duration>0:06:11</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>5</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>ألف ليلة وليلة — الجزء الأول</title>
@@ -92,7 +91,7 @@
       <itunes:duration>0:07:22</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>6</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>العقد الفريد — 1</title>
@@ -104,7 +103,7 @@
       <itunes:duration>0:02:14</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>7</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>زاد المعاد — المجلد الأول</title>
@@ -116,7 +115,7 @@
       <itunes:duration>0:02:13</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>8</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>إحياء علوم الدين — كتاب آداب الأكل</title>
@@ -128,7 +127,7 @@
       <itunes:duration>0:02:18</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>9</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>معجم البلدان — الجزء الأول</title>
@@ -140,7 +139,7 @@
       <itunes:duration>0:03:42</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>10</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>مدارج السالكين — الجزء الأول</title>
@@ -152,7 +151,7 @@
       <itunes:duration>0:02:55</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>11</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>إغاثة اللهفان — 1</title>
@@ -164,7 +163,7 @@
       <itunes:duration>0:02:18</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>12</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>تاريخ الطبري — الجزء الأول</title>
@@ -176,7 +175,7 @@
       <itunes:duration>0:02:02</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>13</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>تاريخ الخلفاء — النص</title>
@@ -188,7 +187,7 @@
       <itunes:duration>0:02:47</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>14</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>كتاب الزهرة — الباب الأربعون من قصر نومه طال ليله</title>
@@ -200,7 +199,7 @@
       <itunes:duration>0:02:02</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>15</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>الكامل في التاريخ — المجلد الأول</title>
@@ -212,7 +211,7 @@
       <itunes:duration>0:03:12</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>16</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>تلبيس إبليس — خطبة الكتاب</title>
@@ -224,7 +223,7 @@
       <itunes:duration>0:01:51</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>17</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>الخصائص — المقدمة</title>
@@ -236,7 +235,7 @@
       <itunes:duration>0:02:33</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>18</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>الاقتصاد في الاعتقاد — النص</title>
@@ -248,7 +247,7 @@
       <itunes:duration>0:01:57</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>19</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>النظرات — المقدمة</title>
@@ -260,7 +259,7 @@
       <itunes:duration>0:02:47</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>20</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>سير أعلام النبلاء — آدم بن أبي إياس</title>
@@ -272,7 +271,7 @@
       <itunes:duration>0:04:53</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>21</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>أخبار الحمقى والمغفلين — النص</title>
@@ -284,7 +283,7 @@
       <itunes:duration>0:02:00</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>22</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>الصحيفة السجادية — النص</title>
@@ -296,7 +295,7 @@
       <itunes:duration>0:06:11</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>23</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>الأربعون النووية — شرح وفوائد الحديث</title>
@@ -308,7 +307,7 @@
       <itunes:duration>0:02:18</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>24</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>الأجنحة المتكسرة — توطئة</title>
@@ -320,7 +319,7 @@
       <itunes:duration>0:02:48</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>25</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>المنقذ من الضلال — النص</title>
@@ -332,7 +331,7 @@
       <itunes:duration>0:01:42</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>26</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>صيد الخاطر — فصل: تفاوت الناس في تقبل المواعظ</title>
@@ -344,7 +343,7 @@
       <itunes:duration>0:02:32</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>27</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>تهافت الفلاسفة — مقدمة</title>
@@ -356,7 +355,7 @@
       <itunes:duration>0:02:33</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>28</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>Pride and Prejudice</title>
@@ -368,7 +367,7 @@
       <itunes:duration>0:00:29</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>29</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>Alice's Adventures in Wonderland</title>
@@ -380,7 +379,7 @@
       <itunes:duration>0:00:31</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>30</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>The Adventures of Sherlock Holmes</title>
@@ -392,7 +391,7 @@
       <itunes:duration>0:00:31</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>31</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>Moby Dick; Or, The Whale</title>
@@ -404,7 +403,7 @@
       <itunes:duration>0:00:31</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>32</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>The Picture of Dorian Gray</title>
@@ -416,7 +415,7 @@
       <itunes:duration>0:00:29</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>33</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
     <item>
       <title>الشاهنامة — أفريدون</title>
@@ -428,7 +427,7 @@
       <itunes:duration>0:04:32</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>34</itunes:episode>
-      <itunes:image href="https://elsayed1334.github.io/riwaq/podcast-cover.jpg"/>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
   </channel>
 </rss>

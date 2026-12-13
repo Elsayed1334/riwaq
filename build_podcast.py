@@ -7,7 +7,7 @@ from email.utils import format_datetime
 SITE = '/downloads/riwaq-site'
 
 BASE = 'https://elsayed1334.github.io/riwaq/'
-OWNER_NAME = 'Elsayed Ibrahim'
+OWNER_NAME = 'رواق'
 OWNER_EMAIL = 'elsayedi870@icloud.com'
 PUB_START = datetime(2026, 11, 1, 6, 0, tzinfo=timezone.utc)
 
@@ -39,7 +39,7 @@ def write_rss(episodes):
       <itunes:duration>{hhmmss(e.get('secs', 0))}</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>{i + 1}</itunes:episode>
-      <itunes:image href="{BASE}podcast-cover.jpg"/>
+      <itunes:image href="{BASE}cover-3000.jpg"/>
     </item>""")
     last = format_datetime(PUB_START + timedelta(days=len(eps)))
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
@@ -59,11 +59,10 @@ def write_rss(episodes):
       <itunes:name>{xesc(OWNER_NAME)}</itunes:name>
       <itunes:email>{xesc(OWNER_EMAIL)}</itunes:email>
     </itunes:owner>
-    <itunes:image href="{BASE}podcast-cover.jpg"/>
-    <itunes:category text="Society &amp; Culture">
-      <itunes:category text="History"/>
+    <itunes:image href="{BASE}cover-3000.jpg"/>
+    <itunes:category text="Arts">
+      <itunes:category text="Books"/>
     </itunes:category>
-    <itunes:category text="Education"/>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
 {chr(10).join(items)}
