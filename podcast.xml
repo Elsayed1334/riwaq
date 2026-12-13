@@ -7,7 +7,7 @@
     <description>حلقات عن الكتب والروايات والقصص: تعريف بالعمل ثم قراءة من نصه. كل النصوص من الملكية العامة أو بترخيص حر.</description>
     <language>ar</language>
     <copyright>رواق — نصوص من الملكية العامة</copyright>
-    <lastBuildDate>Sat, 05 Dec 2026 09:00:00 +0300</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 09:00:00 +0300</lastBuildDate>
     <generator>riwaq build_podcast.py</generator>
     <itunes:author>رواق</itunes:author>
     <itunes:summary>حلقات عن الكتب والروايات والقصص: تعريف بالعمل ثم قراءة من نصه.</itunes:summary>
@@ -427,6 +427,172 @@
       <itunes:duration>0:04:32</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>34</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>كليلة ودمنة: عندما تتكلم الحيوانات عن السياسة</title>
+      <description>ابدأ من سؤال: لماذا كتب رجل فارسي في القرن الثاني الهجري كتابًا بطله أسد وثور وغراب؟ كليلة ودمنة ليس كتاب حكايات للأطفال، بل كتاب سياسة مكتوب على لسان الحيوان، لأن الكلام المباشر عن السلطان كان يُغضب السلطان.
+
+الكتاب في أصله هندي: حكايات «بنجاتنترا» التي تُرجمت إلى الفارسية البهلوية، ثم نقلها ابن المقفع إلى العربية في زمن المنصور العباسي. وابن المقفع نفسه رجل مأساوي: فارسي الأصل، نشأ في البصرة، ترجم منطق أرسطو وسياسة الهند، وقتله سيف والي البصرة سنة ١٤٢ للهجرة، وقيل إن جسده أُلقي في التنّور. أي أن أشهر كتاب نصائح للسلاطين كتبه رجل قتله السلطان.
+
+اقرأ الباب الأول: برزويه الطبيب يُرسل إلى الهند </description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-35</guid>
+      <pubDate>Sat, 05 Dec 2026 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-35.mp3" length="2779891" type="audio/mpeg"/>
+      <itunes:duration>0:03:52</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>35</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>الجاحظ: كيف تُصنع البلاغة؟</title>
+      <description>الجاحظ اسم لا يشبه أسماء عصره. عاش في البصرة في القرن الثالث الهجري، وباع السمك والخبز في صغره، ثم صار من كبار كتّاب العربية، ومات سنة ٢٥٥ للهجرة وقيل إنه مات تحت كتبه.
+
+البيان والتبيين كتاب في البلاغة، لكنه ليس كتاب قواعد جافًا. الجاحظ يشرح لماذا ينجح المتكلم ولماذا يفشل، ويأتي بالأخبار والنوادر والأشعار كي يثبت كلامه. تجده يتكلم عن الخطيب الذي يخطب فيأتيه اللحن، وعن الإشارة باليد، وعن الصمت الذي هو أبلغ من الكلام، وعن الفرق بين من يحفظ ومن يفهم.
+
+في الكتاب أيضًا أخلاق العلماء: الجاحظ ينتقد من يخفي علمه، ويقول إن البيان هو ما كشف المعنى وقرّبه إلى الفهم، وإن الإيجاز والتطويل كل واحد منهما فضي</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-36</guid>
+      <pubDate>Sun, 06 Dec 2026 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-36.mp3" length="2661086" type="audio/mpeg"/>
+      <itunes:duration>0:03:42</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>36</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>ابن خلدون: من اخترع علم العمران؟</title>
+      <description>سنة ١٣٧٧ ميلادية، في قلعة ابن سلامة في الجزائر، جلس رجل أخرجه السياسة من بابها فكتب مقدمة غيّرت طريقة تفكير الناس في المجتمع. هو عبد الرحمن بن خلدون، وُلد في تونس، عمل كاتبًا للسلاطين في تونس وفاس وغرناطة، ثم صار قاضيًا في مصر، ومات في القاهرة سنة ٨٠٨ للهجرة.
+
+المقدمة ليست تاريخًا، بل علم جديد يسميه ابن خلدون «علم العمران البشري». فكرته: للمجتمع قوانين تُشبه قوانين الطبيعة، ولا تُفهم الأخبار إلا بمعرفة هذه القوانين. من هنا جاءت فصوله عن العصبية، وعن مراحل الدولة الثلاث: البداوة والشدة، ثم الملك والترف، ثم الهرم والسقوط.
+
+ويقول في موضع من الكتاب، وهو يتحدث عن آثار الدول: «و كذلك أرض عاد و مصر و</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-37</guid>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-37.mp3" length="2629426" type="audio/mpeg"/>
+      <itunes:duration>0:03:39</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>37</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>رسالة الغفران: رحلة إلى الجنة والنار</title>
+      <description>تخيّل شاعرًا أعمى في القرن الخامس الهجري يكتب رسالة يزور فيها الجنة والنار ويسأل الشعراء الموتى عن أشعارهم. هذه رسالة الغفران لأبي العلاء المعري، وهي واحدة من أجرأ ما كُتب في العربية.
+
+الرسالة في أصلها ردّ على رسالة من صديق، فتحوّلت إلى رحلة خيالية: المعري يصف كيف يُحشر الناس، وكيف يدخل الجنة من يستحق، وكيف يلتقي في طريقه بشعراء الجاهلية والإسلام، فيسألهم عن أبياتهم التي شكّ فيها الرواة. وهنا موضع العجب: المعري يستخدم الآخرة لتصحيح الرواية الأدبية.
+
+تقول في موضع منها، وهي تصف أثر الكلمة الطيبة: «وهذه الكلمة الطيبة كأنّها المعنيّة بقوله: ألم تر كيف ضرب الله مثلاً كلمّة طيبةً كشجرةً طيبةٍ، أصلها</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-38</guid>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-38.mp3" length="2658578" type="audio/mpeg"/>
+      <itunes:duration>0:03:41</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>38</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>حي بن يقظان: الإنسان يتعلم وحده</title>
+      <description>سؤال فلسفي بصيغة قصة: لو وُلد إنسان في جزيرة بلا أب ولا أم ولا كتاب ولا نبي، هل يصل بعقله إلى معرفة الله؟ ابن طفيل يجيب في حي بن يقظان: نعم.
+
+القصة: طفل يُترك في جزيرة، ترضعه ظبية، يكبر وحده، يتعلم من الحيوانات والطيور، يرى النار فيخافها ثم يستأنسها، يشرّح الحيوان فيصل إلى أن الحياة ليست البدن، ثم يراقب الأفلاك فيصل إلى موجد للكون. كل خطوة تُبنى على التي قبلها، في تسلسل يجعل القارئ يشعر أنه يكتشف مع البطل لا عنه.
+
+ابن طفيل طبيب وفيلسوف أندلسي، مات في مراكش سنة ٥٨١ للهجرة، وكان معاصرًا لابن رشد. والكتاب صغير الحجم لكنه مكثف: هو أشبه برواية فلسفية، ولذلك بقيت تُترجم إلى اللغات الأوروبية وتُدرّس </description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-39</guid>
+      <pubDate>Wed, 09 Dec 2026 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-39.mp3" length="2517831" type="audio/mpeg"/>
+      <itunes:duration>0:03:30</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>39</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>ألف ليلة وليلة: الحكاية التي تنقذ صاحبها</title>
+      <description>مقدمة الحكاية نفسها حكاية: ملك يُخدع فيقتل زوجته، فيقرر أن يتزوج كل ليلة امرأة ويقتلها في الصباح، حتى تجيء شهرزاد، فتحكي له حكاية تتركها معلقة، فيؤجل قتلها ليعرف النهاية. هكذا صار الحكي وسيلة نجاة.
+
+هذه هي فكرة ألف ليلة وليلة: الحكاية داخل الحكاية داخل الحكاية. علاء الدين، السندباد، علي بابا، حمال بغداد، الجني في المصباح. لكن الكتاب في أصله ليس كتاب أطفال: فيه الجنس والخيانة والخوف والسياسة، وقد هذّبته الطبعات الأوروبية حين ترجمته.
+
+في نص الكتاب تقرأ حوارًا مثل: «يا سيدي النفقة الجزيلة والمواهب العظيمة تفني المال... فما أحسن قول الشاعر: أنا ما ملكت المال يوماً ولم أجد فلا بسطت كفي ولا نهضت رجل</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-40</guid>
+      <pubDate>Thu, 10 Dec 2026 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-40.mp3" length="2570180" type="audio/mpeg"/>
+      <itunes:duration>0:03:34</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>40</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>العقد الفريد: موسوعة العرب الأولى</title>
+      <description>لو أردت كتابًا واحدًا يجعلك تفهم كيف كان العرب يفكرون في السياسة والصداقة والمال والنساء والحرب، فالعقد الفريد أقرب مرشح. ابن عبد ربه الأندلسي، مات سنة ٣٢٨ للهجرة في قرطبة، جمع فيه أخبارًا وأشعارًا وحكمًا، ورتبها على «عقود» مثل عقد اللؤلؤ والمرجان.
+
+الكتاب موسوعي بمعنى الكلمة: باب في السلطان وآدابه، باب في الحرب، باب في الأخلاق، باب في الشعر والنوادر. وطريقته أن يضع الخبر ثم الشعر ثم الحكمة، فيخرج القارئ من كل صفحة بفائدة عملية.
+
+ومن أعمق ما فيه نصيحة قالها الفضل بن العباس للمهدي في إنفاق المال: «إن ولي الأمور وسائس الحروب ربما جند جنوده وفرق أمواله في غير ما ضيق أمر حزبه ولا ضغطة حال اضطرته ف</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-41</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-41.mp3" length="2567359" type="audio/mpeg"/>
+      <itunes:duration>0:03:34</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>41</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>الكامل في التاريخ: كيف يُكتب التاريخ؟</title>
+      <description>من أخطر أسئلة التاريخ: من يكتبه ولمن؟ ابن الأثير الجزري، مات سنة ٦٣٠ للهجرة، كتب تاريخًا عالميًا يبدأ من خلق الدنيا وينتهي بزمنه، وسماّه الكامل في التاريخ.
+
+ما يميزه أنه لا يكتفي بسرد الحوادث، بل يذكر الروايات المختلفة ثم يرجّح. تقرأ في الصفحة الواحدة: قال فلان كذا، وقال آخر كذا، والأشبه عندي كذا. وهذه طريقة المؤرخ الحقيقي، لا جامع الأخبار.
+
+الكتاب يغطي الفتوحات والحروب الصليبية وسقوط بغداد، وفيه صفحات عن المجاعات والأوبئة والأسعار، وهي مادة ثمينة لمن يريد أن يعرف كيف كان الناس يعيشون لا كيف كان الملوك يحكمون فقط.
+
+قيمته اليوم أنه يعلمك مهارة التعامل مع المصادر: أن تسمع الطرفين، أن تشك في الرا</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-42</guid>
+      <pubDate>Sat, 12 Dec 2026 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-42.mp3" length="2603408" type="audio/mpeg"/>
+      <itunes:duration>0:03:37</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>42</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>تاريخ الخلفاء: السلطة كما رآها السيوطي</title>
+      <description>السيوطي عالم موسوعي عاش في القاهرة في القرن العاشر الهجري، مات سنة ٩١١، وكتب في التفسير والحديث واللغة والتاريخ حتى قيل إن مؤلفاته تزيد على ثلاث مئة.
+
+تاريخ الخلفاء كتابه عن الخلافة: من أبي بكر إلى زمنه، سيرة بعد سيرة، مع ترتيب واضح وأخبار موجزة. لكن ما يجعله مهمًا ليس السرد فقط، بل نظرته: السيوطي يذكر محاسن كل خليفة وعيوبه، ولا يخفي الفتن والخلافات بين الصحابة والتابعين، ويحاول أن يفسر لا أن يقدّس.
+
+في الكتاب أخبار عن الأموال والولايات والخطب، وفيه ملاحظة تتكرر: أن الدولة تُضعف حين يكثر الولاة ويقلّ الحساب. وهذا درس إداري يتكرر في كل مؤسسة كبرت.
+
+قيمته لك أنه مادة خام لمئة وثلاثين ألف كلمة عن</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-43</guid>
+      <pubDate>Sun, 13 Dec 2026 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-43.mp3" length="2601840" type="audio/mpeg"/>
+      <itunes:duration>0:03:37</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>43</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>إحياء علوم الدين: الغزالي وأزمة المعرفة</title>
+      <description>قبل أن يكتب الغزالي الإحياء، كان أستاذًا في المدرسة النظامية ببغداد، في أعلى مكانة يصلها عالم في عصره. ثم ترك كل شيء، وخرج، وحجّ، وعاد إلى التدريس، وكتب الإحياء.
+
+الكتاب محاولة لإعادة بناء الأخلاق العملية: ليس فقهًا مجردًا، بل كيف تعيش: آداب الأكل، آداب النوم، آداب الكلام، خطر اللسان، ذم الغرور. ترتيبه على «ربع العبادات» و«ربع العادات» يكشف نيته: أن يجعل الدين حياة يومية لا مجموعة أحكام.
+
+وفيه نصوص تكشف روحه العملية، مثل ما يقوله في آداب الطعام: «أن يجتهد في تكثير الأيدي على الطعام ولو من أهله وولده. قال اجتمعوا على طعامكم يبارك لكم فيه». أي أن الأكل المشترك عبادة اجتماعية لا مجرد عادة.
+
+قيمته</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-44</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-44.mp3" length="2732557" type="audio/mpeg"/>
+      <itunes:duration>0:03:48</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>44</itunes:episode>
       <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
   </channel>
