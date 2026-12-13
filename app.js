@@ -435,10 +435,13 @@ function wire(parts, readerBook) {
                     try {
                         await navigator.share({ title: b.title, text: b.title + ' — ' + b.author + ' · من مكتبة رواق', url });
                         msg.textContent = 'تم فتح نافذة المشاركة.';
+                        return;
                     } catch (e) {
-                        msg.textContent = 'أُلغيت المشاركة.';
+                        if (e && e.name === 'AbortError') {
+                            msg.textContent = 'أُلغيت المشاركة.';
+                            return;
+                        }
                     }
-                    return;
                 }
                 try {
                     await navigator.clipboard.writeText(url);
