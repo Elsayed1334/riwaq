@@ -7,7 +7,7 @@
     <description>حلقات عن الكتب والروايات والقصص: تعريف بالعمل ثم قراءة من نصه. كل النصوص من الملكية العامة أو بترخيص حر.</description>
     <language>ar</language>
     <copyright>رواق — نصوص من الملكية العامة</copyright>
-    <lastBuildDate>Tue, 15 Dec 2026 09:00:00 +0300</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 09:00:00 +0300</lastBuildDate>
     <generator>riwaq build_podcast.py</generator>
     <itunes:author>رواق</itunes:author>
     <itunes:summary>حلقات عن الكتب والروايات والقصص: تعريف بالعمل ثم قراءة من نصه.</itunes:summary>
@@ -593,6 +593,170 @@
       <itunes:duration>0:03:48</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>44</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>زاد المعاد: كيف يُقرأ النص القديم؟</title>
+      <description>هناك كتب تُقرأ للفكرة، وكتب تُقرأ للطريقة. زاد المعاد في هدي خير العباد لابن القيم من النوع الثاني: كتاب يعلّمك كيف تُعمل عقلك في النص، لا كيف تحفظه.
+
+ابن القيم الجوزية، مات سنة ٧٥١ للهجرة، كان تلميذ ابن تيمية، وسُجن معه، وكتب في الفقه والحديث والسلوك. وزاد المعاد في أصله شرح على سيرة النبي، لكنه يتفرع إلى اللغة والفقه والطب وأحكام الحياة اليومية، حتى صار موسوعة.
+
+وأنت تقرأه ستقف أمام طريقة في الاستدلال قلّ من يجيدها اليوم. يقول في مسألة نحوية، وهو يرجّح بين قولين: «وهنا تقديران، أحدُهما: أن تكون الواو عاطفة ل (مَنْ) على الكاف المجرورة، ويجوز العطف على الضمير المجرور بدون إعادة الجار على المذه</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-45</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-45.mp3" length="2728169" type="audio/mpeg"/>
+      <itunes:duration>0:03:47</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>45</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>معجم البلدان: جغرافيا العالم كما رآها ياقوت</title>
+      <description>قبل خرائط جوجل بأكثر من ثمانية قرون، كان هناك رجل يمشي في الأرض ويكتب ما يراه. ياقوت الحموي، بغدادي الأصل، كان عبدًا ثم حرًّا، وتاجرًا للكتب، سافر إلى الشام ومصر وخراسان، ومات سنة ٦٢٦ للهجرة.
+
+معجم البلدان كتاب في الجغرافيا، لكنه في الحقيقة كتاب عن الناس. لكل بلد: موضعه، وماؤه وهواه، وأخبار من سكنه، وأبيات الشعر التي قيلت فيه، وأحيانًا نادرة عن أسعاره وأوبئته. تقرأ عن مدينة فتشعر أنك دخلتها.
+
+ومن طرائف ما فيه حديثه عن شكل الأرض والخلاف فيه: «وقالت القدماء إن الأرض سبع على المجاورة والملاصقة فافتراق الأقاليم على المطابقة والمكايسة... ومنهم من يرى أن الأرض سبع على الارتفاع والانخفاض كدرج المراقي</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-46</guid>
+      <pubDate>Wed, 16 Dec 2026 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-46.mp3" length="2736946" type="audio/mpeg"/>
+      <itunes:duration>0:03:48</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>46</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>تاريخ الطبري: أول تاريخ شامل</title>
+      <description>إذا أردت أن تعرف كيف بدأ المسلمون يكتبون تاريخهم، فابدأ من الطبري. كتابه «تاريخ الرسل والملوك» يبدأ من بدء الخلق وينتهي إلى سنة ٣٠٢ للهجرة، وهو أول تاريخ عربي شامل بهذا الحجم.
+
+الطبري مات سنة ٣١٠ للهجرة، وكان إمامًا في التفسير والحديث والفقه، وكتابه في التفسير «جامع البيان» مرجع إلى اليوم. وفي التاريخ اختار منهجًا واضحًا: يروي بالأسانيد، ويقول «وفيما ذكرنا من الأخبار...»، ويترك الحكم للقارئ في كثير من المواضع.
+
+وتقرأ في مقدمته نَفَس العالم المتواضع: «أحمده على آلائه، وأشكره على نعمائه، حمد من أفرده بالحمد، وشكر من رجا بالشكر منه المزيد». ثم يشرح لماذا كتب: أن الناس اختلفوا في التواريخ، فأراد أ</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-47</guid>
+      <pubDate>Thu, 17 Dec 2026 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-47.mp3" length="2889605" type="audio/mpeg"/>
+      <itunes:duration>0:04:01</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>47</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>سير أعلام النبلاء: التاريخ من وجوه الناس</title>
+      <description>التاريخ لا يُكتب بالسنوات فقط، بل بالوجوه. وهذا ما فعله الذهبي في «سير أعلام النبلاء»: تراجم لآلاف العلماء والملوك والأدباء، من الصحابة إلى زمنه، مرتّبة على القرون.
+
+الذهبي مات سنة ٧٤٨ للهجرة، وكان محدّثًا حافظًا، وله في نقد الرجال باع طويل. وفي السير تجد طريقته: يذكر اسم الرجل ونسبه وولادته، ثم أخباره، ثم حكمه عليه بكلمة قصيرة قد تكون قاسية: «ثقة»، «صدوق»، «فيه لين»، «متروك».
+
+اقرأ مثلًا ترجمته لأبان بن سعيد: «أبان بن سعيد أبو الوليد الأموي، تأخر إسلامه وكان تاجرًا موسرًا، سافر إلى الشام وهو الذي أجار ابن عمه عثمان بن عفان يوم الحديبية». سطر واحد فيه نسب واقتصاد وسياسة وموقف تاريخي. هذه كثافة</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-48</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-48.mp3" length="2546356" type="audio/mpeg"/>
+      <itunes:duration>0:03:32</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>48</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>الخصائص: علم اللغة كما بدأ</title>
+      <description>من قال إن العرب لم يعرفوا «علم اللغة»؟ ابن جني كتب كتابًا في خصائص العربية قبل ألف سنة، وهو يُعدّ أول تأصيل منهجي للسانيات عند العرب.
+
+ابن جني، مات سنة ٣٩٢ للهجرة، كان تلميذ المتنبي وصاحب «شرح ديوان المتنبي»، وكان يرى اللغة كائنًا حيًّا له قوانين. في الخصائص يتحدث عن الاشتقاق، والإبدال، والإعلال، والقياس، والفرق بين السماع والقياس، وعن «تصاريف» الكلمة.
+
+يقول في موضع من المقدمة: «ولنقدم أمام القول على فرق بينهما طرفًا من ذكر أحوال تصاريفهما واشتقاقهما مع تقلب حروفهما، فإن هذا موضع يتجاوز قدر الاشتقاق ويعلوه إلى ما فوقه. وستراه فتجده طريقًا غريبًا ومسلكًا من هذه اللغة الشريفة عجيبًا». انظر إلى ا</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-49</guid>
+      <pubDate>Sat, 19 Dec 2026 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-49.mp3" length="2532877" type="audio/mpeg"/>
+      <itunes:duration>0:03:31</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>49</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>النظرات: المنفلوطي وأدب الوجدان</title>
+      <description>في مطلع القرن العشرين كان شباب مصر يقرأون عمودًا في الجريدة يبكيهم ويُصلحهم في الوقت نفسه. صاحبه مصطفى لطفي المنفلوطي، الذي مات سنة ١٩٢٤، وجمعت مقالاته في «النظرات».
+
+المنفلوطي لم يكن ثوريًا ولا فقيهًا، كان أديبًا عاطفيًا يكتب عن الفقر واليتم والحب والموت والظلم. أسلوبه سهل ممتنع: جملة قصيرة، صورة واضحة، ثم حكمة تُختم بها الفقرة. وقد أثّر في جيل كامل، حتى قيل إنه «شاعر النثر».
+
+ومن قصصه في النظرات قصة عفراء التي يروي نهايتها: «ثم شهق شهقةً كانت نفسُه فيها، فلما بلغ عفراء خبرُه قامت إلى زوجها، وقالت له: قد كان من خبر ابن عمي ما كان، وقد مات فيَّ وبسببي ولا بد أنْ أندبه وأقيم مأتمًا عليه. فقال: </description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-50</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-50.mp3" length="2745409" type="audio/mpeg"/>
+      <itunes:duration>0:03:49</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>50</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>أخبار الحمقى والمغفلين: الضحك كمعرفة</title>
+      <description>كتاب عنوانه يضحك، لكنه في العمق كتاب في علم النفس الاجتماعي. ابن الجوزي جمع فيه أخبار المغفلين، لا للسخرية منهم، بل ليتعلم القارئ كيف يفكر الإنسان حين لا يفكر.
+
+ابن الجوزي، مات سنة ٥٩٧ للهجرة، كان واعظًا بغداديًا غزير التصنيف، يعرف قلوب الناس كما يعرف كتبهم. وفي مقدمته يقول: «الحمد لله الذي أعطى الأنعام جزيلًا، وقبل من الشكر قليلًا، وفضلنا على كثير ممن خلق تفضيلًا»، ثم يشرع في حكاياته.
+
+والحكايات على أنواع: من يشتري ما لا يحتاج، ومن يصدّق كل ما يقال، ومن يخاصم نفسه، ومن يضيّع ماله في الأوهام. تقرأها فتضحك، ثم تسكت لأنك تذكر موقفًا لك يشبهها.
+
+قيمة الكتاب في ثلاثة أمور: أنه يعلّمك أن الحماقة لي</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-51</guid>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-51.mp3" length="2569240" type="audio/mpeg"/>
+      <itunes:duration>0:03:34</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>51</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>المنقذ من الضلال: كيف يشك العالم؟</title>
+      <description>هذا كتاب سيرة فكرية، لا كتاب مواعظ. الغزالي يحكي فيه كيف بدأ شاكًّا، وكيف خرج من الشك، وكيف عاد إلى العلم بعد أن تركه.
+
+يقول في موضع حاسم: «ثم علمت أن كل ما لا أعلمه على هذا الوجه ولا أتيقنه هذا النوع من اليقين، فهو علم لا ثقة به ولا أمان معه، وكل علم لا أمان معه، فليس بعلم يقيني». هذه جملة تكفي لتكون منهجًا: لا تقبل ما لا تطمئن إليه.
+
+والكتاب يمر بثلاث مراحل: شك في الحس والعقل، ثم أزمة نفسية ومرض، ثم رحلة إلى التصوف والعودة إلى التعليم. وفي ثناياه نقد للفلاسفة، ونقد للمتكلمين، ونقد لمن يتكلم في الدين بلا علم.
+
+قيمته اليوم أنه يعطي القارئ إذنًا بأن يسأل: من أين جاءت قناعاتي؟ هل جرّبتها أم ورثت</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-52</guid>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-52.mp3" length="2599960" type="audio/mpeg"/>
+      <itunes:duration>0:03:37</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>52</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>فصل المقال: متى يتفق العقل والشرع؟</title>
+      <description>سؤال قديم وجديد: هل الفلسفة تعادي الدين؟ ابن رشد الأندلسي أجاب في رسالة صغيرة سماها «فصل المقال فيما بين الحكمة والشريعة من الاتصال»، فصارت من أهم نصوص الفكر الإسلامي.
+
+ابن رشد مات سنة ٥٩٥ للهجرة في مراكش، وكان قاضيًا وطبيبًا وشارحًا لأرسطو. وهو في هذه الرسالة لا يدافع عن نفسه فقط، بل يدافع عن حق العقل في النظر، ويقول إن الحكمة والشريعة أختان لا عدوتان.
+
+ويشرح مراتب الناس في الفهم: من يقتنع بالخطاب، ومن يقتنع بالجدل، ومن يقتنع بالبرهان، وأن مخاطبة كل فريق بما يناسبه هي عين الحكمة. ويقول في وصف الموجودات: «وأما الصنف من الموجود الذي بين هذين الطرفين، فهو موجود لم يكن من شيء، ولا تقدمه زمان، ولك</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-53</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-53.mp3" length="2606229" type="audio/mpeg"/>
+      <itunes:duration>0:03:37</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>53</itunes:episode>
+      <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
+    </item>
+    <item>
+      <title>الأجنحة المتكسرة: جبران والحب الأول</title>
+      <description>في الثامنة عشرة يكتشف الإنسان أن الحب ليس حكاية سهلة. هذه هي مادة «الأجنحة المتكسرة» لجبران خليل جبران، الرواية التي قرأها جيل كامل سرًّا ثم تحدث عنها همسًا.
+
+جبران مات سنة ١٩٣١ في نيويورك، وهو من أبرز أدباء المهجر، كتب العربية والإنجليزية، ورسم، وكان يقول إن الحب قانون الكون. وفي هذه الرواية الصغيرة يروي قصة حب بين شاب وسلمى، تنتهي بلا وصال، لأن التقاليد والمال والسلطة الأسرية تتدخل.
+
+يقول في مفتتحها: «كنت في الثامنة عشرة من عمري عندما فتح الحب عينيَّ بأشعته السحرية، ولمس نفسي لأول مرة بأصابعه النارية. وكانت سلمى كرامة المرأة الأولى التي أيقظت روحي لمحاسنها، ومشت أمامي إلى جنة العواطف العلوية</description>
+      <link>https://elsayed1334.github.io/riwaq/#/podcast</link>
+      <guid isPermaLink="false">riwaq-ep-54</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0300</pubDate>
+      <enclosure url="https://elsayed1334.github.io/riwaq/dl/podcast/ep-54.mp3" length="2705285" type="audio/mpeg"/>
+      <itunes:duration>0:03:45</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>54</itunes:episode>
       <itunes:image href="https://elsayed1334.github.io/riwaq/cover-3000.jpg"/>
     </item>
   </channel>
