@@ -561,8 +561,8 @@ function viewPodcast() {
     return `<nav class="crumbs"><a href="#/">${t('رواق', 'Riwaq')}</a><span>/</span><span>${t('بودكاست رواق', 'Riwaq podcast')}</span></nav>
     <h1 class="h1">${t('بودكاست رواق', 'Riwaq podcast')}</h1>
     <p class="lead">${t(
-        'حلقات عن الكتب والروايات والقصص: تعريف بالعمل ثم قراءة من نصه. ' + nf(eps.length) + ' حلقة، حوالي ' + nf(Math.round(totalSecs / 60)) + ' دقيقة، تُقرأ بصوت جهازك مباشرة.',
-        'Episodes on books, novels and stories: an introduction to the work, then a reading from its text. ' + nf(eps.length) + ' episodes, about ' + nf(Math.round(totalSecs / 60)) + ' minutes, spoken by your device.',
+        'حلقات عن الكتب والروايات والقصص: تعريف بالعمل ثم قراءة من نصه. ' + nf(eps.length) + ' حلقة مسجّلة بصوت عربي، حوالي ' + nf(Math.round(totalSecs / 60)) + ' دقيقة، بتشتغل من أي متصفح.',
+        'Episodes on books, novels and stories: an introduction to the work, then a reading from its text. ' + nf(eps.length) + ' episodes recorded in Arabic, about ' + nf(Math.round(totalSecs / 60)) + ' minutes, playable in any browser.',
     )}</p>
     ${cur
         ? `<div class="player" id="player">
