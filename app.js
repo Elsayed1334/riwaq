@@ -906,6 +906,19 @@ function applyLang() {
     if (navAll) navAll.textContent = t('المكتبة الكاملة', 'Library');
     const navPod = document.getElementById('navpod');
     if (navPod) navPod.textContent = t('بودكاست', 'Podcast');
+    const navAud = document.getElementById('navaud');
+    if (navAud) navAud.textContent = t('كتب صوتية', 'Audio books');
+    const brand = document.querySelector('.sitebrand');
+    if (brand) brand.textContent = t('رواق', 'Riwaq');
+    const foot = document.getElementById('netFoot');
+    if (foot) {
+        const nm = {'شبكة الحكايات': 'Story network', 'رواق': 'Riwaq', 'مملكة الحواديت': 'Story Kingdom', 'التاريخ يروي': 'Tarikh Yarwi', 'اقتباس': 'Eqtbas', 'تحدي الحروف': 'Word Connect', 'جاوب لو تقدر': 'Jawab', 'ألواني': 'Alwani'};
+        foot.querySelectorAll('a,span').forEach(function (el) {
+            if (el.__ar === undefined) el.__ar = el.textContent.trim();
+            const en = nm[el.__ar];
+            el.textContent = isEn() && en ? en : el.__ar;
+        });
+    }
     applyTheme();
 }
 
