@@ -564,6 +564,28 @@ function viewAudioBooks() {
         .join('')}</div>`;
 }
 
+const POD_LINKS = {
+    spotify: '',
+    apple: '',
+    rss: 'https://elsayed1334.github.io/riwaq/podcast.xml',
+};
+
+function subscribeBar() {
+    const btn = (href, label, soon) =>
+        href
+            ? `<a class="subbtn" href="${esc(href)}" target="_blank" rel="noreferrer">${label}</a>`
+            : `<span class="subbtn subbtn-soon" aria-disabled="true">${label} <em>${t('قريبًا', 'soon')}</em></span>`;
+    return `<div class="subscribe" id="subscribe">
+        ${btn(POD_LINKS.spotify, t('اسمع على سبوتيفاي', 'Listen on Spotify'))}
+        ${btn(POD_LINKS.apple, t('اسمع على أبل بودكاست', 'Listen on Apple Podcasts'))}
+        <button type="button" class="subbtn subbtn-rss" id="rsscopy">${t('رابط RSS', 'RSS feed')}</button>
+    </div>
+    <p class="subnote">${t(
+        'الحلقات منشورة على RSS جاهزة للإضافة على سبوتيفاي وأبل بودكاست. أزرار المنصتين بتتفعّل أول ما نربط حساب البودكاست.',
+        'Episodes are published on RSS, ready for Spotify and Apple Podcasts. Those two buttons turn on once the podcast account is linked.',
+    )}</p>`;
+}
+
 function viewPodcast() {
     const eps = (pod.eps || []).filter((e) => e.audio);
     const totalSecs = eps.reduce((a, e) => a + (e.secs || 0), 0);
@@ -574,6 +596,7 @@ function viewPodcast() {
         'حلقات عن الكتب والروايات والقصص: تعريف بالعمل ثم قراءة من نصه. ' + nf(eps.length) + ' حلقة مسجّلة بصوت عربي، حوالي ' + nf(Math.round(totalSecs / 60)) + ' دقيقة، بتشتغل من أي متصفح.',
         'Episodes on books, novels and stories: an introduction to the work, then a reading from its text. ' + nf(eps.length) + ' episodes recorded in Arabic, about ' + nf(Math.round(totalSecs / 60)) + ' minutes, playable in any browser.',
     )}</p>
+    ${subscribeBar()}
     ${cur
         ? `<div class="player" id="player">
             <p class="player-label">${t('الآن', 'Now playing')}</p>
@@ -624,6 +647,13 @@ function renderPodcast() {
 
 function wirePodcast() {
 
+    const rss = document.getElementById('rsscopy');
+    if (rss) rss.addEventListener('click', () => {
+        const url = POD_LINKS.rss;
+        const done = () => { rss.textContent = t('اتنسخ الرابط ✓', 'Link copied ✓'); setTimeout(() => { rss.textContent = t('رابط RSS', 'RSS feed'); }, 1800); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, () => window.open(url, '_blank'));
+        else window.open(url, '_blank');
+    });
     const prev = document.getElementById('podprev');
     if (prev) prev.addEventListener('click', () => { ttsStop(); podPlay(Math.max(0, pod.i - 1)); });
     const next = document.getElementById('podnext');

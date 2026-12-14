@@ -29,18 +29,23 @@ def write_rss(episodes):
     items = []
     for i, e in enumerate(eps):
         pub = PUB_START + timedelta(days=i)
-        items.append(f"""    <item>
+        desc_html = xesc(e['desc_ar'])
+        items.append((i + 1, f"""    <item>
       <title>{xesc(e['title_ar'])}</title>
-      <description>{xesc(e['desc_ar'])}</description>
+      <itunes:title>{xesc(e['title_ar'])}</itunes:title>
+      <description><![CDATA[<p>{desc_html}</p><p>المدة: {hhmmss(e.get('secs', 0))} — بودكاست رواق، نصوص من الملكية العامة.</p>]]></description>
       <link>{BASE}#/podcast</link>
       <guid isPermaLink="false">riwaq-{xesc(e['id'])}</guid>
       <pubDate>{format_datetime(pub)}</pubDate>
       <enclosure url="{BASE}{xesc(e['audio'])}" length="{int(e.get('bytes', 0))}" type="audio/mpeg"/>
+      <itunes:author>رواق</itunes:author>
       <itunes:duration>{hhmmss(e.get('secs', 0))}</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>{i + 1}</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
       <itunes:image href="{BASE}cover-3000.jpg"/>
-    </item>""")
+    </item>"""))
+    items = [x[1] for x in reversed(items)]
     last = format_datetime(PUB_START + timedelta(days=len(eps)))
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
