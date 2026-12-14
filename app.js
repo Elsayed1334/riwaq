@@ -920,6 +920,7 @@ function applyLang() {
         });
     }
     applyTheme();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyLang, {once: true});
 }
 
 async function boot() {
