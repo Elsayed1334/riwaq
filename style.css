@@ -304,3 +304,7 @@ body.night .subbtn-soon,body.night .subbtn-rss{background:transparent;color:var(
 /* ---------- index pager ---------- */
 .idx-pager{display:flex;gap:10px;justify-content:center;margin:16px 0 4px}
 .idx-pager .btn{margin-top:0}
+
+/* ---------- reader speech ---------- */
+.reader-tools select{font:inherit;font-size:13px;padding:6px 8px;border-radius:10px;border:1px solid var(--hair);background:#fff;color:var(--ink);min-height:36px}
+.reader.is-night .reader-tools select{background:#1b2230;color:#e8e8ea;border-color:#2a3446}

@@ -11,7 +11,7 @@ const audioIdx = {};
 /* مسار الصوت: يقرأ أولًا حقل audio في بيانات الكتاب (data/books.json) ثم data/audio_index.json */
 function bookAudio(b){ if(!b) return null; if(b.audio && b.audio.src) return b.audio; return audioIdx[b.id] || null; }
 function audioClips(b){ const a = bookAudio(b); if(!a) return []; if(a.clips && a.clips.length) return a.clips; return [{t: a.label_ar || '', src: a.src, secs: a.secs || 0}]; }
-const state = { books: [], byId: {}, dl: {}, i18n: {}, q: '', topic: '', limit: 24, text: null, page: 0, lang: 'ar', index: [], iq: '', ie: '', ifull: false, ilimit: 60, ipage: 0 };
+const state = { books: [], byId: {}, dl: {}, i18n: {}, q: '', topic: '', limit: 24, text: null, page: 0, lang: 'ar', index: [], iq: '', ie: '', ifull: false, ilimit: 60, ipage: 0, epub: {} };
 
 const store = {
     get(k, f) { try { const v = localStorage.getItem(k); return v === null ? f : JSON.parse(v); } catch (e) { return f; } },
@@ -222,6 +222,7 @@ function viewBook(id) {
           )}</p></div>`}
     <div class="actions">
         ${text && file ? `<a class="btn" href="dl/${encodeURIComponent(file)}" download="${esc(bTitle(b))}.pdf">${t('حمّل الكتاب (PDF)', 'Download (PDF)')}</a>` : ''}
+        ${state.epub[b.id] ? `<a class="btn btn-ghost" href="dl/epub/${encodeURIComponent(state.epub[b.id])}" download="${esc(bTitle(b))}.epub">${t('حمّل EPUB', 'Download EPUB')}</a>` : ''}
         <button type="button" class="btn btn-ghost" id="share">${t('شارك الكتاب', 'Share this book')}</button>
         ${(() => { const a = bookAudio(b); return `<button type="button" class="btn${a ? '' : ' btn-ghost'}" id="listen" ${a ? '' : 'disabled aria-disabled="true"'}>${a ? '🎧 ' + t('اسمع', 'Listen') : '🎧 ' + t('اسمع', 'Listen') + ' · ' + t('قريبًا', 'Soon')}</button>`; })()}
     </div>
@@ -284,6 +285,12 @@ function viewReader(b) {
             <div class="tool-group" aria-label="${t('حجم الخط', 'Text size')}">
                 <button type="button" id="fontdown" aria-label="${t('تصغير الخط', 'Smaller text')}">${t('أ−', 'A−')}</button>
                 <button type="button" id="fontup" aria-label="${t('تكبير الخط', 'Larger text')}">${t('أ+', 'A+')}</button>
+            </div>
+            <div class="tool-group" aria-label="${t('الاستماع', 'Listen')}">
+                <button type="button" id="ttsplay" ${ttsAvailable() ? '' : 'disabled aria-disabled="true"'}>🔊 ${t('اسمع الصفحة', 'Listen')}</button>
+                <select id="ttsrate" aria-label="${t('سرعة القراءة', 'Speed')}" title="${t('سرعة القراءة', 'Speed')}">
+                    ${[0.8, 1, 1.25, 1.5].map((r) => `<option value="${r}" ${Number(store.get('riwaq.ttsRate', 1)) === r ? 'selected' : ''}>${r}×</option>`).join('')}
+                </select>
             </div>
             <div class="tool-group" aria-label="${t('وضع القراءة', 'Reading mode')}">
                 ${['day', 'sepia', 'night']
@@ -939,6 +946,50 @@ function wire(parts, readerBook) {
         const next = document.getElementById('next');
         if (prev) prev.addEventListener('click', () => go(-1));
         if (next) next.addEventListener('click', () => go(1));
+        const tp = document.getElementById('ttsplay');
+        if (tp) {
+            const pageText = () => {
+                const art = document.querySelector('.reader-text');
+                return art ? art.innerText : '';
+            };
+            const label = () => (tts.on ? '⏸ ' + t('إيقاف مؤقت', 'Pause') : '🔊 ' + t('اسمع الصفحة', 'Listen'));
+            tp.textContent = label();
+            tp.addEventListener('click', () => {
+                if (!ttsAvailable()) return;
+                if (tts.on) {
+                    window.speechSynthesis.pause();
+                    tts.on = false;
+                    tp.textContent = '▶ ' + t('كمّل', 'Resume');
+                    tts.paused = true;
+                    return;
+                }
+                if (tts.paused) {
+                    tts.paused = false;
+                    tts.on = true;
+                    window.speechSynthesis.resume();
+                    tp.textContent = '⏸ ' + t('إيقاف مؤقت', 'Pause');
+                    return;
+                }
+                const rate = Number(store.get('riwaq.ttsRate', 1)) || 1;
+                const ok = ttsSpeak(pageText(), () => { tp.textContent = label(); }, rate);
+                if (!ok) {
+                    tp.textContent = '🔊 ' + t('مفيش صوت عربي على الجهاز', 'No Arabic voice');
+                    return;
+                }
+                tp.textContent = '⏸ ' + t('إيقاف مؤقت', 'Pause');
+            });
+            const rate = document.getElementById('ttsrate');
+            if (rate) rate.addEventListener('change', () => {
+                store.set('riwaq.ttsRate', rate.value);
+                if (tts.on) {
+                    window.speechSynthesis.cancel();
+                    tts.on = false;
+                    tts.paused = false;
+                    const ok = ttsSpeak(pageText(), () => { tp.textContent = label(); }, Number(rate.value) || 1);
+                    if (ok) tp.textContent = '⏸ ' + t('إيقاف مؤقت', 'Pause');
+                }
+            });
+        }
         const fu = document.getElementById('fontup');
         const fd = document.getElementById('fontdown');
         if (fu) fu.addEventListener('click', () => { store.set('riwaq.font', Math.min(30, store.get('riwaq.font', 19) + 2)); document.getElementById('app').innerHTML = viewReader(readerBook); wire(parts, readerBook); });
@@ -1044,8 +1095,11 @@ async function boot() {
     try {
         state.index = await fetch('data/index.json').then((r) => r.json());
     } catch (e) { state.index = []; }
+    try {
+        state.epub = await fetch('data/epub_index.json').then((r) => r.json());
+    } catch (e) { state.epub = {}; }
     state.i18n = i18n;
-    window.addEventListener('hashchange', () => { state.q = ''; state.topic = ''; state.limit = 24; route(); });
+    window.addEventListener('hashchange', () => { state.q = ''; state.topic = ''; state.limit = 24; ttsStop(); route(); });
     route();
 }
 
