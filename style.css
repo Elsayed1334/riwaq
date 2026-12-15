@@ -286,3 +286,17 @@ body.night .audiobar{background:#1b2230;border-color:#2c3546}
 .subnote{font-size:12.5px;color:var(--ink-2);margin:0 0 6px}
 body.night .subbtn{background:var(--navy);color:#11151d;border-color:var(--navy)}
 body.night .subbtn-soon,body.night .subbtn-rss{background:transparent;color:var(--navy)}
+
+/* ---------- book index ---------- */
+.idx-filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{font:inherit;font-size:13px;padding:7px 13px;border-radius:999px;border:1px solid var(--hair);background:#fff;color:var(--ink);cursor:pointer;min-height:36px}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.idx-count{font-size:12.5px;color:var(--ink-2);margin:6px 0 10px}
+.idx-list{display:flex;flex-direction:column}
+.idx-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 2px;border-bottom:1px solid var(--hair)}
+.idx-main{display:flex;flex-direction:column;min-width:0}
+.idx-title{font-weight:600;color:var(--navy);font-size:15px}
+.idx-meta{font-size:12.5px;color:var(--ink-2)}
+.idx-actions{display:flex;gap:10px;flex-shrink:0;font-size:12.5px}
+.idx-link{color:var(--ink-2);text-decoration:underline}
+.idx-full{color:var(--gold);font-weight:700}

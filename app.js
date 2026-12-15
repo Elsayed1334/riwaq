@@ -11,7 +11,7 @@ const audioIdx = {};
 /* مسار الصوت: يقرأ أولًا حقل audio في بيانات الكتاب (data/books.json) ثم data/audio_index.json */
 function bookAudio(b){ if(!b) return null; if(b.audio && b.audio.src) return b.audio; return audioIdx[b.id] || null; }
 function audioClips(b){ const a = bookAudio(b); if(!a) return []; if(a.clips && a.clips.length) return a.clips; return [{t: a.label_ar || '', src: a.src, secs: a.secs || 0}]; }
-const state = { books: [], byId: {}, dl: {}, i18n: {}, q: '', topic: '', limit: 24, text: null, page: 0, lang: 'ar' };
+const state = { books: [], byId: {}, dl: {}, i18n: {}, q: '', topic: '', limit: 24, text: null, page: 0, lang: 'ar', index: [], iq: '', ie: '', ifull: false, ilimit: 60 };
 
 const store = {
     get(k, f) { try { const v = localStorage.getItem(k); return v === null ? f : JSON.parse(v); } catch (e) { return f; } },
@@ -114,6 +114,7 @@ function viewHome() {
         <div class="quick">
             <a class="quick-card" href="#/podcast"><b>${t('بودكاست رواق', 'Riwaq podcast')}</b><span>${t('حلقات عن الكتب والروايات', 'Episodes on books and novels')}</span></a>
             <a class="quick-card" href="#/audio"><b>${t('الكتب الصوتية', 'Audiobooks')}</b><span>${t('اسمع الكتاب من صفحته', 'Listen from the book page')}</span></a>
+            <a class="quick-card" href="#/index"><b>${t('فهرس الكتب', 'Book index')}</b><span>${t('كل الكتب والأدباء', 'Every book and author')}</span></a>
         </div>
     </header>
     <section class="block">
@@ -586,6 +587,52 @@ function subscribeBar() {
     )}</p>`;
 }
 
+function indexRow(x) {
+    const link = x.w
+        ? `<a class="idx-link" href="${esc(x.w)}" target="_blank" rel="noreferrer">${t('صفحة الكتاب', 'About the book')}</a>`
+        : '';
+    const full = x.full
+        ? `<a class="idx-full" href="#/all?q=${encodeURIComponent(x.t)}">${t('اقرأه هنا', 'Read it here')}</a>`
+        : '';
+    return `<div class="idx-row">
+        <div class="idx-main"><span class="idx-title">${esc(x.t)}</span>
+        <span class="idx-meta">${esc(x.a || t('غير معروف', 'Unknown'))}${x.y ? ' · ' + esc(x.y) : ''}${x.g ? ' · ' + esc(x.g) : ''}</span></div>
+        <div class="idx-actions">${full}${link}</div>
+    </div>`;
+}
+
+function indexFiltered() {
+    const q = state.iq.trim();
+    let rows = state.index;
+    if (state.ie) rows = rows.filter((x) => x.e === state.ie);
+    if (state.ifull) rows = rows.filter((x) => x.full);
+    if (q) {
+        const nq = q.replace(/[\u064B-\u0652]/g, '');
+        rows = rows.filter((x) => (x.t + ' ' + x.a).replace(/[\u064B-\u0652]/g, '').includes(nq));
+    }
+    return rows;
+}
+
+function viewIndex() {
+    const all = state.index;
+    const rows = indexFiltered();
+    const eras = ['', 'تراث', 'نهضة', 'حديث'];
+    return `<nav class="crumbs"><a href="#/">${t('رواق', 'Riwaq')}</a><span>/</span><span>${t('فهرس الكتب', 'Book index')}</span></nav>
+    <h1 class="h1">${t('فهرس الكتب والأدباء', 'Books and authors index')}</h1>
+    <p class="lead">${t(
+        nf(all.length) + ' عنوان في الفهرس، لأكثر من ' + nf(new Set(all.map((x) => x.a)).size) + ' مؤلف، من التراث إلى اليوم. الكتب اللي نصها الكامل عندنا مكتوب عليها «اقرأه هنا»؛ والباقي نبذة ولينك للمصدر.',
+        nf(all.length) + ' titles by ' + nf(new Set(all.map((x) => x.a)).size) + ' authors, from the classics to today. Titles whose full text we host say "Read it here"; the rest link to their source page.',
+    )}</p>
+    <div class="search"><input id="iq" type="search" value="${esc(state.iq)}" placeholder="${t('ابحث باسم كتاب أو مؤلف', 'Search by title or author')}" aria-label="${t('بحث', 'Search')}" /></div>
+    <div class="idx-filters">
+        ${eras.map((e) => `<button type="button" class="chip${state.ie === e ? ' on' : ''}" data-era="${esc(e)}">${e || t('الكل', 'All')}</button>`).join('')}
+        <button type="button" class="chip${state.ifull ? ' on' : ''}" id="ifull">${t('عندنا نصه كامل', 'Full text here')}</button>
+    </div>
+    <p class="idx-count">${t(nf(rows.length) + ' نتيجة', nf(rows.length) + ' results')}</p>
+    <div class="idx-list">${rows.slice(0, state.ilimit).map(indexRow).join('')}</div>
+    ${rows.length > state.ilimit ? `<button type="button" class="btn" id="imore">${t('عرض المزيد', 'Show more')}</button>` : ''}`;
+}
+
 function viewPodcast() {
     const eps = (pod.eps || []).filter((e) => e.audio);
     const totalSecs = eps.reduce((a, e) => a + (e.secs || 0), 0);
@@ -725,6 +772,7 @@ async function route() {
     else if (parts[0] === 'all') html = viewAll();
     else if (parts[0] === 'podcast') html = viewPodcast();
     else if (parts[0] === 'audio') html = viewAudioBooks();
+    else if (parts[0] === 'index') html = viewIndex();
     else if (parts[0] === 'about') html = viewAbout();
     else if (parts[0] === 'section') html = viewSection(parts[1] || '');
     else if (parts[0] === 'book') html = viewBook(parts[1] || '');
@@ -747,6 +795,39 @@ function wire(parts, readerBook) {
                 : '';
         });
     }
+    const iq = document.getElementById('iq');
+    if (iq) {
+        iq.addEventListener('input', () => {
+            state.iq = iq.value;
+            state.ilimit = 60;
+            const app2 = document.getElementById('app');
+            const y = window.scrollY;
+            app2.innerHTML = viewIndex();
+            wire(['index'], null);
+            window.scrollTo(0, y);
+            const box = document.getElementById('iq');
+            if (box) { box.focus(); box.setSelectionRange(box.value.length, box.value.length); }
+        });
+    }
+    document.querySelectorAll('.chip[data-era]').forEach((c) => c.addEventListener('click', () => {
+        state.ie = c.getAttribute('data-era') || '';
+        state.ilimit = 60;
+        document.getElementById('app').innerHTML = viewIndex();
+        wire(['index'], null);
+    }));
+    const ifull = document.getElementById('ifull');
+    if (ifull) ifull.addEventListener('click', () => {
+        state.ifull = !state.ifull;
+        state.ilimit = 60;
+        document.getElementById('app').innerHTML = viewIndex();
+        wire(['index'], null);
+    });
+    const imore = document.getElementById('imore');
+    if (imore) imore.addEventListener('click', () => {
+        state.ilimit += 120;
+        document.getElementById('app').innerHTML = viewIndex();
+        wire(['index'], null);
+    });
     document.querySelectorAll('.quick-card[data-subj]').forEach((card) => card.addEventListener('click', () => {
         cat.subj = card.getAttribute('data-subj') || '';
         cat.q = '';
@@ -940,6 +1021,9 @@ async function boot() {
         const idx = await fetch('data/audio_index.json').then((r) => r.json());
         Object.assign(audioIdx, idx);
     } catch (e) {}
+    try {
+        state.index = await fetch('data/index.json').then((r) => r.json());
+    } catch (e) { state.index = []; }
     state.i18n = i18n;
     window.addEventListener('hashchange', () => { state.q = ''; state.topic = ''; state.limit = 24; route(); });
     route();
