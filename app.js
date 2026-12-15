@@ -971,7 +971,7 @@ async function route() {
         try {
             const key = 'riwaq.text.' + b.id;
             const cached = sessionStorage.getItem(key);
-            const data = cached ? JSON.parse(cached) : await (await fetch('data/texts/' + encodeURIComponent(b.id) + '.json')).json();
+            const data = cached ? JSON.parse(cached) : await loadTextJson(b.id);
             if (!cached) { try { sessionStorage.setItem(key, JSON.stringify(data)); } catch (e) {} }
             state.text = data;
             if (!parts[2]) {
@@ -1102,8 +1102,8 @@ function wire(parts, readerBook) {
         const b = state.byId[parts[1] || ''];
         const toc = document.getElementById('toc');
         if (b && toc && hasText(b)) {
-            fetch('data/texts/' + encodeURIComponent(b.id) + '.json')
-                .then((r) => r.json())
+            loadTextJson(b.id)
+                .then((d) => d)
                 .then((d) => { toc.innerHTML = d.chapters.map((c, i) => `<li><a href="#/read/${encodeURIComponent(b.id)}/${i}">${esc(c.t)}</a></li>`).join(''); })
                 .catch(() => { toc.innerHTML = `<li class="toc-loading">${t('الفهرس غير متاح.', 'Contents unavailable.')}</li>`; });
         }
@@ -1340,3 +1340,14 @@ async function boot() {
 }
 
 boot();
+
+const TEXTS_CDN = 'https://cdn.jsdelivr.net/gh/Elsayed1334/riwaq-texts@main/texts/';
+async function loadTextJson(id) {
+    const name = encodeURIComponent(id) + '.json';
+    try {
+        const r = await fetch(TEXTS_CDN + name);
+        if (r.ok) return await r.json();
+    } catch (e) {}
+    const r2 = await fetch('data/texts/' + name);
+    return await r2.json();
+}
