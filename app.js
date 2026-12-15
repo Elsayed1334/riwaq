@@ -11,7 +11,7 @@ const audioIdx = {};
 /* مسار الصوت: يقرأ أولًا حقل audio في بيانات الكتاب (data/books.json) ثم data/audio_index.json */
 function bookAudio(b){ if(!b) return null; if(b.audio && b.audio.src) return b.audio; return audioIdx[b.id] || null; }
 function audioClips(b){ const a = bookAudio(b); if(!a) return []; if(a.clips && a.clips.length) return a.clips; return [{t: a.label_ar || '', src: a.src, secs: a.secs || 0}]; }
-const state = { books: [], byId: {}, dl: {}, i18n: {}, q: '', topic: '', limit: 24, text: null, page: 0, lang: 'ar', index: [], iq: '', ie: '', ifull: false, ilimit: 60 };
+const state = { books: [], byId: {}, dl: {}, i18n: {}, q: '', topic: '', limit: 24, text: null, page: 0, lang: 'ar', index: [], iq: '', ie: '', ifull: false, ilimit: 60, ipage: 0 };
 
 const store = {
     get(k, f) { try { const v = localStorage.getItem(k); return v === null ? f : JSON.parse(v); } catch (e) { return f; } },
@@ -628,9 +628,18 @@ function viewIndex() {
         ${eras.map((e) => `<button type="button" class="chip${state.ie === e ? ' on' : ''}" data-era="${esc(e)}">${e || t('الكل', 'All')}</button>`).join('')}
         <button type="button" class="chip${state.ifull ? ' on' : ''}" id="ifull">${t('عندنا نصه كامل', 'Full text here')}</button>
     </div>
-    <p class="idx-count">${t(nf(rows.length) + ' نتيجة', nf(rows.length) + ' results')}</p>
-    <div class="idx-list">${rows.slice(0, state.ilimit).map(indexRow).join('')}</div>
-    ${rows.length > state.ilimit ? `<button type="button" class="btn" id="imore">${t('عرض المزيد', 'Show more')}</button>` : ''}`;
+    ${(() => {
+        const size = 50;
+        const pages = Math.max(1, Math.ceil(rows.length / size));
+        const pg = Math.min(state.ipage, pages - 1);
+        const slice = rows.slice(pg * size, pg * size + size);
+        return `<p class="idx-count">${t(nf(rows.length) + ' نتيجة · صفحة ' + nf(pg + 1) + ' من ' + nf(pages), nf(rows.length) + ' results · page ' + nf(pg + 1) + ' of ' + nf(pages))}</p>
+        <div class="idx-list">${slice.map(indexRow).join('')}</div>
+        <div class="idx-pager">
+            <button type="button" class="btn btn-ghost" id="iprev" ${pg === 0 ? 'disabled' : ''}>${t('السابق', 'Previous')}</button>
+            <button type="button" class="btn btn-ghost" id="inext" ${pg >= pages - 1 ? 'disabled' : ''}>${t('التالي', 'Next')}</button>
+        </div>`;
+    })()}`;
 }
 
 function viewPodcast() {
@@ -800,6 +809,7 @@ function wire(parts, readerBook) {
         iq.addEventListener('input', () => {
             state.iq = iq.value;
             state.ilimit = 60;
+            state.ipage = 0;
             const app2 = document.getElementById('app');
             const y = window.scrollY;
             app2.innerHTML = viewIndex();
@@ -812,6 +822,7 @@ function wire(parts, readerBook) {
     document.querySelectorAll('.chip[data-era]').forEach((c) => c.addEventListener('click', () => {
         state.ie = c.getAttribute('data-era') || '';
         state.ilimit = 60;
+        state.ipage = 0;
         document.getElementById('app').innerHTML = viewIndex();
         wire(['index'], null);
     }));
@@ -819,14 +830,23 @@ function wire(parts, readerBook) {
     if (ifull) ifull.addEventListener('click', () => {
         state.ifull = !state.ifull;
         state.ilimit = 60;
+        state.ipage = 0;
         document.getElementById('app').innerHTML = viewIndex();
         wire(['index'], null);
     });
-    const imore = document.getElementById('imore');
-    if (imore) imore.addEventListener('click', () => {
-        state.ilimit += 120;
+    const iprev = document.getElementById('iprev');
+    if (iprev) iprev.addEventListener('click', () => {
+        state.ipage = Math.max(0, state.ipage - 1);
         document.getElementById('app').innerHTML = viewIndex();
         wire(['index'], null);
+        window.scrollTo(0, 0);
+    });
+    const inext = document.getElementById('inext');
+    if (inext) inext.addEventListener('click', () => {
+        state.ipage += 1;
+        document.getElementById('app').innerHTML = viewIndex();
+        wire(['index'], null);
+        window.scrollTo(0, 0);
     });
     document.querySelectorAll('.quick-card[data-subj]').forEach((card) => card.addEventListener('click', () => {
         cat.subj = card.getAttribute('data-subj') || '';

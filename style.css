@@ -300,3 +300,7 @@ body.night .subbtn-soon,body.night .subbtn-rss{background:transparent;color:var(
 .idx-actions{display:flex;gap:10px;flex-shrink:0;font-size:12.5px}
 .idx-link{color:var(--ink-2);text-decoration:underline}
 .idx-full{color:var(--gold);font-weight:700}
+
+/* ---------- index pager ---------- */
+.idx-pager{display:flex;gap:10px;justify-content:center;margin:16px 0 4px}
+.idx-pager .btn{margin-top:0}
