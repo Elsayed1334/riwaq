@@ -118,6 +118,9 @@ function viewHome() {
             <a class="quick-card" href="#/authors"><b>${t('الأدباء', 'Authors')}</b><span>${t('صفحة لكل كاتب', 'A page per writer')}</span></a>
         </div>
     </header>
+    ${carousel('shLatest', t('أحدث الإضافات', 'Newly added'), latestBooks(12), '#/all')}
+    ${carousel('shMost', t('الأكثر قراءة', 'Most read'), mostRead(12), '#/all')}
+    ${carousel('shEra', t('مختارات من التراث والشعر', 'Picks from heritage and poetry'), eraPicks(8), '#/all')}
     <section class="block">
         <h2 class="block-title">${t('الأقسام', 'Sections')}</h2>
         <div class="sections">
@@ -462,7 +465,7 @@ function catListHTML() {
     if (!list.length) return `<p class="empty">${t('لا كتب مطابقة.', 'No books match.')}</p>`;
     const shown = list.slice(0, cat.limit);
     return `<p class="count">${nf(list.length)} ${t('كتاب', 'books')}</p>
-    <div class="list">${shown.map(bookRow).join('')}</div>
+    <div class="grid">${shown.map(bookCard).join('')}</div>
     ${list.length > cat.limit ? `<button type="button" class="more" id="catmore">${t('اعرض المزيد', 'Show more')}</button>` : ''}`;
 }
 
@@ -794,6 +797,58 @@ function quoteShare(blob, title) {
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 
+function viewCounts() { return store.get('riwaq.views', {}); }
+
+function bumpView(id) {
+    const v = viewCounts();
+    v[id] = (v[id] || 0) + 1;
+    store.set('riwaq.views', v);
+}
+
+function bookCard(b) {
+    const a = bookAudio(b);
+    return `<a class="bcard" href="#/book/${encodeURIComponent(b.id)}">
+        ${cover(b)}
+        <span class="bcard-title">${esc(bTitle(b))}</span>
+        <span class="bcard-author">${esc(bAuthor(b))}</span>
+        <span class="bcard-line">${esc(secName(b.section))} · ${nf(b.words)} ${t('كلمة', 'words')}</span>
+        <span class="bcard-badges">${hasText(b) ? `<em class="badge badge-full">${t('نص كامل', 'Full text')}</em>` : ''}${a ? `<em class="badge badge-audio">🎧</em>` : ''}</span>
+    </a>`;
+}
+
+function carousel(id, title, books, href) {
+    if (!books.length) return '';
+    return `<section class="shelf">
+        <div class="shelf-head"><h2 class="block-title">${title}</h2>${href ? `<a class="shelf-all" href="${href}">${t('الكل', 'All')} ←</a>` : ''}</div>
+        <div class="carousel" id="${id}">${books.map(bookCard).join('')}</div>
+    </section>`;
+}
+
+function latestBooks(n) {
+    const withText = textBooks();
+    const byDate = withText.slice().reverse();
+    return byDate.slice(0, n);
+}
+
+function mostRead(n) {
+    const v = viewCounts();
+    const scored = state.books.map((b) => ({ b, s: v[b.id] || 0 }));
+    scored.sort((x, y) => y.s - x.s);
+    const top = scored.filter((x) => x.s > 0).slice(0, n).map((x) => x.b);
+    if (top.length >= n) return top;
+    const feat = [];
+    for (const w of ['البخلاء', 'كليلة ودمنة', 'مقدمة ابن خلدون', 'رسالة الغفران', 'حي بن يقظان', 'الأيام']) {
+        const f = textBooks().find((b) => b.title === w);
+        if (f && !top.includes(f)) feat.push(f);
+    }
+    return top.concat(feat).slice(0, n);
+}
+
+function eraPicks(n) {
+    const pick = (sec) => textBooks().filter((b) => b.section === sec).slice(0, n);
+    return pick('turath').concat(pick('shir')).slice(0, n * 2);
+}
+
 function viewPodcast() {
     const eps = (pod.eps || []).filter((e) => e.audio);
     const totalSecs = eps.reduce((a, e) => a + (e.secs || 0), 0);
@@ -938,7 +993,7 @@ async function route() {
     else if (parts[0] === 'author') html = viewAuthor(decodeURIComponent(parts.slice(1).join('/')));
     else if (parts[0] === 'about') html = viewAbout();
     else if (parts[0] === 'section') html = viewSection(parts[1] || '');
-    else if (parts[0] === 'book') html = viewBook(parts[1] || '');
+    else if (parts[0] === 'book') { html = viewBook(parts[1] || ''); try { bumpView(parts[1] || ''); } catch (e) {} }
     else html = viewHome();
     app.innerHTML = html;
     wire(parts, null);
