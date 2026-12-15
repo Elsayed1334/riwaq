@@ -11,7 +11,7 @@ const audioIdx = {};
 /* مسار الصوت: يقرأ أولًا حقل audio في بيانات الكتاب (data/books.json) ثم data/audio_index.json */
 function bookAudio(b){ if(!b) return null; if(b.audio && b.audio.src) return b.audio; return audioIdx[b.id] || null; }
 function audioClips(b){ const a = bookAudio(b); if(!a) return []; if(a.clips && a.clips.length) return a.clips; return [{t: a.label_ar || '', src: a.src, secs: a.secs || 0}]; }
-const state = { books: [], byId: {}, dl: {}, i18n: {}, q: '', topic: '', limit: 24, text: null, page: 0, lang: 'ar', index: [], iq: '', ie: '', ifull: false, ilimit: 60, ipage: 0, epub: {} };
+const state = { books: [], byId: {}, dl: {}, i18n: {}, q: '', topic: '', limit: 24, text: null, page: 0, lang: 'ar', index: [], iq: '', ie: '', ifull: false, ilimit: 60, ipage: 0, epub: {}, authors: {} };
 
 const store = {
     get(k, f) { try { const v = localStorage.getItem(k); return v === null ? f : JSON.parse(v); } catch (e) { return f; } },
@@ -115,6 +115,7 @@ function viewHome() {
             <a class="quick-card" href="#/podcast"><b>${t('بودكاست رواق', 'Riwaq podcast')}</b><span>${t('حلقات عن الكتب والروايات', 'Episodes on books and novels')}</span></a>
             <a class="quick-card" href="#/audio"><b>${t('الكتب الصوتية', 'Audiobooks')}</b><span>${t('اسمع الكتاب من صفحته', 'Listen from the book page')}</span></a>
             <a class="quick-card" href="#/index"><b>${t('فهرس الكتب', 'Book index')}</b><span>${t('كل الكتب والأدباء', 'Every book and author')}</span></a>
+            <a class="quick-card" href="#/authors"><b>${t('الأدباء', 'Authors')}</b><span>${t('صفحة لكل كاتب', 'A page per writer')}</span></a>
         </div>
     </header>
     <section class="block">
@@ -656,6 +657,21 @@ function authorBooks(name) {
     return { inLib, idxRows };
 }
 
+function viewAuthors() {
+    const curated = Object.keys(state.authors);
+    const counts = {};
+    state.index.forEach((x) => { if (x.a) counts[x.a] = (counts[x.a] || 0) + 1; });
+    const names = Array.from(new Set([...curated, ...Object.keys(counts)]));
+    names.sort((a, b) => (state.authors[b] ? state.authors[b].length : counts[b] || 0) - (state.authors[a] ? state.authors[a].length : counts[a] || 0));
+    return `<nav class="crumbs"><a href="#/">${t('رواق', 'Riwaq')}</a><span>/</span><span>${t('الأدباء', 'Authors')}</span></nav>
+    <h1 class="h1">${t('الأدباء والكتّاب', 'Authors')}</h1>
+    <p class="lead">${t(nf(names.length) + ' مؤلف، ولكل واحد صفحة فيها نبذة وكل كتبه بسنة النشر ونوعها.', nf(names.length) + ' authors, each with a page holding a bio and all their books with year and genre.')}</p>
+    <div class="authgrid">${names.map((n) => {
+        const c = (state.authors[n] || []).length || counts[n] || 0;
+        return `<a class="authcard" href="#/author/${encodeURIComponent(n)}"><b>${esc(n)}</b><span>${nf(c)} ${t('كتاب', 'books')}</span></a>`;
+    }).join('')}</div>`;
+}
+
 function viewAuthor(name) {
     const { inLib, idxRows } = authorBooks(name);
     const seen = new Set(inLib.map((b) => b.title));
@@ -669,6 +685,13 @@ function viewAuthor(name) {
     </div>
     ${inLib.length ? `<section class="block"><h2 class="block-title">${t('اقرأ له هنا', 'Read here')}</h2>
         <div class="list">${inLib.map((b) => `<a class="row" href="#/book/${encodeURIComponent(b.id)}">${cover(b)}<span class="row-body"><span class="row-title">${esc(bTitle(b))}</span><span class="row-author">${esc(secName(b.section))} · ${nf(b.words)} ${t('كلمة', 'words')}</span></span></a>`).join('')}</div></section>` : ''}
+    ${(state.authors[name] || []).length ? `<section class="block"><h2 class="block-title">${t('كل كتبه', 'All his books')} (${nf(state.authors[name].length)})</h2>
+        <div class="idx-list">${state.authors[name].map((b) => `<div class="idx-row">
+            <div class="idx-main"><span class="idx-title">${esc(b.t)}</span>
+            <span class="idx-meta">${b.y ? esc(b.y) : ''}${b.k ? (b.y ? ' · ' : '') + esc(b.k) : ''}</span>
+            <span class="idx-note">${esc(b.n)}</span></div>
+            <div class="idx-actions">${b.src ? `<a class="idx-link" href="${esc(b.src)}" target="_blank" rel="noreferrer">${t('صفحة الكتاب', 'About')}</a>` : ''}</div>
+        </div>`).join('')}</div></section>` : ''}
     ${rest.length ? `<section class="block"><h2 class="block-title">${t('كتبه في الفهرس', 'In the index')}</h2>
         <div class="idx-list">${rest.map(indexRow).join('')}</div></section>` : ''}
     ${!inLib.length && !rest.length ? `<p class="empty">${t('مفيش كتب مسجّلة لهذا المؤلف.', 'No books recorded for this author.')}</p>` : ''}`;
@@ -911,6 +934,7 @@ async function route() {
     else if (parts[0] === 'podcast') html = viewPodcast();
     else if (parts[0] === 'audio') html = viewAudioBooks();
     else if (parts[0] === 'index') html = viewIndex();
+    else if (parts[0] === 'authors') html = viewAuthors();
     else if (parts[0] === 'author') html = viewAuthor(decodeURIComponent(parts.slice(1).join('/')));
     else if (parts[0] === 'about') html = viewAbout();
     else if (parts[0] === 'section') html = viewSection(parts[1] || '');
@@ -1252,6 +1276,9 @@ async function boot() {
     try {
         state.epub = await fetch('data/epub_index.json').then((r) => r.json());
     } catch (e) { state.epub = {}; }
+    try {
+        state.authors = await fetch('data/authors.json').then((r) => r.json());
+    } catch (e) { state.authors = {}; }
     state.i18n = i18n;
     window.addEventListener('hashchange', () => { state.q = ''; state.topic = ''; state.limit = 24; ttsStop(); route(); });
     route();
