@@ -308,6 +308,7 @@ function viewReader(b) {
             <button type="button" id="prev" aria-label="${t('الصفحة السابقة', 'Previous page')}" ${i === 0 ? 'disabled' : ''}>${t('السابق', 'Previous')}</button>
             <button type="button" id="next" aria-label="${t('الصفحة التالية', 'Next page')}" ${i >= total - 1 ? 'disabled' : ''}>${t('التالي', 'Next')}</button>
         </div>
+        <button type="button" class="quote-fab" id="qshare" hidden>❝ ${t('اقتباس كصورة', 'Quote as image')}</button>
         <p class="reader-saved">${t('يُحفظ موضعك تلقائيًا في هذا الجهاز.', 'Your place is saved on this device.')}</p>
     </div>`;
 }
@@ -603,7 +604,7 @@ function indexRow(x) {
         : '';
     return `<div class="idx-row">
         <div class="idx-main"><span class="idx-title">${esc(x.t)}</span>
-        <span class="idx-meta">${esc(x.a || t('غير معروف', 'Unknown'))}${x.y ? ' · ' + esc(x.y) : ''}${x.g ? ' · ' + esc(x.g) : ''}</span></div>
+        <span class="idx-meta">${x.a ? `<a class="author-link" href="#/author/${encodeURIComponent(x.a)}">${esc(x.a)}</a>` : esc(t('غير معروف', 'Unknown'))}${x.y ? ' · ' + esc(x.y) : ''}${x.g ? ' · ' + esc(x.g) : ''}</span></div>
         <div class="idx-actions">${full}${link}</div>
     </div>`;
 }
@@ -647,6 +648,127 @@ function viewIndex() {
             <button type="button" class="btn btn-ghost" id="inext" ${pg >= pages - 1 ? 'disabled' : ''}>${t('التالي', 'Next')}</button>
         </div>`;
     })()}`;
+}
+
+function authorBooks(name) {
+    const inLib = state.books.filter((b) => (b.author || '') === name);
+    const idxRows = state.index.filter((x) => (x.a || '') === name);
+    return { inLib, idxRows };
+}
+
+function viewAuthor(name) {
+    const { inLib, idxRows } = authorBooks(name);
+    const seen = new Set(inLib.map((b) => b.title));
+    const rest = idxRows.filter((x) => !seen.has(x.t));
+    return `<nav class="crumbs"><a href="#/">${t('رواق', 'Riwaq')}</a><span>/</span><a href="#/index">${t('الفهرس', 'Index')}</a><span>/</span><span>${esc(name)}</span></nav>
+    <h1 class="h1">${esc(name)}</h1>
+    <div class="author-bio" id="authorbio"><p class="loading">${t('جارٍ تحميل النبذة…', 'Loading the bio…')}</p></div>
+    <div class="stats">
+        <div><b>${nf(inLib.length)}</b><span>${t('كتاب بنص كامل عندنا', 'books in full here')}</span></div>
+        <div><b>${nf(inLib.length + rest.length)}</b><span>${t('عنوان في الفهرس', 'titles in the index')}</span></div>
+    </div>
+    ${inLib.length ? `<section class="block"><h2 class="block-title">${t('اقرأ له هنا', 'Read here')}</h2>
+        <div class="list">${inLib.map((b) => `<a class="row" href="#/book/${encodeURIComponent(b.id)}">${cover(b)}<span class="row-body"><span class="row-title">${esc(bTitle(b))}</span><span class="row-author">${esc(secName(b.section))} · ${nf(b.words)} ${t('كلمة', 'words')}</span></span></a>`).join('')}</div></section>` : ''}
+    ${rest.length ? `<section class="block"><h2 class="block-title">${t('كتبه في الفهرس', 'In the index')}</h2>
+        <div class="idx-list">${rest.map(indexRow).join('')}</div></section>` : ''}
+    ${!inLib.length && !rest.length ? `<p class="empty">${t('مفيش كتب مسجّلة لهذا المؤلف.', 'No books recorded for this author.')}</p>` : ''}`;
+}
+
+function loadAuthorBio(name) {
+    const box = document.getElementById('authorbio');
+    if (!box) return;
+    const url = 'https://ar.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=extracts&exintro=1&explaintext=1&redirects=1&titles=' + encodeURIComponent(name);
+    fetch(url)
+        .then((r) => r.json())
+        .then((j) => {
+            const pages = (j.query && j.query.pages) || {};
+            const page = Object.values(pages)[0];
+            const text = page && page.extract ? page.extract.trim() : '';
+            if (!text) {
+                box.innerHTML = `<p class="muted">${t('مفيش نبذة متاحة لهذا الاسم على ويكيبيديا.', 'No Wikipedia bio found for this name.')}</p>`;
+                return;
+            }
+            const short = text.length > 900 ? text.slice(0, 900).replace(/\s+\S*$/, '') + '…' : text;
+            const link = 'https://ar.wikipedia.org/wiki/' + encodeURIComponent(name);
+            box.innerHTML = `<p class="author-text">${esc(short)}</p><p class="src"><a href="${link}" target="_blank" rel="noreferrer">${t('النبذة من ويكيبيديا', 'Bio from Wikipedia')}</a></p>`;
+        })
+        .catch(() => { box.innerHTML = `<p class="muted">${t('تعذّر تحميل النبذة.', 'Could not load the bio.')}</p>`; });
+}
+
+function buildQuoteImage(text, title, author, cb) {
+    const W = 1080;
+    const H = 1080;
+    const c = document.createElement('canvas');
+    c.width = W;
+    c.height = H;
+    const g = c.getContext('2d');
+    g.fillStyle = '#faf5ea';
+    g.fillRect(0, 0, W, H);
+    g.strokeStyle = '#c9922f';
+    g.lineWidth = 6;
+    g.strokeRect(34, 34, W - 68, H - 68);
+    g.direction = 'rtl';
+    g.textAlign = 'right';
+    g.fillStyle = '#17305c';
+    g.font = '700 34px system-ui, "Noto Naskh Arabic", serif';
+    g.fillText('رواق', W - 90, 130);
+    g.font = '400 22px system-ui, sans-serif';
+    g.fillStyle = '#5b6478';
+    g.fillText('عالم من الكتب بين يديك', W - 90, 168);
+
+    const maxW = W - 200;
+    const quote = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 420);
+    let size = 44;
+    let lines = [];
+    const wrap = (fs) => {
+        g.font = `${fs}px "Noto Naskh Arabic", Georgia, serif`;
+        const words = quote.split(' ');
+        const out = [];
+        let line = '';
+        for (const w of words) {
+            const test = line ? line + ' ' + w : w;
+            if (g.measureText(test).width > maxW && line) { out.push(line); line = w; }
+            else line = test;
+        }
+        if (line) out.push(line);
+        return out;
+    };
+    lines = wrap(size);
+    while (lines.length * (size * 1.5) > H - 480 && size > 26) {
+        size -= 4;
+        lines = wrap(size);
+    }
+    g.fillStyle = '#1c2434';
+    g.font = `${size}px "Noto Naskh Arabic", Georgia, serif`;
+    let y = 330;
+    for (const l of lines) {
+        g.fillText('«' + l + (l === lines[lines.length - 1] ? '»' : ''), W - 100, y);
+        y += size * 1.5;
+    }
+    g.fillStyle = '#c9922f';
+    g.fillRect(W - 100 - 60, H - 250, 60, 4);
+    g.fillStyle = '#17305c';
+    g.font = '700 34px system-ui, sans-serif';
+    g.fillText(title || '', W - 100, H - 190);
+    g.fillStyle = '#5b6478';
+    g.font = '400 26px system-ui, sans-serif';
+    g.fillText(author || '', W - 100, H - 146);
+    g.font = '400 20px system-ui, sans-serif';
+    g.fillText('elsayed1334.github.io/riwaq', W - 100, H - 96);
+    c.toBlob((blob) => cb(blob, c), 'image/png');
+}
+
+function quoteShare(blob, title) {
+    const file = new File([blob], 'riwaq-quote.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: title || 'رواق' }).catch(() => {});
+        return;
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'riwaq-quote.png';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 
 function viewPodcast() {
@@ -789,6 +911,7 @@ async function route() {
     else if (parts[0] === 'podcast') html = viewPodcast();
     else if (parts[0] === 'audio') html = viewAudioBooks();
     else if (parts[0] === 'index') html = viewIndex();
+    else if (parts[0] === 'author') html = viewAuthor(decodeURIComponent(parts.slice(1).join('/')));
     else if (parts[0] === 'about') html = viewAbout();
     else if (parts[0] === 'section') html = viewSection(parts[1] || '');
     else if (parts[0] === 'book') html = viewBook(parts[1] || '');
@@ -796,6 +919,7 @@ async function route() {
     app.innerHTML = html;
     wire(parts, null);
     if (parts[0] === 'podcast') podEps().then(() => { if (!pod.eps.length) return; renderPodcast(); });
+    if (parts[0] === 'author') loadAuthorBio(decodeURIComponent(parts.slice(1).join('/')));
 }
 
 function wire(parts, readerBook) {
@@ -946,6 +1070,36 @@ function wire(parts, readerBook) {
         const next = document.getElementById('next');
         if (prev) prev.addEventListener('click', () => go(-1));
         if (next) next.addEventListener('click', () => go(1));
+        const qf = document.getElementById('qshare');
+        if (qf) {
+            const onSel = () => {
+                const sel = window.getSelection();
+                const txt = sel ? String(sel).trim() : '';
+                const inReader = sel && sel.anchorNode && sel.anchorNode.parentElement && sel.anchorNode.parentElement.closest('.reader-text');
+                qf.hidden = !(txt.length > 15 && inReader);
+                qf.dataset.text = qf.hidden ? '' : txt;
+            };
+            if (!window.__qselBound) {
+                window.__qselBound = true;
+                document.addEventListener('selectionchange', () => {
+                    const btn = document.getElementById('qshare');
+                    if (!btn) return;
+                    const sel = window.getSelection();
+                    const txt = sel ? String(sel).trim() : '';
+                    const node = sel && sel.anchorNode;
+                    const el = node && (node.nodeType === 1 ? node : node.parentElement);
+                    const inReader = el && el.closest && el.closest('.reader-text');
+                    btn.hidden = !(txt.length > 15 && inReader);
+                    btn.dataset.text = btn.hidden ? '' : txt;
+                });
+            }
+            qf.addEventListener('click', () => {
+                const txt = qf.dataset.text || '';
+                if (!txt) return;
+                buildQuoteImage(txt, bTitle(readerBook), bAuthor(readerBook), (blob) => quoteShare(blob, bTitle(readerBook)));
+                qf.hidden = true;
+            });
+        }
         const tp = document.getElementById('ttsplay');
         if (tp) {
             const pageText = () => {
