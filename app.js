@@ -1341,7 +1341,7 @@ async function boot() {
 
 boot();
 
-const TEXTS_CDN = 'https://cdn.jsdelivr.net/gh/Elsayed1334/riwaq-texts@main/texts/';
+const TEXTS_CDN = 'https://cdn.jsdelivr.net/gh/Elsayed1334/riwaq-texts-pd@main/texts/';
 async function loadTextJson(id) {
     const name = encodeURIComponent(id) + '.json';
     try {
