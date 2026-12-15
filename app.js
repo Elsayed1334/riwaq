@@ -1342,12 +1342,15 @@ async function boot() {
 boot();
 
 const TEXTS_CDN = 'https://cdn.jsdelivr.net/gh/Elsayed1334/riwaq-texts-pd@main/texts/';
+const TEXTS_RAW = 'https://raw.githubusercontent.com/Elsayed1334/riwaq-texts-pd/main/texts/';
 async function loadTextJson(id) {
     const name = encodeURIComponent(id) + '.json';
-    try {
-        const r = await fetch(TEXTS_CDN + name);
-        if (r.ok) return await r.json();
-    } catch (e) {}
+    for (const base of [TEXTS_CDN, TEXTS_RAW]) {
+        try {
+            const r = await fetch(base + name, {cache: 'force-cache'});
+            if (r.ok) return await r.json();
+        } catch (e) {}
+    }
     const r2 = await fetch('data/texts/' + name);
     return await r2.json();
 }
