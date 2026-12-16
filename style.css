@@ -344,3 +344,10 @@ body.night .authcard{background:#161c27;border-color:#26303f}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px 12px;margin-top:8px}
 .grid .bcard{width:auto}
 .grid .bcard .cover{width:100%;height:auto;aspect-ratio:132/186}
+
+/* ===== عزل النصوص غير التجارية (OpenITI CC BY-NC-SA) عن الإعلانات ===== */
+.nc-flag{display:inline-block;margin:8px 0 0;padding:4px 10px;border-radius:999px;
+  background:#fdecec;color:#8a1c1c;font-size:12.5px;font-weight:700;border:1px solid #f3c9c9}
+.nc-flag-bar{margin:0;font-size:11.5px;padding:3px 8px;background:#fdecec;color:#8a1c1c}
+[data-nc="1"] .adsx,[data-nc="1"] [data-adsx-slot],[data-nc="1"] .adsbygoogle{display:none!important}
+html[data-ads="off"] .adsx,html[data-ads="off"] [data-adsx-slot],html[data-ads="off"] .adsbygoogle{display:none!important}

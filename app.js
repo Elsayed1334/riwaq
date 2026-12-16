@@ -195,15 +195,16 @@ function viewBook(id) {
     const file = state.dl[b.id];
     const en = i18(b);
     const provider = t(b.provider, en.provider_en || b.provider);
-    const license = t(b.license, en.license_en || b.license);
+    const license = t(b.licenseLabel || b.license, en.license_en || b.licenseLabel || b.license);
     const desc = t(en.desc_ar, en.desc_en);
     return `<nav class="crumbs"><a href="#/">${t('رواق', 'Riwaq')}</a><span>/</span><a href="#/section/${b.section}">${esc(secName(b.section))}</a></nav>
-    <div class="book-top">
+    <div class="book-top" data-nc="${isNCBook(b) ? 1 : 0}">
         ${cover(b, true)}
         <div class="book-head">
             <h1 class="h1">${esc(bTitle(b))}</h1>
             <p class="book-author">${esc(bAuthor(b))}</p>
             <p class="book-topic">${esc(bTopic(b))}</p>
+            ${isNCBook(b) ? `<p class="nc-flag">${t('للقراءة فقط — غير تجاري', 'Read-only — non-commercial')}</p>` : ''}
             ${text ? `<a class="btn" href="#/read/${encodeURIComponent(b.id)}">${t('ابدأ القراءة', 'Start reading')}</a>` : ''}
         </div>
     </div>
@@ -279,10 +280,11 @@ function viewReader(b) {
     const pct = total ? Math.round(((i + 1) / total) * 100) : 0;
     const rtheme = store.get('riwaq.readerTheme', 'day');
     const font = store.get('riwaq.font', 19);
-    return `<div class="reader is-${rtheme}" id="reader">
+    return `<div class="reader is-${rtheme}" id="reader" data-nc="${isNCBook(b) ? 1 : 0}">
         <div class="reader-bar">
             <a class="reader-back" href="#/book/${encodeURIComponent(b.id)}">${t('رجوع', 'Back')}</a>
             <span class="reader-title">${esc(bTitle(b))}</span>
+            ${isNCBook(b) ? `<span class="nc-flag nc-flag-bar">${t('غير تجاري', 'Non-commercial')}</span>` : ''}
         </div>
         <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div>
         <div class="reader-tools">
@@ -958,8 +960,36 @@ function parse() {
     return h.split('/').filter(Boolean).map(decodeURIComponent);
 }
 
+/* ===== OpenITI NC (غير تجاري) — عزل صارم عن أي إعلان =====
+   كل كتاب ترخيصه CC BY-NC-SA بيتعلّم بحقل nc=true وlicense="openiti-nc".
+   enforceAdPolicy(true) بيطفي الإعلانات على مستوى الصفحة كلها وبيشيل أي وحدة
+   إعلانية موجودة أو بتتحقن بعد كده (MutationObserver)، وده اللي بيمنع
+   ظهور إعلان على صفحة نص غير تجاري. */
+const NC_IDS = new Set();
+const isNCBook = (b) => !!(b && (b.nc === true || b.license === 'openiti-nc' || NC_IDS.has(b.id)));
+let ncObserver = null;
+function stripAdUnits() {
+    document.querySelectorAll('.adsx,[data-adsx-slot],.adsbygoogle').forEach((n) => {
+        const box = n.closest ? (n.closest('.adsx') || n) : n;
+        if (box && box.remove) box.remove();
+    });
+}
+function enforceAdPolicy(nc) {
+    const root = document.documentElement;
+    root.setAttribute('data-ads', nc ? 'off' : 'on');
+    if (nc) stripAdUnits();
+    if (nc && !ncObserver && document.body) {
+        ncObserver = new MutationObserver(() => {
+            if (document.documentElement.getAttribute('data-ads') === 'off') stripAdUnits();
+        });
+        ncObserver.observe(document.body, { childList: true, subtree: true });
+    }
+}
+
 async function route() {
     const parts = parse();
+    const curBook = (parts[0] === 'book' || parts[0] === 'read') ? state.byId[parts[1] || ''] : null;
+    enforceAdPolicy(isNCBook(curBook));
     const app = document.getElementById('app');
     if (parts[0] === 'read') {
         const b = state.byId[parts[1] || ''];
@@ -1328,6 +1358,10 @@ async function boot() {
     try {
         state.index = await fetch('data/index.json').then((r) => r.json());
     } catch (e) { state.index = []; }
+    try {
+        const ncl = await fetch('data/nc-ids.json').then((r) => r.json());
+        (ncl.ids || []).forEach((id) => NC_IDS.add(id));
+    } catch (e) {}
     try {
         state.epub = await fetch('data/epub_index.json').then((r) => r.json());
     } catch (e) { state.epub = {}; }
