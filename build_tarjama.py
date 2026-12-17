@@ -75,8 +75,7 @@ def read_book(path):
     if cur['paras']:
         chapters.append(cur)
     fm['chapters'] = chapters
-    fm['words_ar'] = sum(len(p.split()) for c in chapters for p in c['paras']
-                         if p.strip() != '***')
+    fm['words_ar'] = sum(len(p.split()) for c in chapters for p in c['paras'])
     return fm
 
 
@@ -185,10 +184,6 @@ h1.bt{font-size:27px;line-height:1.35;color:var(--navy);margin:6px 0 6px}
 """
 
 
-ORNAMENT = ('<p style="text-align:center;letter-spacing:.55em;color:#c9922f;'
-            'margin:4px 0 20px">✦ ✦ ✦</p>')
-
-
 def book_page(b):
     slug = b['slug']
     canon = f"{SITE}/tarjama/{slug}.html"
@@ -223,8 +218,7 @@ def book_page(b):
     for i, c in enumerate(chapters):
         anchor = f'ch{i+1}' if multi else 'full'
         h = f'<h3>{esc(c["title"])}</h3>' if c['title'] else ''
-        paras = ''.join(ORNAMENT if p.strip() == '***' else f'<p>{esc(p)}</p>'
-                        for p in c['paras'])
+        paras = ''.join(f'<p>{esc(p)}</p>' for p in c['paras'])
         body_html.append(f'<section class="chapter" id="{anchor}">{h}{paras}</section>')
     meta_bits = []
     if b.get('first_published'):
@@ -232,7 +226,7 @@ def book_page(b):
     if b.get('title_en'):
         meta_bits.append(f'الأصل: {esc(b["title_en"])}')
     if b.get('words_src'):
-        meta_bits.append(f'{int(b["words_src"]):,} كلمة {b.get("src_lang","إنجليزية")} ← {b["words_ar"]:,} كلمة عربية')
+        meta_bits.append(f'{int(b["words_src"]):,} كلمة إنجليزية ← {b["words_ar"]:,} كلمة عربية')
     out = HEAD.format(title=esc(title), desc=esc(desc), canon=canon,
                       ogimg=SITE + '/logo.jpg', extra=extra)
     out += f'''<main class="wrap">
@@ -246,7 +240,7 @@ def book_page(b):
   <nav class="toc"><h2>فهرس الفصول</h2>{toc}</nav>
   <section class="text"><h2>النص الكامل</h2>{"".join(body_html)}</section>
   <div class="src">
-    <p>النص الأصلي: <a href="{esc(b.get("source_url",""))}" rel="noopener">{esc(b.get("source_label", b.get("source_url","")))}</a> — النص {b.get("src_lang_adj","الإنجليزي")} في الملك العام (المؤلف متوفى {esc(b.get("author_death",""))}).</p>
+    <p>النص الأصلي: <a href="{esc(b.get("source_url",""))}" rel="noopener">{esc(b.get("source_label", b.get("source_url","")))}</a> — النص الإنجليزي في الملك العام (المؤلف متوفى {esc(b.get("author_death",""))}).</p>
     <p>الترجمة العربية: {esc(b.get("translator","السيد إبراهيم"))}. النص المترجم منشور هنا للقراءة المجانية.</p>
     <p style="margin-top:8px"><a href="/tarjama/">← ركن المترجم</a> · <a href="/tarjama/author/{esc(b["author_slug"])}.html">كل ما تُرجم لـ{esc(b["author_ar"])}</a></p>
   </div>
