@@ -351,3 +351,7 @@ body.night .authcard{background:#161c27;border-color:#26303f}
 .nc-flag-bar{margin:0;font-size:11.5px;padding:3px 8px;background:#fdecec;color:#8a1c1c}
 [data-nc="1"] .adsx,[data-nc="1"] [data-adsx-slot],[data-nc="1"] .adsbygoogle{display:none!important}
 html[data-ads="off"] .adsx,html[data-ads="off"] [data-adsx-slot],html[data-ads="off"] .adsbygoogle{display:none!important}
+
+/* machine-extracted (OCR) text warning — only on books whose scan text is noisy */
+.ocr-flag{margin:6px 0 0;padding:6px 10px;border-radius:8px;background:#fff4d6;border:1px solid #e6c76a;color:#6b4e00;font-size:.9em;display:inline-block}
+.badge-ocr{background:#fff4d6;color:#6b4e00;border:1px solid #e6c76a}

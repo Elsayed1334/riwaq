@@ -205,6 +205,7 @@ function viewBook(id) {
             <p class="book-author">${esc(bAuthor(b))}</p>
             <p class="book-topic">${esc(bTopic(b))}</p>
             ${isNCBook(b) ? `<p class="nc-flag">${t('للقراءة فقط — غير تجاري', 'Read-only — non-commercial')}</p>` : ''}
+            ${b.ocr ? `<p class="ocr-flag">${t('نص مستخرج آليًا من نسخة مصورة، قد يحتوي أخطاء', 'Machine-extracted text from a scanned copy; it may contain errors')}</p>` : ''}
             ${text ? `<a class="btn" href="#/read/${encodeURIComponent(b.id)}">${t('ابدأ القراءة', 'Start reading')}</a>` : ''}
         </div>
     </div>
@@ -818,7 +819,7 @@ function bookCard(b) {
         <span class="bcard-title">${esc(bTitle(b))}</span>
         <span class="bcard-author">${esc(bAuthor(b))}</span>
         <span class="bcard-line">${esc(secName(b.section))} · ${nf(b.words)} ${t('كلمة', 'words')}</span>
-        <span class="bcard-badges">${hasText(b) ? `<em class="badge badge-full">${t('نص كامل', 'Full text')}</em>` : ''}${a ? `<em class="badge badge-audio">🎧</em>` : ''}</span>
+        <span class="bcard-badges">${hasText(b) ? `<em class="badge badge-full">${t('نص كامل', 'Full text')}</em>` : ''}${b.ocr ? `<em class="badge badge-ocr">${t('نص آلي', 'OCR')}</em>` : ''}${a ? `<em class="badge badge-audio">🎧</em>` : ''}</span>
     </a>`;
 }
 
