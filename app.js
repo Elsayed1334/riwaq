@@ -11,7 +11,7 @@ const audioIdx = {};
 /* مسار الصوت: يقرأ أولًا حقل audio في بيانات الكتاب (data/books.json) ثم data/audio_index.json */
 function bookAudio(b){ if(!b) return null; if(b.audio && b.audio.src) return b.audio; return audioIdx[b.id] || null; }
 function audioClips(b){ const a = bookAudio(b); if(!a) return []; if(a.clips && a.clips.length) return a.clips; return [{t: a.label_ar || '', src: a.src, secs: a.secs || 0}]; }
-const state = { books: [], byId: {}, dl: {}, i18n: {}, q: '', topic: '', limit: 24, text: null, page: 0, lang: 'ar', index: [], iq: '', ie: '', ifull: false, ilimit: 60, ipage: 0, epub: {}, authors: {} };
+const state = { books: [], byId: {}, dl: {}, i18n: {}, q: '', topic: '', limit: 24, text: null, page: 0, part: 0, partList: null, lang: 'ar', index: [], iq: '', ie: '', ifull: false, ilimit: 60, ipage: 0, epub: {}, authors: {} };
 
 const store = {
     get(k, f) { try { const v = localStorage.getItem(k); return v === null ? f : JSON.parse(v); } catch (e) { return f; } },
@@ -292,6 +292,7 @@ function viewReader(b) {
             <span class="reader-title">${esc(bTitle(b))}</span>
             ${isNCBook(b) ? `<span class="nc-flag nc-flag-bar">${t('غير تجاري', 'Non-commercial')}</span>` : ''}
         </div>
+        ${state.partList ? `<div class="reader-parts"><label>${t('الجزء', 'Volume')}: <select id="partsel">${state.partList.map((p, i) => `<option value="${i}"${i === state.part ? ' selected' : ''}>${esc(p.t)}</option>`).join('')}</select></label><span class="part-count">${nf(state.part + 1)} / ${nf(state.partList.length)}</span></div>` : ''}
         <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div>
         <div class="reader-tools">
             <div class="tool-group" aria-label="${t('حجم الخط', 'Text size')}">
@@ -1011,12 +1012,15 @@ async function route() {
         if (!b) { app.innerHTML = `<div class="block"><h1 class="h1">${t('الكتاب غير موجود', 'Book not found')}</h1><a class="btn" href="#/">${t('العودة للرئيسية', 'Back home')}</a></div>`; return; }
         state.text = null;
         state.page = parts[2] ? Number(parts[2]) : 0;
+        state.partList = (b.parts && b.parts.length) ? b.parts : null;
+        const posmap = store.get('riwaq.part', {});
+        state.part = state.partList ? Math.min(Math.max(Number(posmap[b.id] || 0), 0), state.partList.length - 1) : 0;
         app.innerHTML = viewReader(b);
         wire(parts, b);
         try {
-            const key = 'riwaq.text.' + b.id;
+            const key = 'riwaq.text.' + b.id + (state.partList ? '.' + state.part : '');
             const cached = sessionStorage.getItem(key);
-            const data = cached ? JSON.parse(cached) : await loadTextJson(b.id);
+            const data = cached ? JSON.parse(cached) : (state.partList ? await loadPartJson(state.partList[state.part].f) : await loadTextJson(b.id));
             if (!cached) { try { sessionStorage.setItem(key, JSON.stringify(data)); } catch (e) {} }
             state.text = data;
             if (!parts[2]) {
@@ -1147,6 +1151,12 @@ function wire(parts, readerBook) {
         const b = state.byId[parts[1] || ''];
         const toc = document.getElementById('toc');
         if (b && toc && hasText(b)) {
+            if (b.parts && b.parts.length) {
+                toc.innerHTML = b.parts.map((p, i) => `<li><a href="#/read/${encodeURIComponent(b.id)}/0" data-part="${i}">${esc(p.t)}</a></li>`).join('');
+                toc.querySelectorAll('a[data-part]').forEach((a) => a.addEventListener('click', () => {
+                    const pm = store.get('riwaq.part', {}); pm[b.id] = Number(a.dataset.part); store.set('riwaq.part', pm);
+                }));
+            } else
             loadTextJson(b.id)
                 .then((d) => d)
                 .then((d) => { toc.innerHTML = d.chapters.map((c, i) => `<li><a href="#/read/${encodeURIComponent(b.id)}/${i}">${esc(c.t)}</a></li>`).join(''); })
@@ -1180,6 +1190,20 @@ function wire(parts, readerBook) {
         });
     }
     if (parts[0] === 'read' && readerBook) {
+        const psel = document.getElementById('partsel');
+        if (psel && state.partList) psel.addEventListener('change', () => {
+            const idx = Number(psel.value) || 0;
+            const pm = store.get('riwaq.part', {}); pm[readerBook.id] = idx; store.set('riwaq.part', pm);
+            state.part = idx; state.page = 0; state.text = null;
+            document.getElementById('app').innerHTML = viewReader(readerBook);
+            wire(parts, readerBook);
+            window.scrollTo(0, 0);
+            loadPartJson(state.partList[idx].f).then((d) => {
+                state.text = d;
+                document.getElementById('app').innerHTML = viewReader(readerBook);
+                wire(parts, readerBook);
+            }).catch(() => {});
+        });
         const save = (idx) => { const pos = store.get('riwaq.pos', {}); pos[readerBook.id] = idx; store.set('riwaq.pos', pos); };
         const go = (delta) => {
             const pages = paginate(state.text.chapters);
@@ -1394,6 +1418,18 @@ boot();
 
 const TEXTS_CDN = 'https://cdn.jsdelivr.net/gh/Elsayed1334/riwaq-texts-pd@main/texts/';
 const TEXTS_RAW = 'https://raw.githubusercontent.com/Elsayed1334/riwaq-texts-pd/main/texts/';
+const PARTS_CDN = 'https://cdn.jsdelivr.net/gh/Elsayed1334/riwaq-texts-2@main/texts/';
+const PARTS_RAW = 'https://raw.githubusercontent.com/Elsayed1334/riwaq-texts-2/main/texts/';
+async function loadPartJson(file) {
+    const name = encodeURIComponent(file) + '.json';
+    for (const base of [PARTS_CDN, PARTS_RAW]) {
+        try {
+            const r = await fetch(base + name, {cache: 'force-cache'});
+            if (r.ok) return await r.json();
+        } catch (e) {}
+    }
+    throw new Error('part fetch failed');
+}
 async function loadTextJson(id) {
     const name = encodeURIComponent(id) + '.json';
     for (const base of [TEXTS_CDN, TEXTS_RAW]) {

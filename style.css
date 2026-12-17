@@ -358,3 +358,7 @@ html[data-ads="off"] .adsx,html[data-ads="off"] [data-adsx-slot],html[data-ads="
 
 .inc-flag{margin:6px 0 0;padding:6px 10px;border-radius:8px;background:#ffe9e3;border:1px solid #e6a08a;color:#7a2e14;font-size:.9em;display:inline-block}
 .badge-inc{background:#ffe9e3;color:#7a2e14;border:1px solid #e6a08a}
+
+.reader-parts{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0;padding:8px 10px;border-radius:8px;background:rgba(0,0,0,.04);font-size:.95em}
+.reader-parts select{padding:6px 8px;border-radius:6px;border:1px solid #ccc;font:inherit;max-width:70vw}
+.reader-parts .part-count{opacity:.7;font-variant-numeric:tabular-nums}
