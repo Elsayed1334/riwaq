@@ -1028,7 +1028,7 @@ async function route() {
         try {
             const key = 'riwaq.text.' + b.id + (state.partList ? '.' + state.part : '');
             const cached = sessionStorage.getItem(key);
-            const data = cached ? JSON.parse(cached) : (state.partList ? await loadPartJson(state.partList[state.part].f) : await loadTextJson(b.id));
+            const data = cached ? JSON.parse(cached) : (state.partList ? await loadPartJson(state.partList[state.part].f) : await loadTextJson(b.id, b.repo === 't2'));
             if (!cached) { try { sessionStorage.setItem(key, JSON.stringify(data)); } catch (e) {} }
             state.text = data;
             if (!parts[2]) {
@@ -1426,6 +1426,8 @@ boot();
 
 const TEXTS_CDN = 'https://cdn.jsdelivr.net/gh/Elsayed1334/riwaq-texts-pd@main/texts/';
 const TEXTS_RAW = 'https://raw.githubusercontent.com/Elsayed1334/riwaq-texts-pd/main/texts/';
+const TEXTS2_CDN = 'https://cdn.jsdelivr.net/gh/Elsayed1334/riwaq-texts-2@main/texts/';
+const TEXTS2_RAW = 'https://raw.githubusercontent.com/Elsayed1334/riwaq-texts-2/main/texts/';
 const PARTS_CDN = 'https://cdn.jsdelivr.net/gh/Elsayed1334/riwaq-texts-2@main/texts/';
 const PARTS_RAW = 'https://raw.githubusercontent.com/Elsayed1334/riwaq-texts-2/main/texts/';
 async function loadPartJson(file) {
@@ -1438,9 +1440,10 @@ async function loadPartJson(file) {
     }
     throw new Error('part fetch failed');
 }
-async function loadTextJson(id) {
+async function loadTextJson(id, t2) {
     const name = encodeURIComponent(id) + '.json';
-    for (const base of [TEXTS_CDN, TEXTS_RAW]) {
+    const bases = t2 ? [TEXTS2_CDN, TEXTS2_RAW, TEXTS_CDN, TEXTS_RAW] : [TEXTS_CDN, TEXTS_RAW, TEXTS2_CDN, TEXTS2_RAW];
+    for (const base of bases) {
         try {
             const r = await fetch(base + name, {cache: 'force-cache'});
             if (r.ok) return await r.json();
