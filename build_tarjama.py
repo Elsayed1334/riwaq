@@ -226,7 +226,7 @@ def book_page(b):
     if b.get('title_en'):
         meta_bits.append(f'الأصل: {esc(b["title_en"])}')
     if b.get('words_src'):
-        meta_bits.append(f'{int(b["words_src"]):,} كلمة إنجليزية ← {b["words_ar"]:,} كلمة عربية')
+        meta_bits.append(f'{int(b["words_src"]):,} كلمة {b.get("src_lang","إنجليزية")} ← {b["words_ar"]:,} كلمة عربية')
     out = HEAD.format(title=esc(title), desc=esc(desc), canon=canon,
                       ogimg=SITE + '/logo.jpg', extra=extra)
     out += f'''<main class="wrap">
@@ -240,9 +240,9 @@ def book_page(b):
   <nav class="toc"><h2>فهرس الفصول</h2>{toc}</nav>
   <section class="text"><h2>النص الكامل</h2>{"".join(body_html)}</section>
   <div class="src">
-    <p>النص الأصلي: <a href="{esc(b.get("source_url",""))}" rel="noopener">{esc(b.get("source_label", b.get("source_url","")))}</a> — النص الإنجليزي في الملك العام (المؤلف متوفى {esc(b.get("author_death",""))}).</p>
+    <p>النص الأصلي: <a href="{esc(b.get("source_url",""))}" rel="noopener">{esc(b.get("source_label", b.get("source_url","")))}</a> — النص {b.get("src_lang_adj","الإنجليزي")} في الملك العام (المؤلف متوفى {esc(b.get("author_death",""))}).</p>
     <p>الترجمة العربية: {esc(b.get("translator","السيد إبراهيم"))}. النص المترجم منشور هنا للقراءة المجانية.</p>
-    <p style="margin-top:8px"><a href="/tarjama/">← ركن المترجم</a> · <a href="/tarjama/author/{esc(b["author_slug"])}.html">كل ما تُرجم لـ{esc(b["author_ar"])}</a></p>
+    <p style="margin-top:8px"><a href="/tarjama/">← ركن المترجم</a> · <a href="/tarjama/author/{esc(b["author_slug"])}.html">كل ما تُرجم من أعمال {esc(b["author_ar"])}</a></p>
   </div>
 </main>
 '''
