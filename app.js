@@ -209,6 +209,7 @@ function viewBook(id) {
         </div>
     </div>
     ${desc ? `<p class="desc">${esc(desc)}</p>` : ''}
+    <h2 class="block-title" id="src-lic">${t('المصدر والترخيص', 'Source and licence')}</h2>
     <dl class="facts">
         <div><dt>${t('المؤلف', 'Author')}</dt><dd>${esc(bAuthor(b))}</dd></div>
         <div><dt>${t('سنة وفاة المؤلف', 'Author died')}</dt><dd>${b.died ? nf(b.died) : t('غير مسجلة في المصدر', 'Not recorded in the source')}</dd></div>
@@ -216,6 +217,9 @@ function viewBook(id) {
         ${b.lang ? `<div><dt>${t('اللغة الأصلية', 'Original language')}</dt><dd>${esc(t(b.lang, en.lang_en || b.lang))}</dd></div>` : ''}
         ${b.issued ? `<div><dt>${t('تاريخ إصدار نسخة المصدر', 'Source release date')}</dt><dd>${esc(b.issued)}</dd></div>` : ''}
         ${text ? `<div><dt>${t('حجم النص', 'Text size')}</dt><dd>${nf(b.words || 0)} ${t('كلمة في', 'words in')} ${nf(b.chapters || 0)} ${t('فصل', 'chapters')}</dd></div>` : ''}
+        ${b.translator ? `<div><dt>${t('المترجم', 'Translator')}</dt><dd>${esc(b.translator)}</dd></div>` : ''}
+        ${b.translatorDied ? `<div><dt>${t('سنة وفاة المترجم', 'Translator died')}</dt><dd>${nf(b.translatorDied)}</dd></div>` : ''}
+        ${b.origTitle ? `<div><dt>${t('العنوان الأصلي', 'Original title')}</dt><dd>${esc(b.origTitle)}</dd></div>` : ''}
         <div><dt>${t('المصدر', 'Source')}</dt><dd>${esc(provider)}</dd></div>
         <div><dt>${t('الترخيص', 'Licence')}</dt><dd>${esc(license)}</dd></div>
     </dl>
