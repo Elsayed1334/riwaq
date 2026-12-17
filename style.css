@@ -355,3 +355,6 @@ html[data-ads="off"] .adsx,html[data-ads="off"] [data-adsx-slot],html[data-ads="
 /* machine-extracted (OCR) text warning — only on books whose scan text is noisy */
 .ocr-flag{margin:6px 0 0;padding:6px 10px;border-radius:8px;background:#fff4d6;border:1px solid #e6c76a;color:#6b4e00;font-size:.9em;display:inline-block}
 .badge-ocr{background:#fff4d6;color:#6b4e00;border:1px solid #e6c76a}
+
+.inc-flag{margin:6px 0 0;padding:6px 10px;border-radius:8px;background:#ffe9e3;border:1px solid #e6a08a;color:#7a2e14;font-size:.9em;display:inline-block}
+.badge-inc{background:#ffe9e3;color:#7a2e14;border:1px solid #e6a08a}

@@ -206,6 +206,7 @@ function viewBook(id) {
             <p class="book-topic">${esc(bTopic(b))}</p>
             ${isNCBook(b) ? `<p class="nc-flag">${t('للقراءة فقط — غير تجاري', 'Read-only — non-commercial')}</p>` : ''}
             ${b.ocr ? `<p class="ocr-flag">${t('نص مستخرج آليًا من نسخة مصورة، قد يحتوي أخطاء', 'Machine-extracted text from a scanned copy; it may contain errors')}</p>` : ''}
+            ${b.incomplete ? `<p class="inc-flag">${t('نص غير مكتمل — النسخة المنشورة مقطوعة وجارٍ استكمالها من المصدر', 'Incomplete text: this copy is cut short and is being completed from the source')}</p>` : ''}
             ${text ? `<a class="btn" href="#/read/${encodeURIComponent(b.id)}">${t('ابدأ القراءة', 'Start reading')}</a>` : ''}
         </div>
     </div>
@@ -819,7 +820,7 @@ function bookCard(b) {
         <span class="bcard-title">${esc(bTitle(b))}</span>
         <span class="bcard-author">${esc(bAuthor(b))}</span>
         <span class="bcard-line">${esc(secName(b.section))} · ${nf(b.words)} ${t('كلمة', 'words')}</span>
-        <span class="bcard-badges">${hasText(b) ? `<em class="badge badge-full">${t('نص كامل', 'Full text')}</em>` : ''}${b.ocr ? `<em class="badge badge-ocr">${t('نص آلي', 'OCR')}</em>` : ''}${a ? `<em class="badge badge-audio">🎧</em>` : ''}</span>
+        <span class="bcard-badges">${hasText(b) ? `<em class="badge badge-full">${t('نص كامل', 'Full text')}</em>` : ''}${b.ocr ? `<em class="badge badge-ocr">${t('نص آلي', 'OCR')}</em>` : ''}${b.incomplete ? `<em class="badge badge-inc">${t('غير مكتمل', 'Incomplete')}</em>` : ''}${a ? `<em class="badge badge-audio">🎧</em>` : ''}</span>
     </a>`;
 }
 
