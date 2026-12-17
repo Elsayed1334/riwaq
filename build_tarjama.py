@@ -75,7 +75,8 @@ def read_book(path):
     if cur['paras']:
         chapters.append(cur)
     fm['chapters'] = chapters
-    fm['words_ar'] = sum(len(p.split()) for c in chapters for p in c['paras'])
+    fm['words_ar'] = sum(len(p.split()) for c in chapters for p in c['paras']
+                         if p.strip() != '***')
     return fm
 
 
@@ -184,6 +185,10 @@ h1.bt{font-size:27px;line-height:1.35;color:var(--navy);margin:6px 0 6px}
 """
 
 
+ORNAMENT = ('<p style="text-align:center;letter-spacing:.55em;color:#c9922f;'
+            'margin:4px 0 20px">✦ ✦ ✦</p>')
+
+
 def book_page(b):
     slug = b['slug']
     canon = f"{SITE}/tarjama/{slug}.html"
@@ -218,7 +223,8 @@ def book_page(b):
     for i, c in enumerate(chapters):
         anchor = f'ch{i+1}' if multi else 'full'
         h = f'<h3>{esc(c["title"])}</h3>' if c['title'] else ''
-        paras = ''.join(f'<p>{esc(p)}</p>' for p in c['paras'])
+        paras = ''.join(ORNAMENT if p.strip() == '***' else f'<p>{esc(p)}</p>'
+                        for p in c['paras'])
         body_html.append(f'<section class="chapter" id="{anchor}">{h}{paras}</section>')
     meta_bits = []
     if b.get('first_published'):
