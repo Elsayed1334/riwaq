@@ -487,6 +487,10 @@ function viewAll() {
         'كل كتاب في رواق بنصه الكامل جوه الموقع: ' + nf(all.length) + ' كتاب، ' + nf(words()) + ' كلمة. مفيش عنوان بدون نص.',
         'Every book in Riwaq is here in full: ' + nf(all.length) + ' books, ' + nf(words()) + ' words. No title without a text.',
     )}</p>
+    <p class="audio-count">${t(
+        nf(audioBooks().length) + ' كتاب بصوت من إجمالي ' + nf(all.length) + ' كتاب.',
+        nf(audioBooks().length) + ' books have audio out of ' + nf(all.length) + '.',
+    )}</p>
     <div class="chips" id="subjchips"><button type="button" class="chip ${cat.subj ? '' : 'is-on'}" data-subj="">${t('الكل', 'All')} · ${nf(all.length)}</button>${secs
         .map((x) => `<button type="button" class="chip ${cat.subj === x.id ? 'is-on' : ''}" data-subj="${x.id}">${esc(t(x.arShort, x.enShort))} · ${nf(inSection(x.id).filter(hasText).length)}</button>`)
         .join('')}</div>
