@@ -1362,8 +1362,10 @@ async function boot() {
         fetch('data/dl_index.json').then((r) => r.json()),
         fetch('data/i18n.json').then((r) => r.json()),
     ]);
-    state.books = books;
-    state.byId = Object.fromEntries(books.map((b) => [b.id, b]));
+    /* الكتب الموسومة hidden مخفية من العرض (نسخ مكرّرة/أقل جودة) لكنها باقية في البيانات والريبو */
+    const visible = books.filter((b) => !b.hidden);
+    state.books = visible;
+    state.byId = Object.fromEntries(visible.map((b) => [b.id, b]));
     state.dl = dl;
     try {
         const idx = await fetch('data/audio_index.json').then((r) => r.json());
