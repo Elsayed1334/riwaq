@@ -205,7 +205,7 @@ function viewBook(id) {
             <p class="book-author">${esc(bAuthor(b))}</p>
             <p class="book-topic">${esc(bTopic(b))}</p>
             ${isNCBook(b) ? `<p class="nc-flag">${t('للقراءة فقط — غير تجاري', 'Read-only — non-commercial')}</p>` : ''}
-            ${b.ocr ? `<p class="ocr-flag">${t('نص مستخرج آليًا من نسخة مصورة، قد يحتوي أخطاء', 'Machine-extracted text from a scanned copy; it may contain errors')}</p>` : ''}
+            ${b.ocr ? `<p class="ocr-flag">${t('نص مستخرج آليًا من نسخة مصورة — فيه أخطاء محتملة، ومش نص محقَّق مقابل المطبوع', 'Machine-extracted text from a scanned copy — it may contain errors and is not a verified text checked against the printed edition')}</p>` : ''}
             ${b.incomplete ? `<p class="inc-flag">${t('نص غير مكتمل — النسخة المنشورة مقطوعة وجارٍ استكمالها من المصدر', 'Incomplete text: this copy is cut short and is being completed from the source')}</p>` : ''}
             ${(() => { const a = bookAudio(b); if (!a) return ''; const cl = audioClips(b); return `<p class="audio-parts">${t('الصوت: ' + nf(cl.length) + ' جزء' + (a.partial ? ' من الكتاب — الباقي قيد الإضافة' : ''), 'Audio: ' + nf(cl.length) + ' part(s)' + (a.partial ? ' of the book — more being added' : ''))}</p>`; })()}
             ${text ? `<a class="btn" href="#/read/${encodeURIComponent(b.id)}">${t('ابدأ القراءة', 'Start reading')}</a>` : ''}
