@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://elsayed1334.github.io/riwaq/sitemap.xml
+Sitemap: https://riwaq.itqan-ifrs.com/sitemap.xml
