@@ -974,7 +974,7 @@ const NC_IDS = new Set();
    أي ترخيص غير معروف أو مش متطابق (ومش مسجّل nc) بيتعامل كأنه غير تجاري. */
 const SAFE_LICENSE = /(?:ال)?ملكية\s*(?:ال)?عامة|(?:ال)?ملك\s*(?:ال)?عام|public\s*domain|CC0|CC[ -]?BY(?!-NC)|(?:ال)?ترخيص\s*(?:ال)?حر|رخصة\s*حرة/i;
 const isNCBook = (b) => {
-    if (!b) return true;
+    if (!b) return false;   /* مفيش كتاب = صفحة عادية، الإعلانات شغالة */
     if (b.nc === true || b.license === 'openiti-nc' || NC_IDS.has(b.id)) return true;
     const lic = String(b.licenseLabel || b.license || '').trim();
     if (!lic) return true;
@@ -1002,7 +1002,7 @@ function enforceAdPolicy(nc) {
 async function route() {
     const parts = parse();
     const curBook = (parts[0] === 'book' || parts[0] === 'read') ? state.byId[parts[1] || ''] : null;
-    enforceAdPolicy(isNCBook(curBook));
+    enforceAdPolicy(curBook ? isNCBook(curBook) : false);
     const app = document.getElementById('app');
     if (parts[0] === 'read') {
         const b = state.byId[parts[1] || ''];
