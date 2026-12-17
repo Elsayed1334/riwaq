@@ -1,0 +1,319 @@
+#!/usr/bin/env python3
+"""Build the static Arabic-translation section (/tarjama/) of Riwaq.
+
+Source of truth: /downloads/riwaq-translations/books/*.md
+Each file starts with a simple `key: value` front-matter block between `---`
+fences, then the Arabic body. A body line starting with `## ` starts a chapter.
+
+Outputs (all static HTML, crawlable without JavaScript):
+  tarjama/index.html                      - translator section index
+  tarjama/<slug>.html                     - one page per translated book
+  tarjama/author/<author_slug>.html       - one page per original author
+  data/translations.json                  - machine index for the SPA
+  sitemap.xml                             - tarjama URLs refreshed in place
+"""
+import html
+import json
+import pathlib
+import re
+import sys
+from datetime import date
+
+ROOT = pathlib.Path(__file__).resolve().parent
+SRC = pathlib.Path('/downloads/riwaq-translations/books')
+OUT = ROOT / 'tarjama'
+AUTH = OUT / 'author'
+SITE = 'https://riwaq.itqan-ifrs.com'
+TODAY = date.today().isoformat()
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+def read_book(path):
+    raw = path.read_text(encoding='utf-8')
+    parts = re.split(r'(?m)^---$', raw, maxsplit=2)
+    if len(parts) < 3:
+        raise SystemExit(f'bad front matter: {path}')
+    fm = {}
+    for line in parts[1].strip().splitlines():
+        if not line.strip() or line.lstrip().startswith('#'):
+            continue
+        k, _, v = line.partition(':')
+        fm[k.strip()] = v.strip()
+    body = parts[2].strip()
+    chapters, cur = [], {'title': None, 'paras': []}
+    for block in [b.strip() for b in body.split('\n\n') if b.strip()]:
+        if block.startswith('## '):
+            if cur['paras']:
+                chapters.append(cur)
+            cur = {'title': block[3:].strip(), 'paras': []}
+        else:
+            cur['paras'].append(block)
+    if cur['paras']:
+        chapters.append(cur)
+    fm['chapters'] = chapters
+    fm['words_ar'] = sum(len(p.split()) for c in chapters for p in c['paras'])
+    return fm
+
+
+HEAD = """<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content="{desc}" />
+<meta name="theme-color" content="#17305c" />
+<link rel="icon" href="/logo.jpg" />
+<link rel="canonical" href="{canon}" />
+<meta property="og:type" content="book" />
+<meta property="og:title" content="{title}" />
+<meta property="og:description" content="{desc}" />
+<meta property="og:url" content="{canon}" />
+<meta property="og:image" content="{ogimg}" />
+<meta property="og:site_name" content="رواق" />
+<meta name="twitter:card" content="summary_large_image" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1QWMDDZC1F"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-1QWMDDZC1F');</script>
+<link rel="stylesheet" href="/tarjama/tarjama.css?v=1" />
+{extra}
+</head>
+<body>
+<div class="sitebar">
+  <a class="sitebrand" href="/">رواق</a>
+  <nav class="sitebar-nav">
+    <a href="/#/all">المكتبة الكاملة</a>
+    <a href="/#/podcast">بودكاست</a>
+    <a href="/#/audio">كتب صوتية</a>
+    <a href="/tarjama/">ركن المترجم</a>
+  </nav>
+</div>
+"""
+
+FOOT = """<footer class="pfoot">
+  <nav class="itqan-net" aria-label="مواقع شبكة إتقان"><b>شبكة إتقان:</b>
+    <a href="https://nour.itqan-ifrs.com/">نور</a>
+    <a href="https://athkar.itqan-ifrs.com/">أذكار</a>
+    <a href="https://eqtbas.itqan-ifrs.com/">اقتباس</a>
+    <a href="https://tarikh.itqan-ifrs.com/">تاريخ يروي</a>
+    <a href="https://hikayat.itqan-ifrs.com/">حكايات</a>
+    <a href="https://network.itqan-ifrs.com/">كل مواقع الشبكة</a>
+  </nav>
+</footer>
+</body>
+</html>
+"""
+
+CSS = """:root{
+  --navy:#17305c;--gold:#c9922f;--gold-soft:#f0dfbb;--cream:#faf5ea;--cream-2:#f4ecdc;
+  --ink:#1c2434;--ink-2:#5b6478;--hair:#e8e1d4;
+  --font:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,sans-serif;
+  --read:"Noto Naskh Arabic","Amiri","Traditional Arabic",Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:var(--font);color:var(--ink);background:#fff;line-height:1.7;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ol,ul{margin:0}
+.sitebar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  max-width:780px;margin:0 auto;padding:10px 18px;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--hair)}
+.sitebrand{font-weight:700;color:var(--navy);font-size:15px}
+.sitebar-nav{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink-2)}
+.sitebar-nav a:hover{color:var(--gold)}
+.wrap{max-width:760px;margin:0 auto;padding:6px 18px 40px}
+.crumb{font-size:12.5px;color:var(--ink-2);margin:14px 0 6px}
+.crumb a{color:var(--gold)}
+h1.bt{font-size:27px;line-height:1.35;color:var(--navy);margin:6px 0 6px}
+.sub{font-size:14.5px;color:var(--ink);font-weight:600}
+.sub .tr{color:var(--gold)}
+.meta{font-size:12.5px;color:var(--ink-2);margin-top:4px}
+.hero{border:1px solid var(--hair);background:linear-gradient(180deg,var(--cream) 0%,#fffdf8 100%);
+  border-radius:18px;padding:16px 16px 14px;margin:12px 0 4px}
+.blurb{margin:22px 0 0;background:#fffdf7;border:1px solid var(--hair);border-right:3px solid var(--gold);
+  border-radius:12px;padding:14px 16px}
+.blurb h2,.toc h2,.text h2{font-size:16px;color:var(--navy);margin-bottom:8px}
+.blurb p{font-size:14.5px;color:var(--ink)}
+.toc{margin:22px 0 0;border:1px solid var(--hair);border-radius:12px;padding:14px 16px;background:#fff}
+.toc ol{margin:0;padding-inline-start:22px;font-size:14px}
+.toc li{margin:5px 0}
+.toc a{color:var(--navy);border-bottom:1px dotted var(--gold-soft)}
+.text{margin-top:26px}
+.text .chapter{margin-bottom:26px}
+.text .chapter h3{font-size:17px;color:var(--navy);margin:22px 0 10px}
+.text p{font-family:var(--read);font-size:18.5px;line-height:2.05;margin:0 0 16px;text-align:justify}
+.text p:first-of-type::first-letter{font-size:1.05em}
+.src{margin-top:34px;border-top:1px solid var(--hair);padding-top:14px;font-size:13px;color:var(--ink-2)}
+.src a{color:var(--gold);border-bottom:1px dotted var(--gold-soft)}
+.cardlist{display:grid;gap:12px;margin-top:18px}
+.card{display:block;border:1px solid var(--hair);border-radius:14px;padding:14px 16px;background:#fff}
+.card:hover{border-color:var(--gold-soft);box-shadow:0 2px 10px rgba(23,48,92,.06)}
+.card .t{font-size:18px;font-weight:700;color:var(--navy)}
+.card .m{font-size:12.5px;color:var(--ink-2);margin-top:3px}
+.card .b{font-size:13.5px;color:var(--ink);margin-top:7px}
+.note{font-size:13.5px;color:var(--ink-2);margin-top:10px}
+.pfoot{margin-top:34px}
+.itqan-net{margin:28px 0 0;padding:16px 12px;border-top:1px solid rgba(128,128,128,.35);display:flex;
+  flex-wrap:wrap;gap:10px 22px;justify-content:center;align-items:center;font-size:13px;line-height:1.9;text-align:center}
+.itqan-net a{color:inherit;border-bottom:1px dotted rgba(128,128,128,.6)}
+@media(max-width:480px){.text p{font-size:17.5px;line-height:1.95}h1.bt{font-size:23px}}
+"""
+
+
+def book_page(b):
+    slug = b['slug']
+    canon = f"{SITE}/tarjama/{slug}.html"
+    title = f"{b['title_ar']} — {b['author_ar']} | ترجمة السيد إبراهيم | رواق"
+    desc = b.get('blurb', '')[:180]
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "Book",
+        "name": b['title_ar'],
+        "alternateName": b.get('title_en', ''),
+        "inLanguage": "ar",
+        "author": {"@type": "Person", "name": b['author_ar'],
+                   "deathDate": b.get('author_death', '')},
+        "translator": {"@type": "Person", "name": b.get('translator', 'السيد إبراهيم')},
+        "datePublished": b.get('first_published', ''),
+        "description": b.get('blurb', ''),
+        "url": canon,
+        "isBasedOn": b.get('source_url', ''),
+        "publisher": {"@type": "Organization", "name": "رواق"},
+    }
+    extra = ('<script type="application/ld+json">'
+             + json.dumps(ld, ensure_ascii=False) + '</script>')
+    chapters = b['chapters']
+    multi = any(c['title'] for c in chapters)
+    if multi:
+        toc = '<ol>' + ''.join(
+            f'<li><a href="#ch{i+1}">{esc(c["title"] or "النص")}</a></li>'
+            for i, c in enumerate(chapters)) + '</ol>'
+    else:
+        toc = '<ol><li><a href="#full">النص الكامل</a> <span class="note">(القصة بلا فصول في الأصل)</span></li></ol>'
+    body_html = []
+    for i, c in enumerate(chapters):
+        anchor = f'ch{i+1}' if multi else 'full'
+        h = f'<h3>{esc(c["title"])}</h3>' if c['title'] else ''
+        paras = ''.join(f'<p>{esc(p)}</p>' for p in c['paras'])
+        body_html.append(f'<section class="chapter" id="{anchor}">{h}{paras}</section>')
+    meta_bits = []
+    if b.get('first_published'):
+        meta_bits.append(f'نُشر أول مرة {esc(b["first_published"])}')
+    if b.get('title_en'):
+        meta_bits.append(f'الأصل: {esc(b["title_en"])}')
+    if b.get('words_src'):
+        meta_bits.append(f'{int(b["words_src"]):,} كلمة إنجليزية ← {b["words_ar"]:,} كلمة عربية')
+    out = HEAD.format(title=esc(title), desc=esc(desc), canon=canon,
+                      ogimg=SITE + '/logo.jpg', extra=extra)
+    out += f'''<main class="wrap">
+  <p class="crumb"><a href="/">رواق</a> › <a href="/tarjama/">ركن المترجم</a></p>
+  <div class="hero">
+    <h1 class="bt">{esc(b["title_ar"])}</h1>
+    <p class="sub"><a href="/tarjama/author/{esc(b["author_slug"])}.html">{esc(b["author_ar"])}</a> (ت {esc(b.get("author_death",""))}) · <span class="tr">ترجمة: {esc(b.get("translator","السيد إبراهيم"))}</span></p>
+    <p class="meta">{esc(" · ".join(meta_bits))}</p>
+  </div>
+  <section class="blurb"><h2>نبذة</h2><p>{esc(b.get("blurb",""))}</p></section>
+  <nav class="toc"><h2>فهرس الفصول</h2>{toc}</nav>
+  <section class="text"><h2>النص الكامل</h2>{"".join(body_html)}</section>
+  <div class="src">
+    <p>النص الأصلي: <a href="{esc(b.get("source_url",""))}" rel="noopener">{esc(b.get("source_label", b.get("source_url","")))}</a> — النص الإنجليزي في الملك العام (المؤلف متوفى {esc(b.get("author_death",""))}).</p>
+    <p>الترجمة العربية: {esc(b.get("translator","السيد إبراهيم"))}. النص المترجم منشور هنا للقراءة المجانية.</p>
+    <p style="margin-top:8px"><a href="/tarjama/">← ركن المترجم</a> · <a href="/tarjama/author/{esc(b["author_slug"])}.html">كل ما تُرجم لـ{esc(b["author_ar"])}</a></p>
+  </div>
+</main>
+'''
+    return out + FOOT
+
+
+def author_page(slug, name_ar, name_en, birth, death, books):
+    canon = f"{SITE}/tarjama/author/{slug}.html"
+    title = f"{name_ar} — الأعمال المترجمة | ركن المترجم | رواق"
+    desc = f"الأعمال المترجمة إلى العربية للكاتب {name_ar} ({birth}–{death}) في ركن المترجم بموقع رواق."
+    cards = ''.join(
+        f'<a class="card" href="/tarjama/{esc(b["slug"])}.html"><div class="t">{esc(b["title_ar"])}</div>'
+        f'<div class="m">{b["words_ar"]:,} كلمة · ترجمة {esc(b.get("translator","السيد إبراهيم"))}</div>'
+        f'<div class="b">{esc(b.get("blurb","")[:150])}…</div></a>' for b in books)
+    out = HEAD.format(title=esc(title), desc=esc(desc), canon=canon,
+                      ogimg=SITE + '/logo.jpg', extra='')
+    out += f'''<main class="wrap">
+  <p class="crumb"><a href="/">رواق</a> › <a href="/tarjama/">ركن المترجم</a></p>
+  <div class="hero">
+    <h1 class="bt">{esc(name_ar)}</h1>
+    <p class="meta">{esc(name_en)} · {esc(birth)}–{esc(death)} · أعماله في الملك العام</p>
+  </div>
+  <h2 class="toc" style="border:none;padding:18px 0 0;font-size:16px;color:#17305c">المترجم إلى العربية هنا ({len(books)})</h2>
+  <div class="cardlist">{cards}</div>
+</main>
+'''
+    return out + FOOT
+
+
+def index_page(books):
+    canon = f"{SITE}/tarjama/"
+    title = "ركن المترجم — ترجمات عربية كاملة لأعمال عالمية في الملك العام | رواق"
+    desc = ("ترجمات عربية كاملة لأعمال أدبية عالمية انتهت مدة حماية حقوقها، "
+            "بترجمة السيد إبراهيم: النص كامل، مع نبذة وفهرس ولينك النص الأصلي.")
+    cards = ''.join(
+        f'<a class="card" href="/tarjama/{esc(b["slug"])}.html"><div class="t">{esc(b["title_ar"])}</div>'
+        f'<div class="m">{esc(b["author_ar"])} (ت {esc(b.get("author_death",""))}) · {b["words_ar"]:,} كلمة عربية</div>'
+        f'<div class="b">{esc(b.get("blurb","")[:160])}…</div></a>' for b in books)
+    out = HEAD.format(title=esc(title), desc=esc(desc), canon=canon,
+                      ogimg=SITE + '/logo.jpg', extra='')
+    out += f'''<main class="wrap">
+  <p class="crumb"><a href="/">رواق</a> › ركن المترجم</p>
+  <div class="hero">
+    <h1 class="bt">ركن المترجم</h1>
+    <p class="sub">ترجمة: السيد إبراهيم</p>
+    <p class="meta">{len(books)} عملًا · ترجمات كاملة، لا مقتطفات</p>
+  </div>
+  <p class="note">كل عمل هنا مترجم كاملًا من أصله الأجنبي، وأصله في الملك العام: مؤلفه متوفى قبل ١٩٥٦، والنص الأصلي متاح للجميع. كل صفحة فيها النص الكامل، ونبذة، وفهرس، ولينك الأصل الذي تُرجم منه.</p>
+  <div class="cardlist">{cards}</div>
+</main>
+'''
+    return out + FOOT
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    AUTH.mkdir(exist_ok=True)
+    books = [read_book(p) for p in sorted(SRC.glob('*.md'))]
+    books.sort(key=lambda b: b['title_ar'])
+    (OUT / 'tarjama.css').write_text(CSS, encoding='utf-8')
+    index = []
+    by_author = {}
+    for b in books:
+        (OUT / f"{b['slug']}.html").write_text(book_page(b), encoding='utf-8')
+        by_author.setdefault(b['author_slug'], []).append(b)
+        index.append({k: b[k] for k in ('slug', 'title_ar', 'title_en', 'author_ar',
+                                        'author_slug', 'author_death', 'source_url',
+                                        'words_ar', 'words_src', 'first_published', 'blurb')
+                      if k in b})
+    for slug, items in by_author.items():
+        b0 = items[0]
+        (AUTH / f'{slug}.html').write_text(
+            author_page(slug, b0['author_ar'], b0.get('author_en', ''),
+                        b0.get('author_birth', ''), b0.get('author_death', ''), items),
+            encoding='utf-8')
+    (OUT / 'index.html').write_text(index_page(books), encoding='utf-8')
+    (ROOT / 'data' / 'translations.json').write_text(
+        json.dumps({'count': len(index), 'generated': TODAY, 'books': index},
+                   ensure_ascii=False, indent=1), encoding='utf-8')
+
+    # refresh tarjama URLs in sitemap.xml
+    sm_path = ROOT / 'sitemap.xml'
+    sm = sm_path.read_text(encoding='utf-8')
+    sm = re.sub(r'\s*<url><loc>https://riwaq\.itqan-ifrs\.com/tarjama/[^<]*</loc>.*?</url>', '', sm)
+    urls = [f'{SITE}/tarjama/'] + [f'{SITE}/tarjama/{b["slug"]}.html' for b in books] \
+        + [f'{SITE}/tarjama/author/{s}.html' for s in by_author]
+    block = ''.join(f'<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>' for u in urls)
+    sm = sm.replace('</urlset>', block + '\n</urlset>')
+    sm_path.write_text(sm, encoding='utf-8')
+    print(f'books={len(books)} authors={len(by_author)} urls_added={len(urls)}')
+    for b in books:
+        print(' -', b['slug'], b['words_ar'], 'words')
+
+
+if __name__ == '__main__':
+    sys.exit(main())
