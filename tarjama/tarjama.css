@@ -45,6 +45,7 @@ h1.bt{font-size:27px;line-height:1.35;color:var(--navy);margin:6px 0 6px}
 .card .t{font-size:18px;font-weight:700;color:var(--navy)}
 .card .m{font-size:12.5px;color:var(--ink-2);margin-top:3px}
 .card .b{font-size:13.5px;color:var(--ink);margin-top:7px}
+.sec-h{font-size:17px;color:var(--navy);margin:24px 0 4px}
 .note{font-size:13.5px;color:var(--ink-2);margin-top:10px}
 .pfoot{margin-top:34px}
 .itqan-net{margin:28px 0 0;padding:16px 12px;border-top:1px solid rgba(128,128,128,.35);display:flex;

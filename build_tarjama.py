@@ -20,11 +20,32 @@ import sys
 from datetime import date
 
 ROOT = pathlib.Path(__file__).resolve().parent
-SRC = pathlib.Path('/downloads/riwaq-translations/books')
+SRC_DIRS = [ROOT / 'tarjama' / 'books', pathlib.Path('/downloads/riwaq-translations/books')]
 OUT = ROOT / 'tarjama'
 AUTH = OUT / 'author'
 SITE = 'https://riwaq.itqan-ifrs.com'
 TODAY = date.today().isoformat()
+
+
+def clip(text, n):
+    text = (text or '').strip()
+    if len(text) <= n:
+        return text
+    cut = text[:n]
+    sp = cut.rfind(' ')
+    if sp > n * 0.6:
+        cut = cut[:sp]
+    return cut.rstrip('\u060c,;:.\u2014- ') + '\u2026'
+
+
+def plural(n, one, two, few, many):
+    if n == 1:
+        return one
+    if n == 2:
+        return two
+    if 3 <= n <= 10:
+        return f'{n} {few}'
+    return f'{n} {many}'
 
 
 def esc(s):
@@ -153,6 +174,7 @@ h1.bt{font-size:27px;line-height:1.35;color:var(--navy);margin:6px 0 6px}
 .card .t{font-size:18px;font-weight:700;color:var(--navy)}
 .card .m{font-size:12.5px;color:var(--ink-2);margin-top:3px}
 .card .b{font-size:13.5px;color:var(--ink);margin-top:7px}
+.sec-h{font-size:17px;color:var(--navy);margin:24px 0 4px}
 .note{font-size:13.5px;color:var(--ink-2);margin-top:10px}
 .pfoot{margin-top:34px}
 .itqan-net{margin:28px 0 0;padding:16px 12px;border-top:1px solid rgba(128,128,128,.35);display:flex;
@@ -234,7 +256,7 @@ def author_page(slug, name_ar, name_en, birth, death, books):
     cards = ''.join(
         f'<a class="card" href="/tarjama/{esc(b["slug"])}.html"><div class="t">{esc(b["title_ar"])}</div>'
         f'<div class="m">{b["words_ar"]:,} كلمة · ترجمة {esc(b.get("translator","السيد إبراهيم"))}</div>'
-        f'<div class="b">{esc(b.get("blurb","")[:150])}…</div></a>' for b in books)
+        f'<div class="b">{esc(clip(b.get("blurb",""), 150))}</div></a>' for b in books)
     out = HEAD.format(title=esc(title), desc=esc(desc), canon=canon,
                       ogimg=SITE + '/logo.jpg', extra='')
     out += f'''<main class="wrap">
@@ -243,7 +265,7 @@ def author_page(slug, name_ar, name_en, birth, death, books):
     <h1 class="bt">{esc(name_ar)}</h1>
     <p class="meta">{esc(name_en)} · {esc(birth)}–{esc(death)} · أعماله في الملك العام</p>
   </div>
-  <h2 class="toc" style="border:none;padding:18px 0 0;font-size:16px;color:#17305c">المترجم إلى العربية هنا ({len(books)})</h2>
+  <h2 class="sec-h">المترجم إلى العربية هنا ({len(books)})</h2>
   <div class="cardlist">{cards}</div>
 </main>
 '''
@@ -258,7 +280,7 @@ def index_page(books):
     cards = ''.join(
         f'<a class="card" href="/tarjama/{esc(b["slug"])}.html"><div class="t">{esc(b["title_ar"])}</div>'
         f'<div class="m">{esc(b["author_ar"])} (ت {esc(b.get("author_death",""))}) · {b["words_ar"]:,} كلمة عربية</div>'
-        f'<div class="b">{esc(b.get("blurb","")[:160])}…</div></a>' for b in books)
+        f'<div class="b">{esc(clip(b.get("blurb",""), 170))}</div></a>' for b in books)
     out = HEAD.format(title=esc(title), desc=esc(desc), canon=canon,
                       ogimg=SITE + '/logo.jpg', extra='')
     out += f'''<main class="wrap">
@@ -266,7 +288,7 @@ def index_page(books):
   <div class="hero">
     <h1 class="bt">ركن المترجم</h1>
     <p class="sub">ترجمة: السيد إبراهيم</p>
-    <p class="meta">{len(books)} عملًا · ترجمات كاملة، لا مقتطفات</p>
+    <p class="meta">{plural(len(books), "عمل واحد", "عملان", "أعمال", "عملًا")} · ترجمات كاملة، لا مقتطفات</p>
   </div>
   <p class="note">كل عمل هنا مترجم كاملًا من أصله الأجنبي، وأصله في الملك العام: مؤلفه متوفى قبل ١٩٥٦، والنص الأصلي متاح للجميع. كل صفحة فيها النص الكامل، ونبذة، وفهرس، ولينك الأصل الذي تُرجم منه.</p>
   <div class="cardlist">{cards}</div>
@@ -278,7 +300,16 @@ def index_page(books):
 def main():
     OUT.mkdir(exist_ok=True)
     AUTH.mkdir(exist_ok=True)
-    books = [read_book(p) for p in sorted(SRC.glob('*.md'))]
+    seen, books = set(), []
+    for d in SRC_DIRS:
+        if not d.is_dir():
+            continue
+        for p in sorted(d.glob('*.md')):
+            b = read_book(p)
+            if b['slug'] in seen:
+                continue
+            seen.add(b['slug'])
+            books.append(b)
     books.sort(key=lambda b: b['title_ar'])
     (OUT / 'tarjama.css').write_text(CSS, encoding='utf-8')
     index = []
@@ -307,7 +338,7 @@ def main():
     sm = re.sub(r'\s*<url><loc>https://riwaq\.itqan-ifrs\.com/tarjama/[^<]*</loc>.*?</url>', '', sm)
     urls = [f'{SITE}/tarjama/'] + [f'{SITE}/tarjama/{b["slug"]}.html' for b in books] \
         + [f'{SITE}/tarjama/author/{s}.html' for s in by_author]
-    block = ''.join(f'<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>' for u in urls)
+    block = ''.join(f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls)
     sm = sm.replace('</urlset>', block + '\n</urlset>')
     sm_path.write_text(sm, encoding='utf-8')
     print(f'books={len(books)} authors={len(by_author)} urls_added={len(urls)}')
