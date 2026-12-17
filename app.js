@@ -966,7 +966,16 @@ function parse() {
    إعلانية موجودة أو بتتحقن بعد كده (MutationObserver)، وده اللي بيمنع
    ظهور إعلان على صفحة نص غير تجاري. */
 const NC_IDS = new Set();
-const isNCBook = (b) => !!(b && (b.nc === true || b.license === 'openiti-nc' || NC_IDS.has(b.id)));
+/* الافتراضي آمن: الكتاب مش بياخد إعلان غير لو ترخيصه متطابق مع نمط آمن معروف.
+   أي ترخيص غير معروف أو مش متطابق (ومش مسجّل nc) بيتعامل كأنه غير تجاري. */
+const SAFE_LICENSE = /(?:ال)?ملكية\s*(?:ال)?عامة|(?:ال)?ملك\s*(?:ال)?عام|public\s*domain|CC0|CC[ -]?BY(?!-NC)|(?:ال)?ترخيص\s*(?:ال)?حر|رخصة\s*حرة/i;
+const isNCBook = (b) => {
+    if (!b) return true;
+    if (b.nc === true || b.license === 'openiti-nc' || NC_IDS.has(b.id)) return true;
+    const lic = String(b.licenseLabel || b.license || '').trim();
+    if (!lic) return true;
+    return !SAFE_LICENSE.test(lic);
+};
 let ncObserver = null;
 function stripAdUnits() {
     document.querySelectorAll('.adsx,[data-adsx-slot],.adsbygoogle').forEach((n) => {
