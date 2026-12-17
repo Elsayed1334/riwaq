@@ -48,6 +48,19 @@ def plural(n, one, two, few, many):
     return f'{n} {many}'
 
 
+ORNAMENT = '<p class="orn">✦</p>'
+
+
+def paras_html(paras):
+    out = []
+    for p in paras:
+        if p.strip() in ('***', '* * *', '—', '✦'):
+            out.append(ORNAMENT)
+        else:
+            out.append(f'<p>{esc(p)}</p>')
+    return ''.join(out)
+
+
 def esc(s):
     return html.escape(str(s), quote=True)
 
@@ -175,6 +188,16 @@ h1.bt{font-size:27px;line-height:1.35;color:var(--navy);margin:6px 0 6px}
 .card .m{font-size:12.5px;color:var(--ink-2);margin-top:3px}
 .card .b{font-size:13.5px;color:var(--ink);margin-top:7px}
 .sec-h{font-size:17px;color:var(--navy);margin:24px 0 4px}
+.orn{text-align:center;color:var(--gold);font-size:15px;letter-spacing:.4em;margin:20px 0}
+.btn{display:inline-block;border:1px solid var(--gold-soft);background:var(--cream);color:var(--navy);border-radius:999px;padding:11px 20px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.btn.sm{padding:7px 14px;font-size:13px}
+.btn.ghost{background:#fff;border-color:var(--hair);color:var(--ink-2);font-weight:600}
+.resume{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;border:1px solid var(--gold-soft);background:#fffdf5;border-radius:12px;padding:10px 14px;margin:14px 0;font-size:13.5px;color:var(--ink)}
+.resume[hidden]{display:none}
+.chapnav{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:30px 0 0;padding-top:16px;border-top:1px solid var(--hair);font-size:13.5px}
+.chapnav .mid{color:var(--ink-2)}
+.chapnav a{color:var(--navy);border-bottom:1px dotted var(--gold-soft)}
+.startrow{margin-top:16px}
 .note{font-size:13.5px;color:var(--ink-2);margin-top:10px}
 .pfoot{margin-top:34px}
 .itqan-net{margin:28px 0 0;padding:16px 12px;border-top:1px solid rgba(128,128,128,.35);display:flex;
@@ -208,18 +231,12 @@ def book_page(b):
              + json.dumps(ld, ensure_ascii=False) + '</script>')
     chapters = b['chapters']
     multi = any(c['title'] for c in chapters)
-    if multi:
-        toc = '<ol>' + ''.join(
-            f'<li><a href="#ch{i+1}">{esc(c["title"] or "النص")}</a></li>'
-            for i, c in enumerate(chapters)) + '</ol>'
-    else:
-        toc = '<ol><li><a href="#full">النص الكامل</a> <span class="note">(القصة بلا فصول في الأصل)</span></li></ol>'
-    body_html = []
-    for i, c in enumerate(chapters):
-        anchor = f'ch{i+1}' if multi else 'full'
-        h = f'<h3>{esc(c["title"])}</h3>' if c['title'] else ''
-        paras = ''.join(f'<p>{esc(p)}</p>' for p in c['paras'])
-        body_html.append(f'<section class="chapter" id="{anchor}">{h}{paras}</section>')
+    slug = b['slug']
+    toc = '<ol>' + ''.join(
+        f'<li><a href="/tarjama/{slug}/chapter-{i+1}.html">{esc(c["title"] or f"الفصل {i+1}")}</a></li>'
+        for i, c in enumerate(chapters)) + '</ol>'
+    first_url = f'/tarjama/{slug}/chapter-1.html'
+    titles_json = json.dumps({i + 1: (c['title'] or f'الفصل {i+1}') for i, c in enumerate(chapters)}, ensure_ascii=False)
     meta_bits = []
     if b.get('first_published'):
         meta_bits.append(f'نُشر أول مرة {esc(b["first_published"])}')
@@ -237,8 +254,9 @@ def book_page(b):
     <p class="meta">{esc(" · ".join(meta_bits))}</p>
   </div>
   <section class="blurb"><h2>نبذة</h2><p>{esc(b.get("blurb",""))}</p></section>
+  <div id="resumeBar" class="resume" data-cover="1" data-book="{slug}" data-titles='{esc(titles_json)}' hidden></div>
   <nav class="toc"><h2>فهرس الفصول</h2>{toc}</nav>
-  <section class="text"><h2>النص الكامل</h2>{"".join(body_html)}</section>
+  <div class="startrow"><a class="btn" href="{first_url}">ابدأ القراءة ←</a></div>
   <div class="src">
     <p>النص الأصلي: <a href="{esc(b.get("source_url",""))}" rel="noopener">{esc(b.get("source_label", b.get("source_url","")))}</a> — النص {b.get("src_lang_adj","الإنجليزي")} في الملك العام (المؤلف متوفى {esc(b.get("author_death",""))}).</p>
     <p>الترجمة العربية: {esc(b.get("translator","السيد إبراهيم"))}. النص المترجم منشور هنا للقراءة المجانية.</p>
@@ -246,7 +264,42 @@ def book_page(b):
   </div>
 </main>
 '''
-    return out + FOOT
+    return out + '<script src="/tarjama/reader.js?v=1" defer></script>' + FOOT
+
+
+def chapter_page(b, i):
+    slug = b['slug']
+    chapters = b['chapters']
+    total = len(chapters)
+    c = chapters[i]
+    n = i + 1
+    ctitle = c['title'] or f'الفصل {n}'
+    canon = f"{SITE}/tarjama/{slug}/chapter-{n}.html"
+    title = f"{ctitle} — {b['title_ar']} | {b['author_ar']} | رواق"
+    desc = clip(c['paras'][0] if c['paras'] else b.get('blurb', ''), 170)
+    prev_html = (f'<a href="chapter-{n-1}.html">→ {esc(chapters[i-1]["title"] or f"الفصل {n-1}")}</a>'
+                 if i > 0 else '<span></span>')
+    next_html = (f'<a href="chapter-{n+1}.html">{esc(chapters[i+1]["title"] or f"الفصل {n+1}")} ←</a>'
+                 if i + 1 < total else '<span></span>')
+    ld = {"@context": "https://schema.org", "@type": "Chapter", "name": ctitle,
+          "position": n, "inLanguage": "ar", "url": canon,
+          "isPartOf": {"@type": "Book", "name": b['title_ar'],
+                       "author": {"@type": "Person", "name": b['author_ar']},
+                       "url": f"{SITE}/tarjama/{slug}.html"}}
+    extra = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>'
+    out = HEAD.format(title=esc(title), desc=esc(desc), canon=canon,
+                      ogimg=SITE + '/logo.jpg', extra=extra)
+    out += f'''<main class="wrap">
+  <p class="crumb"><a href="/">رواق</a> › <a href="/tarjama/">ركن المترجم</a> › <a href="/tarjama/{slug}.html">{esc(b["title_ar"])}</a></p>
+  <div id="reader" data-book="{slug}" data-ch="{n}" data-total="{total}"></div>
+  <div id="resumeBar" class="resume" hidden></div>
+  <h1 class="bt">{esc(ctitle)}</h1>
+  <p class="meta">{esc(b["title_ar"])} · {esc(b["author_ar"])} · الفصل {n} من {total} · ترجمة: {esc(b.get("translator","السيد إبراهيم"))}</p>
+  <section class="text">{paras_html(c['paras'])}</section>
+  <nav class="chapnav">{prev_html}<a class="mid" href="/tarjama/{slug}.html">فهرس الكتاب</a>{next_html}</nav>
+</main>
+'''
+    return out + '<script src="/tarjama/reader.js?v=1" defer></script>' + FOOT
 
 
 def author_page(slug, name_ar, name_en, birth, death, books):
@@ -316,6 +369,10 @@ def main():
     by_author = {}
     for b in books:
         (OUT / f"{b['slug']}.html").write_text(book_page(b), encoding='utf-8')
+        bdir = OUT / b['slug']
+        bdir.mkdir(exist_ok=True)
+        for i in range(len(b['chapters'])):
+            (bdir / f'chapter-{i+1}.html').write_text(chapter_page(b, i), encoding='utf-8')
         by_author.setdefault(b['author_slug'], []).append(b)
         index.append({k: b[k] for k in ('slug', 'title_ar', 'title_en', 'author_ar',
                                         'author_slug', 'author_death', 'source_url',
@@ -337,11 +394,13 @@ def main():
     sm = sm_path.read_text(encoding='utf-8')
     sm = re.sub(r'\s*<url><loc>https://riwaq\.itqan-ifrs\.com/tarjama/[^<]*</loc>.*?</url>', '', sm)
     urls = [f'{SITE}/tarjama/'] + [f'{SITE}/tarjama/{b["slug"]}.html' for b in books] \
-        + [f'{SITE}/tarjama/author/{s}.html' for s in by_author]
+        + [f'{SITE}/tarjama/author/{s}.html' for s in by_author] \
+        + [f'{SITE}/tarjama/{b["slug"]}/chapter-{i+1}.html'
+           for b in books for i in range(len(b['chapters']))]
     block = ''.join(f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls)
     sm = sm.replace('</urlset>', block + '\n</urlset>')
     sm_path.write_text(sm, encoding='utf-8')
-    print(f'books={len(books)} authors={len(by_author)} urls_added={len(urls)}')
+    print(f'books={len(books)} authors={len(by_author)} chapter_pages={sum(len(b["chapters"]) for b in books)} urls_added={len(urls)}')
     for b in books:
         print(' -', b['slug'], b['words_ar'], 'words')
 

@@ -46,6 +46,16 @@ h1.bt{font-size:27px;line-height:1.35;color:var(--navy);margin:6px 0 6px}
 .card .m{font-size:12.5px;color:var(--ink-2);margin-top:3px}
 .card .b{font-size:13.5px;color:var(--ink);margin-top:7px}
 .sec-h{font-size:17px;color:var(--navy);margin:24px 0 4px}
+.orn{text-align:center;color:var(--gold);font-size:15px;letter-spacing:.4em;margin:20px 0}
+.btn{display:inline-block;border:1px solid var(--gold-soft);background:var(--cream);color:var(--navy);border-radius:999px;padding:11px 20px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.btn.sm{padding:7px 14px;font-size:13px}
+.btn.ghost{background:#fff;border-color:var(--hair);color:var(--ink-2);font-weight:600}
+.resume{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;border:1px solid var(--gold-soft);background:#fffdf5;border-radius:12px;padding:10px 14px;margin:14px 0;font-size:13.5px;color:var(--ink)}
+.resume[hidden]{display:none}
+.chapnav{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:30px 0 0;padding-top:16px;border-top:1px solid var(--hair);font-size:13.5px}
+.chapnav .mid{color:var(--ink-2)}
+.chapnav a{color:var(--navy);border-bottom:1px dotted var(--gold-soft)}
+.startrow{margin-top:16px}
 .note{font-size:13.5px;color:var(--ink-2);margin-top:10px}
 .pfoot{margin-top:34px}
 .itqan-net{margin:28px 0 0;padding:16px 12px;border-top:1px solid rgba(128,128,128,.35);display:flex;
