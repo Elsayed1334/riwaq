@@ -10,6 +10,8 @@ author_death: 1924
 translator: السيد إبراهيم
 first_published: 1915
 words_src: 19162
+src_lang: ألمانية
+src_lang_adj: الألماني
 words_ar: 15846
 source_url: https://www.gutenberg.org/ebooks/22367
 source_label: Die Verwandlung — Project Gutenberg #22367
