@@ -410,6 +410,12 @@ def main():
         print('held:', ', '.join(sorted(held)))
     books.sort(key=lambda b: b['title_ar'])
     (OUT / 'tarjama.css').write_text(CSS, encoding='utf-8')
+    for b in books:
+        if str(b.get('index_only','')).lower() not in ('1','true','yes'):
+            fp = str(b.get('first_published','') or '')[:4]
+            if fp.isdigit() and int(fp) > 1930:
+                print('GUARD: index_only enforced for', b['slug'], fp)
+                b['index_only'] = 'true'
     index = []
     by_author = {}
     for b in books:
