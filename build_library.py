@@ -46,7 +46,7 @@ HEAD = """<!doctype html>
 </head>
 <body>
 <div class="sitebar">
-  <a class="sitebrand" href="/">رواق</a>
+  <a class="sitebrand" href="/" aria-label="رواق — الصفحة الرئيسية"><img class="brandlogo" src="/assets/logo.png" alt="رواق" width="24" height="24" loading="eager"></a>
   <nav class="sitebar-nav">
     <a href="/#/all">المكتبة الكاملة</a>
     <a href="/tarjama/">ركن المترجم</a>
@@ -72,6 +72,8 @@ FOOT = """<footer class="pfoot">
 """
 
 CSS = """<style>
+.sitebrand{display:inline-flex;align-items:center;gap:5px;flex:none}
+.brandlogo{width:24px;height:24px;object-fit:contain;flex:none}
 .kb-cats{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
 .kb-cats a{font-size:12.5px;padding:6px 12px;border-radius:999px;background:var(--cream);border:1px solid var(--gold-soft);color:var(--navy)}
 .kb-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
