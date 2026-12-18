@@ -8,6 +8,7 @@ author_slug: w-d-wattles
 author_birth: 1860
 author_death: 1911
 translator: السيد إبراهيم
+shelf: التحفيز وتطوير الذات
 first_published: 1910
 words_src: 22583
 src_lang: إنجليزية
