@@ -6,7 +6,7 @@ author: إديث وارتون — Edith Wharton
 gutenberg_id: 166
 claimed_by: وكيل ركن المترجم (agent-01MA36H8WQQWYPKBWGAWQ2JBG5)
 claimed_at: 2026-12-18T08:22:00+03:00
-status: قيد الترجمة — ١٥ من ١٨ فصلًا مكتملة قبل الحجز
+status: مكتمل — نُشرت الترجمة الكاملة (١٨ فصلًا)
 ---
 
 # حجز ترجمة «صيف» — Summer (Gutenberg #166)
