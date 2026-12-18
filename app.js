@@ -32,12 +32,41 @@ const bTitle = (b) => t(b.title, i18(b).title_en || b.title);
 const bAuthor = (b) => t(b.author, i18(b).author_en || b.author);
 const bTopic = (b) => t(b.topic, i18(b).topic_en || b.topic);
 
+function coverText(txt, max) {
+    const s = String(txt || '').replace(/\s+/g, ' ').trim();
+    if (s.length <= max) return s;
+    let cut = s.slice(0, max);
+    const sp = cut.lastIndexOf(' ');
+    if (sp > max * 0.55) cut = cut.slice(0, sp);
+    return cut.replace(/[\s،,.;:—-]+$/, '') + '…';
+}
+function sizeClass(txt) {
+    const n = (txt || '').length;
+    if (n <= 18) return 't-s';
+    if (n <= 34) return 't-m';
+    if (n <= 60) return 't-l';
+    return 't-xl';
+}
+function coverTone(b) {
+    if (b.section === 'shir') return 'is-gold';
+    if (b.section === 'ajnabi' || b.section === 'riwayat') return 'is-ink';
+    if (b.section === 'qisas') return 'is-hikayat';
+    const topic = (b.topic || '') + ' ' + (b.title || '');
+    if (/فلسفة|منطق|حكمة|كلام/.test(topic)) return 'is-falsafa';
+    if (/تاريخ|طبقات|مغازي|دولة|خلافة|رحل/.test(topic)) return 'is-tarikh';
+    if (/دين|فقه|حديث|تفسير|سيرة|عقيدة|أصول|قرآن/.test(topic)) return 'is-deen';
+    return 'is-navy';
+}
 function cover(b, big) {
-    const tone = b.section === 'shir' ? 'is-gold' : b.section === 'ajnabi' ? 'is-ink' : 'is-navy';
-    return `<div class="cover ${tone} ${big ? 'is-big' : ''}" aria-hidden="true">
+    const tone = coverTone(b);
+    const ctitle = coverText(bTitle(b), 74);
+    const cauthor = coverText(bAuthor(b), 42);
+    const tcls = sizeClass(ctitle);
+    const acls = cauthor.length > 26 ? 'a-l' : 'a-m';
+    return `<div class="cover ${tone} ${tcls} ${acls} ${big ? 'is-big' : ''}" aria-hidden="true">
         <span class="cover-mark">${t('رواق', 'RIWAQ')}</span>
-        <span class="cover-title" dir="${isEn() && b.section === 'ajnabi' ? 'ltr' : 'rtl'}">${esc(bTitle(b))}</span>
-        <span class="cover-author">${esc(bAuthor(b))}</span>
+        <span class="cover-title" dir="${isEn() && b.section === 'ajnabi' ? 'ltr' : 'rtl'}">${esc(ctitle)}</span>
+        <span class="cover-author">${esc(cauthor)}</span>
     </div>`;
 }
 
