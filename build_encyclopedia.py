@@ -44,7 +44,7 @@ HEAD = """<!doctype html>
 </head>
 <body>
 <div class="sitebar">
-  <a class="sitebrand" href="/">رواق</a>
+  <a class="sitebrand" href="/" aria-label="رواق — الصفحة الرئيسية"><img class="brandlogo" src="/assets/logo.png" alt="رواق" width="24" height="24" loading="eager"></a>
   <nav class="sitebar-nav">
     <a href="/#/all">المكتبة الكاملة</a>
     <a href="/tarjama/">ركن المترجم</a>
@@ -68,6 +68,8 @@ FOOT = """<footer class="pfoot">
 """
 
 EXTRA_CSS = """<style>
+.sitebrand{display:inline-flex;align-items:center;gap:5px;flex:none}
+.brandlogo{width:24px;height:24px;object-fit:contain;flex:none}
 .mw-hero{display:flex;gap:16px;align-items:flex-start}
 .mw-pic{width:104px;height:104px;border-radius:14px;object-fit:cover;border:1px solid var(--gold-soft);flex:none}
 .mw-pic.ph{display:flex;align-items:center;justify-content:center;background:var(--cream);color:var(--gold);font-size:30px;font-weight:700}

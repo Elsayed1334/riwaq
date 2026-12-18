@@ -116,7 +116,7 @@ HEAD = """<!doctype html>
 </head>
 <body>
 <div class="sitebar">
-  <a class="sitebrand" href="/">رواق</a>
+  <a class="sitebrand" href="/" aria-label="رواق — الصفحة الرئيسية"><img class="brandlogo" src="/assets/logo.png" alt="رواق" width="24" height="24" loading="eager"></a>
   <nav class="sitebar-nav">
     <a href="/#/all">المكتبة الكاملة</a>
     <a href="/#/podcast">بودكاست</a>
@@ -155,6 +155,8 @@ h1,h2,h3,p,ol,ul{margin:0}
   max-width:780px;margin:0 auto;padding:10px 18px;background:rgba(255,255,255,.94);
   backdrop-filter:blur(6px);border-bottom:1px solid var(--hair)}
 .sitebrand{font-weight:700;color:var(--navy);font-size:15px}
+.sitebrand{display:inline-flex;align-items:center;gap:5px;flex:none}
+.brandlogo{width:24px;height:24px;object-fit:contain;flex:none}
 .sitebar-nav{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink-2)}
 .sitebar-nav a:hover{color:var(--gold)}
 .wrap{max-width:760px;margin:0 auto;padding:6px 18px 40px}
