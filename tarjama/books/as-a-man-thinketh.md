@@ -8,6 +8,7 @@ author_slug: james-allen
 author_birth: 1864
 author_death: 1912
 translator: السيد إبراهيم
+shelf: التحفيز وتطوير الذات
 first_published: 1903
 words_src: 7483
 src_lang: إنجليزية
