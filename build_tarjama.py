@@ -209,8 +209,29 @@ h1.bt{font-size:27px;line-height:1.35;color:var(--navy);margin:6px 0 6px}
 """
 
 
+def index_only_page(b):
+    canon = f"{SITE}/tarjama/{b['slug']}.html"
+    title = f"{b['title_ar']} — {b['author_ar']} | فهرس ونبذة | رواق"
+    desc = b.get('blurb','')[:180]
+    out = HEAD.format(title=esc(title), desc=esc(desc), canon=canon,
+                      ogimg=SITE + '/logo.jpg', extra='')
+    out += f'''<main class="wrap">
+  <p class="crumb"><a href="/">رواق</a> \u203a <a href="/tarjama/">ركن المترجم</a> \u203a التحفيز وتطوير الذات</p>
+  <h1 class="bt">{esc(b['title_ar'])}</h1>
+  <p class="sub">{esc(b['author_ar'])}</p>
+  <p class="meta">{esc(b.get('first_published',''))}</p>
+  <p class="note">{esc(b.get('blurb',''))}</p>
+  <p class="note">العمل ده لسه تحت حماية حقوق النشر، فمفيش نص مترجم هنا. الصفحة دي فهرس ونبذة ولينك المصدر القانوني بس.</p>
+  <p><a class="btn" href="{esc(b.get('source_url','#'))}" rel="nofollow noopener" target="_blank">المصدر القانوني</a></p>
+</main>
+'''
+    return out + FOOT
+
+
 def book_page(b):
     slug = b['slug']
+    if str(b.get('index_only','')).lower() in ('1','true','yes'):
+        return index_only_page(b)
     canon = f"{SITE}/tarjama/{slug}.html"
     title = f"{b['title_ar']} — {b['author_ar']} | ترجمة السيد إبراهيم | رواق"
     desc = b.get('blurb', '')[:180]
@@ -332,10 +353,24 @@ def index_page(books):
     title = "ركن المترجم — ترجمات عربية كاملة لأعمال عالمية في الملك العام | رواق"
     desc = ("ترجمات عربية كاملة لأعمال أدبية عالمية انتهت مدة حماية حقوقها، "
             "بترجمة السيد إبراهيم: النص كامل، مع نبذة وفهرس ولينك النص الأصلي.")
-    cards = ''.join(
-        f'<a class="card" href="/tarjama/{esc(b["slug"])}.html"><div class="t">{esc(b["title_ar"])}</div>'
-        f'<div class="m">{esc(b["author_ar"])} (ت {esc(b.get("author_death",""))}) · {b["words_ar"]:,} كلمة عربية</div>'
-        f'<div class="b">{esc(clip(b.get("blurb",""), 170))}</div></a>' for b in books)
+    def card(b):
+        if str(b.get('index_only','')).lower() in ('1','true','yes'):
+            m = f'{esc(b["author_ar"])} · فهرس ونبذة'
+        else:
+            m = f'{esc(b["author_ar"])} (ت {esc(b.get("author_death",""))}) · {b["words_ar"]:,} كلمة عربية'
+        return (f'<a class="card" href="/tarjama/{esc(b["slug"])}.html"><div class="t">{esc(b["title_ar"])}</div>'
+                f'<div class="m">{m}</div>'
+                f'<div class="b">{esc(clip(b.get("blurb",""), 170))}</div></a>')
+    main_books = [b for b in books if not b.get('shelf')]
+    shelf_books = [b for b in books if b.get('shelf')]
+    cards = ''.join(card(b) for b in main_books)
+    shelf_cards = ''.join(card(b) for b in shelf_books)
+    shelf_html = ''
+    if shelf_books:
+        shelf_html = ('<h2 class="bt" style="margin-top:2rem">التحفيز وتطوير الذات</h2>'
+                      '<p class="note">كتب تحفيز وتطوير ذات: اللي ملكه العام بنص كامل مترجم، '
+                      'واللي لسه محفوظ الحقوق بفهرس ونبذة ولينك المصدر القانوني — بدون نص مترجم.</p>'
+                      f'<div class="cardlist">{shelf_cards}</div>')
     out = HEAD.format(title=esc(title), desc=esc(desc), canon=canon,
                       ogimg=SITE + '/logo.jpg', extra='')
     out += f'''<main class="wrap">
@@ -347,6 +382,7 @@ def index_page(books):
   </div>
   <p class="note">كل عمل هنا مترجم كاملًا من أصله الأجنبي، وأصله في الملك العام: مؤلفه متوفى قبل ١٩٥٦، والنص الأصلي متاح للجميع. كل صفحة فيها النص الكامل، ونبذة، وفهرس، ولينك الأصل الذي تُرجم منه.</p>
   <div class="cardlist">{cards}</div>
+  {shelf_html}
 </main>
 '''
     return out + FOOT
@@ -380,12 +416,14 @@ def main():
         (OUT / f"{b['slug']}.html").write_text(book_page(b), encoding='utf-8')
         bdir = OUT / b['slug']
         bdir.mkdir(exist_ok=True)
-        for i in range(len(b['chapters'])):
-            (bdir / f'chapter-{i+1}.html').write_text(chapter_page(b, i), encoding='utf-8')
+        if str(b.get('index_only','')).lower() not in ('1','true','yes'):
+            for i in range(len(b['chapters'])):
+                (bdir / f'chapter-{i+1}.html').write_text(chapter_page(b, i), encoding='utf-8')
         by_author.setdefault(b['author_slug'], []).append(b)
         index.append({k: b[k] for k in ('slug', 'title_ar', 'title_en', 'author_ar',
                                         'author_slug', 'author_death', 'source_url',
-                                        'words_ar', 'words_src', 'first_published', 'blurb')
+                                        'words_ar', 'words_src', 'first_published', 'blurb',
+                                        'shelf', 'index_only')
                       if k in b})
     for slug, items in by_author.items():
         b0 = items[0]
