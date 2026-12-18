@@ -365,6 +365,13 @@ def main():
                 continue
             seen.add(b['slug'])
             books.append(b)
+    hold_path = ROOT / 'data' / 'tarjama-hold.json'
+    held = set()
+    if hold_path.exists():
+        held = set(json.loads(hold_path.read_text(encoding='utf-8')).get('slugs', []))
+    if held:
+        books = [b for b in books if b['slug'] not in held]
+        print('held:', ', '.join(sorted(held)))
     books.sort(key=lambda b: b['title_ar'])
     (OUT / 'tarjama.css').write_text(CSS, encoding='utf-8')
     index = []
