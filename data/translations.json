@@ -1,7 +1,20 @@
 {
- "count": 26,
+ "count": 27,
  "generated": "2026-12-18",
  "books": [
+  {
+   "slug": "the-sorrows-of-young-werther",
+   "title_ar": "آلام فيرتر",
+   "title_en": "The Sorrows of Young Werther",
+   "author_ar": "يوهان فولفغانغ فون غوته",
+   "author_slug": "johann-wolfgang-von-goethe",
+   "author_death": "1832",
+   "source_url": "https://www.gutenberg.org/ebooks/2527",
+   "words_ar": 29968,
+   "words_src": "42290",
+   "first_published": "1774",
+   "blurb": "شابٌّ حساس يقع في حبّ امرأة لا تكون له، فيتحوّل هواه إلى عذابٍ يقتل الفرح في قلبه. ترجمة كاملة عن الإنجليزية، في تسعة أقسام كما هي في الأصل، برسائل مؤرّخة."
+  },
   {
    "slug": "time-machine",
    "title_ar": "آلة الزمن",
