@@ -1,7 +1,20 @@
 {
- "count": 78,
+ "count": 79,
  "generated": "2026-12-19",
  "books": [
+  {
+   "slug": "pragmatism",
+   "title_ar": "\"البراغماتية: اسم جديد لبعض طرق التفكير القديمة\"",
+   "title_en": "\"Pragmatism: A New Name for Some Old Ways of Thinking\"",
+   "author_ar": "وليام جيمس",
+   "author_slug": "william-james",
+   "author_death": "1910",
+   "source_url": "https://www.gutenberg.org/ebooks/5116",
+   "words_ar": 38522,
+   "words_src": "51259",
+   "first_published": "1907",
+   "blurb": "ثماني محاضرات ألقاها وليام جيمس في معهد لويل وكولومبيا ١٩٠٦–١٩٠٧، يشرح فيها البراغماتية منهجًا يحسم الجدل الميتافيزيقي بتتبّع الفرق العملي لكل قول، ثم نظريةً في الحقيقة تقول إنها ليست نسخة راكدة من الواقع بل عملية تحقّق تنفع الحياة. محاضرات عن الواحد والكثير والحسّ السليم والإنسانوية والدين، بإنجليزية واضحة ساخرة، وبأمثلة من السنجاب إلى الراديوم."
+  },
   {
    "slug": "the-sorrows-of-young-werther",
    "title_ar": "آلام فيرتر",
