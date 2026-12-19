@@ -1,7 +1,20 @@
 {
- "count": 86,
+ "count": 87,
  "generated": "2026-12-19",
  "books": [
+  {
+   "slug": "imitation-christ",
+   "title_ar": "\"الاقتداء بالمسيح\"",
+   "title_en": "\"The Imitation of Christ\"",
+   "author_ar": "توما الكَمْبي",
+   "author_slug": "thomas-a-kempis",
+   "author_death": "1471",
+   "source_url": "https://www.gutenberg.org/ebooks/1653",
+   "words_ar": 40922,
+   "words_src": "60084",
+   "first_published": "1418",
+   "blurb": "أربعة كتب في مئة وأربعة عشر فصلًا: في الاقتداء بالمسيح واحتقار العالم، وفي الحياة الباطنة، وفي العزاء الباطن ومجاهدة النفس، وفي سرّ المذبح والشركة المقدّسة. كتاب التصوّف المسيحي الأشهر، نُقل نصّه وحده، دون مقدّمة الناشر ولا ملاحظات المُدخِل."
+  },
   {
    "slug": "pragmatism",
    "title_ar": "\"البراغماتية: اسم جديد لبعض طرق التفكير القديمة\"",
