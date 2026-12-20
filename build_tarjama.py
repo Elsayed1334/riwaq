@@ -265,8 +265,10 @@ def book_page(b):
         meta_bits.append(f'نُشر أول مرة {esc(b["first_published"])}')
     if b.get('title_en'):
         meta_bits.append(f'الأصل: {esc(b["title_en"])}')
-    if b.get('words_src'):
-        meta_bits.append(f'{int(b["words_src"]):,} كلمة {b.get("src_lang","إنجليزية")} ← {b["words_ar"]:,} كلمة عربية')
+    ws = str(b.get('words_src') or '').replace(',', '').strip()
+    wa = str(b.get('words_ar') or '').replace(',', '').strip()
+    if ws.isdigit() and wa.isdigit():
+        meta_bits.append(f'{int(ws):,} كلمة {b.get("src_lang","إنجليزية")} ← {int(wa):,} كلمة عربية')
     out = HEAD.format(title=esc(title), desc=esc(desc), canon=canon,
                       ogimg=SITE + '/logo.jpg', extra=extra)
     out += f'''<main class="wrap">
