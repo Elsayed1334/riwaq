@@ -1454,9 +1454,9 @@
   "topic": "تراث",
   "died": null,
   "source": "https://ar.wikisource.org/wiki/الحجاب",
-  "license": "نص منشور على ويكي مصدر في الملكية العامة/رخصة حرة (CC BY-SA) — تاريخ وفاة المؤلف غير مسجل في الصفحة",
-  "chapters": 1,
-  "words": 3357,
+  "license": "حقوق النشر محفوظة — لا يُنشر النص الكامل. الصفحة فهرس ونبذة ولينك المصدر فقط.",
+  "chapters": 0,
+  "words": 0,
   "provider": "ويكي مصدر",
   "audio": {
    "src": "dl/audio/الحجاب-ws.mp3",
@@ -1476,7 +1476,8 @@
      "secs": 207
     }
    ]
-  }
+  },
+  "index_only": true
  },
  {
   "id": "اليمامتان-ws",
@@ -2100,10 +2101,11 @@
   "topic": "تراث",
   "died": null,
   "source": "https://ar.wikisource.org/wiki/1-_ليلة_في_لندن",
-  "license": "نص منشور على ويكي مصدر في الملكية العامة/رخصة حرة (CC BY-SA) — تاريخ وفاة المؤلف غير مسجل في الصفحة",
-  "chapters": 1,
-  "words": 1058,
-  "provider": "ويكي مصدر"
+  "license": "حقوق النشر محفوظة — لا يُنشر النص الكامل. الصفحة فهرس ونبذة ولينك المصدر فقط.",
+  "chapters": 0,
+  "words": 0,
+  "provider": "ويكي مصدر",
+  "index_only": true
  },
  {
   "id": "الشيخ-الرهيب-ws",
@@ -14048,7 +14050,22 @@
   "sourceUrl": "openiti",
   "licenseText": "CC BY-NC-SA (OpenITI)",
   "licenseLabel": "CC BY-NC-SA — للقراءة فقط، غير تجاري",
-  "nc": true
+  "nc": true,
+  "audio": {
+   "src": "dl/audio/منسؤالاتأبيبكرأحمدبنمحمدبنهانئالأثرمأباعبداللهأحمدبنمحمدبنحن.mp3",
+   "secs": 595,
+   "n": 1,
+   "partial": false,
+   "label_ar": "تسجيل كامل للكتاب",
+   "label_en": "Full book recording",
+   "clips": [
+    {
+     "t": "تسجيل كامل للكتاب",
+     "src": "dl/audio/منسؤالاتأبيبكرأحمدبنمحمدبنهانئالأثرمأباعبداللهأحمدبنمحمدبنحن.mp3",
+     "secs": 595
+    }
+   ]
+  }
  },
  {
   "id": "مسندالإمامأحمدبنحنبل",
