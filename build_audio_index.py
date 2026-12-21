@@ -53,10 +53,16 @@ if os.path.isdir(adir):
         if not f.endswith('.mp3'):
             continue
         bid = f[:-4]
+        part = None
         if bid not in byid:
-            continue
+            m = re.match(r'^(.*)-(\d{2})$', bid)
+            if not m or m.group(1) not in byid:
+                continue
+            bid, part = m.group(1), int(m.group(2))
         secs = dur(f'{adir}/{f}')
-        index.setdefault(bid, []).append({'t': 'الفصل الأول (تسجيل كامل)', 'src': 'dl/audio/' + f, 'secs': secs, 'kind': 'chapter'})
+        label = 'الفصل الأول (تسجيل كامل)' if part is None else f'الجزء {part}'
+        index.setdefault(bid, []).append({'t': label, 'src': 'dl/audio/' + f, 'secs': secs,
+                                          'kind': 'chapter', 'part': part})
 
 for e in eps:
     if not e.get('audio'):
@@ -69,13 +75,15 @@ for e in eps:
 
 out = {}
 for bid, clips in index.items():
-    clips.sort(key=lambda c: (c['kind'] != 'chapter', c.get('ep') or ''))
+    clips.sort(key=lambda c: (c['kind'] != 'chapter', c.get('part') or 0, c.get('ep') or ''))
+    multi = len([c for c in clips if c['kind'] == 'chapter']) > 1
+    label = 'تسجيل كامل للكتاب (أجزاء)' if multi else clips[0]['t']
     out[bid] = {
         'src': clips[0]['src'],
         'secs': sum(c['secs'] for c in clips),
         'n': len(clips),
-        'label_ar': clips[0]['t'],
-        'label_en': clips[0]['t'],
+        'label_ar': label,
+        'label_en': label,
         'clips': [{'t': c['t'], 'src': c['src'], 'secs': c['secs']} for c in clips],
     }
 
