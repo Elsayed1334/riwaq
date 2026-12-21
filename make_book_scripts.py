@@ -71,6 +71,14 @@ def main():
     byid = {b['id']: b for b in books}
     batch = a.batch or (len(plan.get('done', [])) // a.size + 1)
     chunk = order[(batch - 1) * a.size: batch * a.size]
+    # drop books with no local text (nothing to narrate) and refill the batch
+    def _has_text(bid):
+        return any(os.path.exists(f'{d}/{bid}.json') for d in TEXT_DIRS)
+    skipped_notext = [i for i in chunk if not _has_text(i)]
+    if skipped_notext:
+        pool = [i for i in order[(batch - 1) * a.size:] if _has_text(i)]
+        chunk = pool[:a.size]
+        print('skipped (no text):', len(skipped_notext))
     if not chunk:
         print('nothing left to script')
         return
