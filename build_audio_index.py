@@ -48,9 +48,18 @@ def find_book(e):
 index, skipped = {}, []
 
 adir = f'{SITE}/dl/audio'
+parts_present = set()
+if os.path.isdir(adir):
+    for f in os.listdir(adir):
+        m = re.match(r'^(.*)-(\d{2})\.mp3$', f)
+        if m and m.group(1) in byid:
+            parts_present.add(m.group(1))
 if os.path.isdir(adir):
     for f in sorted(os.listdir(adir)):
         if not f.endswith('.mp3'):
+            continue
+        # legacy whole-book file next to split parts: keep it for old links, index the parts
+        if f[:-4] in parts_present:
             continue
         bid = f[:-4]
         part = None
