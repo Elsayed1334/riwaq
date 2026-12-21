@@ -11,9 +11,16 @@ SITE = '/downloads/riwaq-site'
 TARGET_WORDS = 650  # excerpt length per clip (~5 minutes of speech)
 
 
+TEXT_DIRS = ['/downloads/riwaq-texts-2/texts',
+             '/downloads/riwaq-texts-pd/texts',
+             f'{SITE}/data/texts']
+CLIP_CHARS = 6000  # one clip per book when the full text fits, otherwise split
+
+
 def load_text(bid):
-    p = f'{SITE}/data/texts/{bid}.json'
-    if not os.path.exists(p):
+    p = next((f'{d}/{bid}.json' for d in TEXT_DIRS
+              if os.path.exists(f'{d}/{bid}.json')), None)
+    if not p:
         return []
     d = json.load(open(p, encoding='utf-8'))
     paras = []
@@ -68,26 +75,40 @@ def main():
         print('nothing left to script')
         return
 
-    lines = [f'دفعة الكتب الصوتية {batch} — {len(chunk)} كتب (جاهزة للتسجيل بصوت Algieba).',
-             'كل كتاب: العنوان والمؤلف + عدد الحروف + السكربت الكامل + سطر المصدر + اسم الملف المطلوب.', '']
+    lines = [f'دفعة الكتب الصوتية {batch} — {len(chunk)} كتب (جاهزة للتسجيل بصوت Sadaltager).',
+             'كل كتاب: العنوان والمؤلف + النص الكامل (مش تعريف) + سطر المصدر + أسماء ملفات mp3 المطلوبة.',
+             'الكتب اللي نصها أطول من ٦٠٠٠ حرف متقسّمة مقاطع مرقّمة، وكل مقطع ملف لوحده.', '']
     total_chars = 0
     for i, bid in enumerate(chunk, 1):
         b = byid[bid]
         paras = load_text(bid)
-        body, nw = excerpt(paras)
-        head = (f'كتاب {b["title"]}، للمؤلف {b["author"]}. '
-                f'تسمعه في رواق، والنص كامل على الموقع مع فهرس وتحميل PDF.')
-        tail = ('والنص ملكية عامة، ومصدره ويكي مصدر برخصة المشاع الإبداعي. '
-                'واقرأ الكتاب كاملًا في رواق، وتسمع بقية التسجيلات من صفحة الكتاب.')
-        script = head + '\n\n' + '\n\n'.join(body) + '\n\n' + tail
-        total_chars += len(script)
-        lines += [f'— كتاب {i} من {len(chunk)}: {b["title"]} — {b["author"]} ({len(script)} حرف)',
+        full = '\n\n'.join(paras)
+        if not paras:
+            lines += [f'— كتاب {i} من {len(chunk)}: {b["title"]} — {b["author"]} (مفيش نص محلي)', '', '————', '']
+            continue
+        clips, cur, n = [], [], 0
+        for s_ in paras:
+            if n and n + len(s_) > CLIP_CHARS:
+                clips.append(cur); cur, n = [], 0
+            cur.append(s_); n += len(s_)
+        if cur:
+            clips.append(cur)
+        total_chars += len(full)
+        names = ([f'{bid}.mp3'] if len(clips) == 1
+                 else [f'{bid}-{k:02d}.mp3' for k in range(1, len(clips) + 1)])
+        kind = 'تسجيل كامل للكتاب' if len(clips) == 1 else f'{len(clips)} مقاطع (النص كامل)'
+        lines += [f'— كتاب {i} من {len(chunk)}: {b["title"]} — {b["author"]} '
+                  f'({len(full)} حرف، {len(full.split())} كلمة، حوالي '
+                  f'{round(len(full) / 15 / 60, 1)} دقيقة، {kind})',
                   f'معرّف الكتاب: {bid}',
-                  f'الملف المطلوب: {bid}.mp3',
+                  f'الملفات المطلوبة: {", ".join(names)}',
                   '',
-                  script,
-                  '',
-                  f'سطر المصدر: {b["source"]} — {b["license"]}',
+                  f'اقرأ: كتاب {b["title"]}، للمؤلف {b["author"]}.', '']
+        for k, cl in enumerate(clips, 1):
+            if len(clips) > 1:
+                lines += [f'--- مقطع {k} من {len(clips)} ({names[k-1]}) ---', '']
+            lines += ['\n\n'.join(cl), '']
+        lines += [f'سطر المصدر: {b["source"]} — {b["license"]}',
                   '', '————', '']
     lines.append(f'إجمالي الدفعة: {len(chunk)} كتب، {total_chars} حرف، يعني حوالي '
                  f'{round(total_chars / 15 / 60, 1)} دقيقة صوت بمعدل ١٥ حرف في الثانية.')
