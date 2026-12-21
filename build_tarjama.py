@@ -215,6 +215,10 @@ def index_only_page(b):
     desc = b.get('blurb','')[:180]
     out = HEAD.format(title=esc(title), desc=esc(desc), canon=canon,
                       ogimg=SITE + '/logo.jpg', extra='')
+    titles = [c.get('title') or f"الفصل {i+1}" for i, c in enumerate(b.get('chapters', []))]
+    chap_list = ''
+    if titles:
+        chap_list = '<ol class="chaps">' + ''.join(f'<li>{esc(t)}</li>' for t in titles) + '</ol>'
     out += f'''<main class="wrap">
   <p class="crumb"><a href="/">رواق</a> \u203a <a href="/tarjama/">ركن المترجم</a> \u203a التحفيز وتطوير الذات</p>
   <h1 class="bt">{esc(b['title_ar'])}</h1>
@@ -222,6 +226,7 @@ def index_only_page(b):
   <p class="meta">{esc(b.get('first_published',''))}</p>
   <p class="note">{esc(b.get('blurb',''))}</p>
   <p class="note">العمل ده لسه تحت حماية حقوق النشر، فمفيش نص مترجم هنا. الصفحة دي فهرس ونبذة ولينك المصدر القانوني بس.</p>
+  {chap_list}
   <p><a class="btn" href="{esc(b.get('source_url','#'))}" rel="nofollow noopener" target="_blank">المصدر القانوني</a></p>
 </main>
 '''
@@ -415,8 +420,12 @@ def main():
     for b in books:
         if str(b.get('index_only','')).lower() not in ('1','true','yes'):
             fp = str(b.get('first_published','') or '')[:4]
+            dy = str(b.get('author_death','') or '')[:4]
             if fp.isdigit() and int(fp) > 1930:
                 print('GUARD: index_only enforced for', b['slug'], fp)
+                b['index_only'] = 'true'
+            elif dy.isdigit() and int(dy) >= 1956:
+                print('GUARD: index_only enforced (author died', dy + ') for', b['slug'])
                 b['index_only'] = 'true'
     index = []
     by_author = {}
