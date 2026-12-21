@@ -8,6 +8,7 @@ author_slug: benjamin-franklin
 author_birth: 1706
 author_death: 1790
 translator: السيد إبراهيم
+shelf: التحفيز وتطوير الذات
 first_published: 1790
 src_lang: إنجليزية
 words_src: 63923

@@ -8,6 +8,7 @@ author_slug: p-t-barnum
 author_birth: 1810
 author_death: 1891
 translator: السيد إبراهيم
+shelf: التحفيز وتطوير الذات
 first_published: 1880
 src_lang: إنجليزية
 words_src: 13467

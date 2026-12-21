@@ -8,6 +8,7 @@ author_slug: william-walker-atkinson
 author_birth: 1862
 author_death: 1932
 translator: السيد إبراهيم
+shelf: التحفيز وتطوير الذات
 first_published: 1911
 words_src: 45332
 src_lang: إنجليزية

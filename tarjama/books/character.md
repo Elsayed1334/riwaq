@@ -8,6 +8,7 @@ author_slug: samuel-smiles
 author_birth: 1812
 author_death: 1904
 translator: السيد إبراهيم
+shelf: التحفيز وتطوير الذات
 first_published: 1871
 words_src: 118196
 src_lang: إنجليزية

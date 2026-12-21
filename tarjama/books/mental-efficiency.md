@@ -8,6 +8,7 @@ author_slug: arnold-bennett
 author_birth: 1867
 author_death: 1931
 translator: السيد إبراهيم
+shelf: التحفيز وتطوير الذات
 first_published: 1911
 words_src: 21890
 src_lang: إنجليزية

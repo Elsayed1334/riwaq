@@ -8,6 +8,7 @@ author_slug: booker-t-washington
 author_birth: 1856
 author_death: 1915
 translator: السيد إبراهيم
+shelf: التحفيز وتطوير الذات
 first_published: 1902
 words_src: 55998
 src_lang: إنجليزية

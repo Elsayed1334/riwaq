@@ -8,6 +8,7 @@ author_slug: william-george-jordan
 author_birth: 1864
 author_death: 1928
 translator: السيد إبراهيم
+shelf: التحفيز وتطوير الذات
 first_published: 1900
 src_lang: إنجليزية
 words_src: 11283

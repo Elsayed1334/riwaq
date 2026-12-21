@@ -8,6 +8,7 @@ author_slug: ralph-waldo-emerson
 author_birth: 1803
 author_death: 1882
 translator: السيد إبراهيم
+shelf: التحفيز وتطوير الذات
 first_published: 1850
 words_src: 57782
 src_lang: إنجليزية

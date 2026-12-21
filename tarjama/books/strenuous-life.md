@@ -8,6 +8,7 @@ author_slug: theodore-roosevelt
 author_birth: 1858
 author_death: 1919
 translator: السيد إبراهيم
+shelf: التحفيز وتطوير الذات
 first_published: 1900
 src_lang: إنجليزية
 words_src: 63480

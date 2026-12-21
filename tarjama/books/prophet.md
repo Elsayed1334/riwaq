@@ -8,6 +8,7 @@ author_slug: kahlil-gibran
 author_birth: 1883
 author_death: 1931
 translator: السيد إبراهيم
+shelf: التحفيز وتطوير الذات
 first_published: 1923
 words_src: 12418
 words_ar: 7758

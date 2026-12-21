@@ -8,6 +8,7 @@ author_slug: orison-swett-marden
 author_birth: 1848
 author_death: 1924
 translator: السيد إبراهيم
+shelf: التحفيز وتطوير الذات
 first_published: 1911
 src_lang: إنجليزية
 words_src: 250664

@@ -8,6 +8,7 @@ author_slug: theron-q-dumont
 author_birth: 1862
 author_death: 1932
 translator: السيد إبراهيم
+shelf: التحفيز وتطوير الذات
 first_published: 1918
 src_lang: إنجليزية
 words_src: 37787

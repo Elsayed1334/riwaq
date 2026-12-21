@@ -8,6 +8,7 @@ author_slug: albert-j-beveridge
 author_birth: 1862
 author_death: 1927
 translator: السيد إبراهيم
+shelf: التحفيز وتطوير الذات
 first_published: 1905
 src_lang: إنجليزية
 words_src: 83350

@@ -8,6 +8,7 @@ author_slug: charlotte-m-yonge
 author_birth: 1823
 author_death: 1901
 translator: السيد إبراهيم
+shelf: التحفيز وتطوير الذات
 first_published: 1864
 src_lang: إنجليزية
 words_src: 101338

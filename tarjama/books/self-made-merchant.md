@@ -8,6 +8,7 @@ author_slug: george-horace-lorimer
 author_birth: 1867
 author_death: 1937
 translator: السيد إبراهيم
+shelf: التحفيز وتطوير الذات
 first_published: 1902
 src_lang: إنجليزية
 words_src: 45406

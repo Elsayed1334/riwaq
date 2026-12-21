@@ -8,6 +8,7 @@ author_slug: george-herbert-betts
 author_birth: 1868
 author_death: 1934
 translator: السيد إبراهيم
+shelf: التحفيز وتطوير الذات
 first_published: 1906
 words_src: 87877
 src_lang: إنجليزية

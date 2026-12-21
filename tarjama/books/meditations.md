@@ -8,6 +8,7 @@ author_slug: marcus-aurelius
 author_birth: 121
 author_death: 180
 translator: السيد إبراهيم
+shelf: التحفيز وتطوير الذات
 first_published: 180
 words_src: 40791
 src_lang: إنجليزية

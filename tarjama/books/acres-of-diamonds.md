@@ -8,6 +8,7 @@ author_slug: russell-conwell
 author_birth: 1843
 author_death: 1925
 translator: السيد إبراهيم
+shelf: التحفيز وتطوير الذات
 first_published: 1915
 src_lang: إنجليزية
 words_src: 17536
