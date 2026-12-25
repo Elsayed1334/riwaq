@@ -626,7 +626,7 @@ function viewAudioBooks() {
 const POD_LINKS = {
     spotify: '',
     apple: 'https://podcasts.apple.com/us/podcast/%D8%A8%D9%88%D8%AF%D9%83%D8%A7%D8%B3%D8%AA-%D8%B1%D9%88%D8%A7%D9%82/id6846600823',
-    rss: 'https://elsayed1334.github.io/riwaq/podcast.xml',
+    rss: 'https://riwaq.itqan-ifrs.com/podcast.xml',
 };
 
 function subscribeBar() {
