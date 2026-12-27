@@ -79,7 +79,8 @@ def load_keep():
 
 
 def is_item(u):
-    return bool(re.match(r'^/(tarjama|kitab|mawsu3a)/[^/].*', u)) and u not in HUBS
+    # pool الترتيب: التراجم والموسوعة فقط — صفحات /kitab/ بتدخل كلها على طول
+    return bool(re.match(r'^/(tarjama|mawsu3a)/[^/].*', u)) and u not in HUBS
 
 
 def build_top(pages):
@@ -101,7 +102,8 @@ def main():
         print('top200 recomputed')
     else:
         top = json.loads(TOP_FILE.read_text(encoding='utf-8'))['urls']
-    selected = set(HUBS) | (keep & set(pages)) | (set(top) & set(pages))
+    kitab_all = {u for u in pages if u.startswith('/kitab/') and u.endswith('.html')}
+    selected = set(HUBS) | kitab_all | (keep & set(pages)) | (set(top) & set(pages))
     kept = [u for u in pages if u in selected]
     kept.sort(key=lambda u: (u != '/', u not in HUBS, u))
     today = datetime.date.today().isoformat()
@@ -112,7 +114,7 @@ def main():
         out.append(f'  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod><priority>{pri}</priority></url>')
     out.append('</urlset>')
     (ROOT / 'sitemap.xml').write_text('\n'.join(out) + '\n', encoding='utf-8')
-    print(f'pages_on_disk={len(pages)} keep={len(keep)} top={len(top)} in_sitemap={len(kept)} dropped={len(pages)-len(kept)}')
+    print(f'pages_on_disk={len(pages)} keep={len(keep)} top={len(top)} kitab={len(kitab_all)} in_sitemap={len(kept)} dropped={len(pages)-len(kept)}')
 
 
 if __name__ == '__main__':
