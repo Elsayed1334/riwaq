@@ -457,19 +457,9 @@ def main():
         json.dumps({'count': len(index), 'generated': TODAY, 'books': index},
                    ensure_ascii=False, indent=1), encoding='utf-8')
 
-    # refresh tarjama URLs in sitemap.xml
-    sm_path = ROOT / 'sitemap.xml'
-    sm = sm_path.read_text(encoding='utf-8')
-    sm = re.sub(r'\s*<url><loc>https://riwaq\.itqan-ifrs\.com/tarjama/[^<]*</loc>.*?</url>', '', sm)
-    urls = [f'{SITE}/tarjama/'] + [f'{SITE}/tarjama/{b["slug"]}.html' for b in books] \
-        + [f'{SITE}/tarjama/author/{s}.html' for s in by_author] \
-        + [f'{SITE}/tarjama/{b["slug"]}/chapter-{i+1}.html'
-           for b in books
-           if str(b.get('index_only', '')).lower() not in ('1', 'true', 'yes')
-           for i in range(len(b['chapters']))]
-    block = ''.join(f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls)
-    sm = sm.replace('</urlset>', block + '\n</urlset>')
-    sm_path.write_text(sm, encoding='utf-8')
+    # sitemap.xml له كاتب واحد: rebuild_sitemap.py — البناء هنا بيستدعيه ولا يعدّل الملف يدويًا
+    import rebuild_sitemap
+    rebuild_sitemap.main()
     print(f'books={len(books)} authors={len(by_author)} chapter_pages={sum(len(b["chapters"]) for b in books)} urls_added={len(urls)}')
     for b in books:
         print(' -', b['slug'], b['words_ar'], 'words')
