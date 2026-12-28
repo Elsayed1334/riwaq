@@ -183,14 +183,11 @@ def main():
         (OUT / f"{b['slug']}.html").write_text(book_page(b, rel, trans.get(b['title'])), encoding='utf-8')
     (OUT / 'index.html').write_text(index_page(books), encoding='utf-8')
 
-    sm_path = ROOT / 'sitemap.xml'
-    sm = sm_path.read_text(encoding='utf-8')
-    sm = re.sub(r'\s*<url><loc>https://riwaq\.itqan-ifrs\.com/kitab/[^<]*</loc>.*?</url>', '', sm)
-    urls = [f'{SITE}/kitab/'] + [f'{SITE}/kitab/{b["slug"]}.html' for b in books]
-    block = ''.join(f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls)
-    sm = sm.replace('</urlset>', block + '\n</urlset>')
-    sm_path.write_text(sm, encoding='utf-8')
-    print(f'books={len(books)} urls_added={len(urls)}')
+    # sitemap.xml له كاتب واحد فقط: rebuild_sitemap.py (كل صفحات /kitab/ + المحورية
+    # + قائمة الحماية + أفضل ٢٠٠ ترجمة/موسوعة). البناء هنا بيستدعيه بدل ما يعدّل الملف يدويًا.
+    import rebuild_sitemap
+    rebuild_sitemap.main()
+    print(f'books={len(books)} sitemap=rebuilt')
 
 
 if __name__ == '__main__':
