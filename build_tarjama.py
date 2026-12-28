@@ -367,9 +367,20 @@ def index_page(books):
     shelf_cards = ''.join(card(b) for b in shelf_books)
     shelf_html = ''
     if shelf_books:
+        status_line = ''
+        sp = ROOT / 'data' / 'tarjama-shelf-status.json'
+        if sp.exists():
+            st = json.loads(sp.read_text(encoding='utf-8'))
+            status_line = ('<p class="note" style="margin-top:.2rem">'
+                           f'مؤهّل للترجمة الكاملة (وفاة المؤلف +٧٠ سنة والعمل خارج الحقوق): '
+                           f'<b>{st["eligible"]}</b> · نُشر كاملًا: <b>{st["done_full_from_queue"]}</b> · '
+                           f'متبقّي: <b>{st["remaining"]}</b> · '
+                           f'على الرف كله: {st["shelf_full"]} بنص كامل و{st["shelf_blurb"]} بفهرس ونبذة.'
+                           '</p>')
         shelf_html = ('<h2 class="bt" style="margin-top:2rem">التحفيز وتطوير الذات</h2>'
                       '<p class="note">كتب تحفيز وتطوير ذات: اللي ملكه العام بنص كامل مترجم، '
                       'واللي لسه محفوظ الحقوق بفهرس ونبذة ولينك المصدر القانوني — بدون نص مترجم.</p>'
+                      + status_line +
                       f'<div class="cardlist">{shelf_cards}</div>')
     out = HEAD.format(title=esc(title), desc=esc(desc), canon=canon,
                       ogimg=SITE + '/logo.jpg', extra='')

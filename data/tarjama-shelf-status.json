@@ -1,0 +1,36 @@
+{
+ "generated": "2026-12-28",
+ "shelf": "التحفيز وتطوير الذات",
+ "rule": "ترجمة كاملة فقط لو: وفاة المؤلف +٧٠ سنة (≤١٩٥٥) والعمل خارج الحقوق في بلد نشره.",
+ "sources": {
+  "queue": "data/translations-queue-psych.json (كتالوج جوتنبرج)",
+  "published": "tarjama/books/*.md"
+ },
+ "eligible": 40,
+ "done_full_from_queue": 22,
+ "done_blurb_from_queue": 0,
+ "remaining": 18,
+ "shelf_titles_total": 51,
+ "shelf_full": 31,
+ "shelf_blurb": 20,
+ "remaining_titles": [
+  "The Practice of the Presence of God",
+  "The Enchiridion",
+  "How to Live on 24 Hours of Time",
+  "Human, All Too Human",
+  "The Meditations of the Emperor Marcus Aurelius",
+  "The Genealogy of Morals",
+  "A Selection from the Discourses of Epictetus",
+  "Talks To Teachers On Psychology",
+  "Beyond Good and Evil",
+  "Meditations",
+  "The Psychology of Revolution",
+  "The Will to Power",
+  "The Will to Believe, and Other Essays",
+  "Confessions of St. Augustine",
+  "The Varieties of Religious Experience",
+  "The Interpretation of Dreams",
+  "The Principles of Psychology, Volume 1",
+  "The Principles of Psychology, Volume 2"
+ ]
+}
