@@ -460,7 +460,7 @@ def main():
     # sitemap.xml له كاتب واحد: rebuild_sitemap.py — البناء هنا بيستدعيه ولا يعدّل الملف يدويًا
     import rebuild_sitemap
     rebuild_sitemap.main()
-    print(f'books={len(books)} authors={len(by_author)} chapter_pages={sum(len(b["chapters"]) for b in books)} urls_added={len(urls)}')
+    print(f'books={len(books)} authors={len(by_author)} chapter_pages={sum(len(b["chapters"]) for b in books)}')
     for b in books:
         print(' -', b['slug'], b['words_ar'], 'words')
 
